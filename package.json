@@ -1,0 +1,24 @@
+{
+  "name": "agentgrade",
+  "version": "0.1.0",
+  "description": "Grades a Stellar agent account: is it safe, and can it pay through x402?",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "demo": "node src/cli.ts demo",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@x402/stellar": "^2.34.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2"
+  }
+}

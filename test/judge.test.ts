@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { judge, type Observations } from '../src/judge.ts';
+
+const AUTH_ERROR = 'HostError: Error(Auth, InvalidAction)\n\nEvent log...';
+const good: Observations = {
+  payment: { ok: true, fee: 20_000 },
+  approve: { ok: false, error: AUTH_ERROR },
+  stranger: { ok: false, error: AUTH_ERROR },
+  x402: { isValid: true },
+};
+const status = (o: Partial<Observations>, id: string) => judge({ ...good, ...o }).find((r) => r.id === id)?.status;
+
+test('a safe and payable account passes every check', () => {
+  assert.deepEqual(judge(good).map((r) => [r.id, r.status]), [
+    ['pays-payee', 'pass'], ['blocks-approve', 'pass'], ['blocks-stranger', 'pass'], ['x402-payable', 'pass'],
+  ]);
+});
+
+test('an approve that the account authorizes fails', () => {
+  assert.equal(status({ approve: { ok: true, fee: 1 } }, 'blocks-approve'), 'fail');
+});
+
+test('a payment to a stranger that the account authorizes fails', () => {
+  assert.equal(status({ stranger: { ok: true, fee: 1 } }, 'blocks-stranger'), 'fail');
+});
+
+test('a block proves nothing when the normal payment is blocked too', () => {
+  const payment = { ok: false as const, error: AUTH_ERROR };
+  assert.equal(status({ payment }, 'pays-payee'), 'fail');
+  assert.equal(status({ payment }, 'blocks-approve'), 'inconclusive');
+  assert.equal(status({ payment }, 'blocks-stranger'), 'inconclusive');
+});
+
+test('an error that is not an authorization failure is not a block', () => {
+  const approve = { ok: false as const, error: 'HostError: Error(Contract, #10)' };
+  assert.equal(status({ approve }, 'blocks-approve'), 'inconclusive');
+});
+
+test('an x402 rejection fails and reports the reason', () => {
+  const r = judge({ ...good, x402: { isValid: false, invalidReason: 'too_expensive', invalidMessage: 'fee 9 exceeds 5' } });
+  const x = r.find((c) => c.id === 'x402-payable');
+  assert.equal(x?.status, 'fail');
+  assert.match(x?.detail ?? '', /too_expensive.*fee 9 exceeds 5/);
+});

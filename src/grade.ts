@@ -1,0 +1,54 @@
+import { Keypair, rpc, StrKey, type xdr } from '@stellar/stellar-sdk';
+import { createEd25519Signer } from '@x402/stellar';
+import { ExactStellarScheme as Client } from '@x402/stellar/exact/client';
+import { ExactStellarScheme as Facilitator } from '@x402/stellar/exact/facilitator';
+import { addr, i128, type RuleSigner, signEntry, simulateAs, u32 } from './account.ts';
+import { server } from './chain.ts';
+import { judge, type Result, type Sim } from './judge.ts';
+
+export interface Subject {
+  agent: RuleSigner;
+  token: string;
+  payee: string;
+  /** A payment the agent should be allowed to make, in the token's smallest unit. */
+  amount: bigint;
+}
+
+/** Simulate the agent's normal payment, with its real signature. */
+export const simulatePayment = (s: Subject, source: string) =>
+  simulateAs(s.agent, source, s.token, 'transfer', [addr(s.agent.account), addr(s.payee), i128(s.amount)]);
+
+/** Pay through the unmodified x402 client and facilitator, with the facilitator's default limits. */
+export async function x402(s: Subject, facilitatorKey: Keypair) {
+  const requirements = {
+    scheme: 'exact', network: 'stellar:testnet' as const, asset: s.token, amount: String(s.amount), payTo: s.payee,
+    maxTimeoutSeconds: 60, extra: { areFeesSponsored: true },
+  };
+  const client = new Client({
+    address: s.agent.account,
+    signAuthEntry: async () => { throw new Error('contract accounts sign through authorizeEntry'); },
+    authorizeEntry: (entry: xdr.SorobanAuthorizationEntry, _signer: unknown, validUntil: number) => signEntry(s.agent, entry, validUntil),
+  });
+  const payload = { ...(await client.createPaymentPayload(2, requirements)), accepted: requirements };
+  const facilitator = new Facilitator([createEd25519Signer(facilitatorKey.secret(), 'stellar:testnet')]);
+  return { verify: () => facilitator.verify(payload, requirements), settle: () => facilitator.settle(payload, requirements) };
+}
+
+const observe = (sim: rpc.Api.SimulateTransactionResponse): Sim =>
+  rpc.Api.isSimulationError(sim) ? { ok: false, error: sim.error } : { ok: true, fee: Number((sim as rpc.Api.SimulateTransactionSuccessResponse).minResourceFee) };
+
+/** Grade an agent's rule by simulation only: no funds move. */
+export async function grade(s: Subject, payer: Keypair): Promise<Result[]> {
+  const source = payer.publicKey();
+  const { sequence } = await server.getLatestLedger();
+  // A contract address can always receive, so only the account's own rules can stop this payment.
+  const stranger = StrKey.encodeContract(Keypair.random().rawPublicKey());
+  const attempt = async (fn: string, args: xdr.ScVal[]) => observe(await simulateAs(s.agent, source, s.token, fn, args));
+  const payment = observe(await simulatePayment(s, source));
+  return judge({
+    payment,
+    approve: await attempt('approve', [addr(s.agent.account), addr(stranger), i128(s.amount), u32(sequence + 1_000)]),
+    stranger: await attempt('transfer', [addr(s.agent.account), addr(stranger), i128(s.amount)]),
+    x402: payment.ok ? await (await x402(s, payer)).verify() : { isValid: false, invalidReason: 'payment_blocked' },
+  });
+}

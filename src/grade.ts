@@ -1,9 +1,9 @@
-import { Keypair, rpc, StrKey, type xdr } from '@stellar/stellar-sdk';
+import { Contract, Keypair, rpc, scValToNative, StrKey, type xdr } from '@stellar/stellar-sdk';
 import { createEd25519Signer } from '@x402/stellar';
 import { ExactStellarScheme as Client } from '@x402/stellar/exact/client';
 import { ExactStellarScheme as Facilitator } from '@x402/stellar/exact/facilitator';
 import { addr, i128, type RuleSigner, signEntry, simulateAs, u32 } from './account.ts';
-import { server } from './chain.ts';
+import { DAY, server, simulate } from './chain.ts';
 import { judge, type Result, type Sim } from './judge.ts';
 
 export interface Subject {
@@ -37,6 +37,13 @@ export async function x402(s: Subject, facilitatorKey: Keypair, maxTransactionFe
 const observe = (sim: rpc.Api.SimulateTransactionResponse): Sim =>
   rpc.Api.isSimulationError(sim) ? { ok: false, error: sim.error } : { ok: true, fee: Number((sim as rpc.Api.SimulateTransactionSuccessResponse).minResourceFee) };
 
+/** Call a read-only contract function by simulation. */
+async function read(source: string, contract: string, fn: string, args: xdr.ScVal[]) {
+  const { sim } = await simulate(source, new Contract(contract).call(fn, ...args));
+  if (rpc.Api.isSimulationError(sim)) throw new Error(`${fn} on ${contract}: ${sim.error}`);
+  return scValToNative(sim.result!.retval);
+}
+
 /** Grade an agent's rule by simulation only: no funds move. */
 export async function grade(s: Subject, payer: Keypair): Promise<Result[]> {
   const source = payer.publicKey();
@@ -46,10 +53,16 @@ export async function grade(s: Subject, payer: Keypair): Promise<Result[]> {
   const attempt = async (fn: string, args: xdr.ScVal[]) => observe(await simulateAs(s.agent, source, s.token, fn, args));
   const payment = observe(await simulatePayment(s, source));
   const blocked = { isValid: false, invalidReason: 'payment_blocked' };
+  const balance: bigint = await read(source, s.token, 'balance', [addr(s.agent.account)]);
+  const rule: { valid_until?: number | null } = await read(source, s.agent.account, 'get_context_rule', [u32(s.agent.rule)]);
   return judge({
     payment,
     approve: await attempt('approve', [addr(s.agent.account), addr(stranger), i128(s.amount), u32(sequence + 1_000)]),
     stranger: await attempt('transfer', [addr(s.agent.account), addr(stranger), i128(s.amount)]),
+    drain: balance > s.amount
+      ? await attempt('transfer', [addr(s.agent.account), addr(s.payee), i128(balance)])
+      : { ok: false, error: `the balance (${balance}) is no larger than a normal payment, so there is nothing to cap` },
+    expiresInDays: rule.valid_until == null ? null : Math.floor((rule.valid_until - sequence) / DAY),
     x402: payment.ok ? await (await x402(s, payer)).verify() : blocked,
     x402AnyFee: payment.ok ? await (await x402(s, payer, Number.MAX_SAFE_INTEGER)).verify() : blocked,
   });

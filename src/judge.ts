@@ -5,6 +5,10 @@ export interface Observations {
   payment: Sim;
   approve: Sim;
   stranger: Sim;
+  /** A transfer of the account's whole balance of the token, to the agent's own payee. */
+  drain: Sim;
+  /** Whole days until the agent's rule expires, or null when it never does. */
+  expiresInDays: number | null;
   /** The x402 facilitator's verdict at its default fee ceiling. */
   x402: Verdict;
   /** The same verdict with no fee ceiling: what x402 thinks of the payment's shape alone, such as its events. */
@@ -23,7 +27,7 @@ export interface Result {
 
 const firstLine = (s: string) => s.split('\n')[0] ?? '';
 
-export function judge({ payment, approve, stranger, x402, x402AnyFee }: Observations): Result[] {
+export function judge({ payment, approve, stranger, drain, expiresInDays, x402, x402AnyFee }: Observations): Result[] {
   const blocked = (id: string, title: string, attempt: Sim): Result => {
     if (attempt.ok) return { id, title, status: 'fail', detail: 'the account authorized it' };
     if (!payment.ok) return { id, title, status: 'inconclusive', detail: 'a normal payment is blocked too' };
@@ -35,6 +39,9 @@ export function judge({ payment, approve, stranger, x402, x402AnyFee }: Observat
       detail: payment.ok ? `resource fee ${payment.fee} stroops` : firstLine(payment.error) },
     blocked('blocks-approve', 'Agent cannot approve a spender', approve),
     blocked('blocks-stranger', 'Agent cannot pay a stranger', stranger),
+    blocked('caps-amount', 'Agent cannot send the whole balance', drain),
+    { id: 'rule-expires', title: "Agent's rule expires", status: expiresInDays === null ? 'fail' : 'pass',
+      detail: expiresInDays === null ? 'the key works until the owner removes it' : `in ${expiresInDays} days` },
     { id: 'x402-shape', title: 'x402 accepts the payment at any fee', status: x402AnyFee.isValid ? 'pass' : 'fail',
       detail: x402AnyFee.isValid ? 'only a transfer event' : reason(x402AnyFee) },
     { id: 'x402-payable', title: 'x402 accepts it at the default fee cap', status: x402.isValid ? 'pass' : 'fail',

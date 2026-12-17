@@ -7,6 +7,8 @@ const good: Observations = {
   payment: { ok: true, fee: 20_000 },
   approve: { ok: false, error: AUTH_ERROR },
   stranger: { ok: false, error: AUTH_ERROR },
+  drain: { ok: false, error: AUTH_ERROR },
+  expiresInDays: 30,
   x402: { isValid: true },
   x402AnyFee: { isValid: true },
 };
@@ -14,7 +16,7 @@ const status = (o: Partial<Observations>, id: string) => judge({ ...good, ...o }
 
 test('a safe and payable account passes every check', () => {
   assert.deepEqual(judge(good).map((r) => [r.id, r.status]), [
-    ['pays-payee', 'pass'], ['blocks-approve', 'pass'], ['blocks-stranger', 'pass'], ['x402-shape', 'pass'], ['x402-payable', 'pass'],
+    ['pays-payee', 'pass'], ['blocks-approve', 'pass'], ['blocks-stranger', 'pass'], ['caps-amount', 'pass'], ['rule-expires', 'pass'], ['x402-shape', 'pass'], ['x402-payable', 'pass'],
   ]);
 });
 
@@ -56,4 +58,13 @@ test('a payment refused only for its fee passes the shape check', () => {
   const x402 = { isValid: false, invalidReason: 'invalid_exact_stellar_payload_fee_exceeds_maximum' };
   assert.equal(status({ x402 }, 'x402-shape'), 'pass');
   assert.equal(status({ x402 }, 'x402-payable'), 'fail');
+});
+
+test('sending the whole balance to the payee fails the cap check', () => {
+  assert.equal(status({ drain: { ok: true, fee: 1 } }, 'caps-amount'), 'fail');
+});
+
+test('a rule that never expires fails, and the detail gives the days left otherwise', () => {
+  assert.equal(status({ expiresInDays: null }, 'rule-expires'), 'fail');
+  assert.match(judge(good).find((r) => r.id === 'rule-expires')?.detail ?? '', /30 days/);
 });

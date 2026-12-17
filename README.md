@@ -8,7 +8,7 @@ that guards the rule can make every payment fail at the x402 facilitator, becaus
 
 ## How to run
 
-Needs Node 22.18 or later. No keys, accounts or environment variables: the demo creates throwaway testnet accounts
+Needs Node 22.18 or later (`nvm use` reads `.nvmrc`). No keys, accounts or environment variables: the demo creates throwaway testnet accounts
 and funds them with Friendbot.
 
 ```sh
@@ -17,7 +17,11 @@ npm run demo
 ```
 
 The demo deploys a fresh smart account, gives one agent key two rules, and grades each by simulation. It then makes
-one real x402 payment and prints the explorer links.
+one real x402 payment and prints the explorer links. It takes about a minute.
+
+If testnet no longer has the contracts in `deployments.json` (after a testnet reset, for example), the demo uploads
+the code in `wasm/` and deploys fresh copies. `npm test` checks that those files are the code deployed on testnet. If
+Friendbot is down, the demo stops and says so; run it again later.
 
 Tests: `npm test`, `npm run typecheck` and `cargo test`. Build the contracts with `stellar contract build`.
 
@@ -32,15 +36,21 @@ Tests: `npm test`, `npm run typecheck` and `cargo test`. Build the contracts wit
 
 ## Results (testnet, Dec 16, 2026)
 
-| Rule | approve | stranger | x402 | Resource fee |
-|---|---|---|---|---|
-| Token rule, no policy | authorized ✖ | authorized ✖ | refused ✖ | 1,062,110 |
-| `payee-cap`, just created | blocked ✔ | blocked ✔ | refused ✖ | 1,411,354 |
-| `payee-cap`, after `keepAlive` | blocked ✔ | blocked ✔ | accepted ✔ | 18,614 |
+The same agent key, on two rules of one new account. Fees are the payment's resource fee in stroops.
 
-- Account: [`CAHEILB3…`](https://stellar.expert/explorer/testnet/contract/CAHEILB37IEIOOCDKX7E5PRYIA6PVOJC4ERZKCYBUN4R5SZHD6RBHWXZ)
-- `keepAlive`: [`ac054df2…`](https://stellar.expert/explorer/testnet/tx/ac054df2f0d9915e039ead5f1b028b1ee615d92e0cb55f624a83f2bef2c6f9ae)
-- x402 payment: [`e0cd6e78…`](https://stellar.expert/explorer/testnet/tx/e0cd6e7882223b4f2c5921df23b51a214bd36a85771ed67bd294f06775adb736)
+| Rule | Account | approve | stranger | x402 | Fee |
+|---|---|---|---|---|---|
+| Token rule, no policy | new | authorized ✖ | authorized ✖ | refused ✖ | 1,094,300 |
+| Token rule, no policy | after `keepAlive` | authorized ✖ | authorized ✖ | accepted ✔ | 16,160 |
+| `payee-cap` | new | blocked ✔ | blocked ✔ | refused ✖ | 1,454,201 |
+| `payee-cap` | after `keepAlive` | blocked ✔ | blocked ✔ | accepted ✔ | 18,618 |
+
+A rule with no policy pays fine once the account is warm, but the agent can also drain it. `payee-cap` closes both
+holes for 2,458 more stroops per payment. A new account fails x402 whichever rule it uses: that is rent, not policy.
+
+- Account: [`CAWUH7M6…`](https://stellar.expert/explorer/testnet/contract/CAWUH7M6RPXJZZ7A32Y67JS6EPN2PD7N7FLMSDUFONBDKXW4L6RTO5KR)
+- `keepAlive`: [`3aca3f74…`](https://stellar.expert/explorer/testnet/tx/3aca3f74c040dd57151b3a056ac879d6747fc25bbf59d7031fd12f6ad07b5d86) and [`112f2a41…`](https://stellar.expert/explorer/testnet/tx/112f2a41aff197a3c2d7735e554342101e0d03eab2727f98fd348b19e0ea5cab)
+- x402 payment: [`714448f8…`](https://stellar.expert/explorer/testnet/tx/714448f8d388bfae3bb56c5e0040cb25adf50ad034277d17a0d0c85b721b204c)
 - `payee-cap` policy: [`CAJ7CIOE…`](https://stellar.expert/explorer/testnet/contract/CAJ7CIOEOKB2JDPBSNA7WHCGGFTCPKMFFHFUD3KHZZEYUORIMZKS2HAB)
 - Ed25519 verifier: [`CAZ7NS6U…`](https://stellar.expert/explorer/testnet/contract/CAZ7NS6UOK3EFMJVHR4HIHOUZWOJGPGUUBOUSLIRP45GJUBT4CMRUM2D)
 
@@ -52,7 +62,9 @@ payer is charged that rent. `keepAlive` pays it ahead of time. Anyone can call i
 - `contracts/payee-cap`: the reference policy. Transfers only, to listed payees, with a per-payment and a per-window
   cap. It emits no event when paying and overwrites one fixed-size entry.
 - `contracts/agent-account`, `contracts/ed25519-verifier`: OpenZeppelin `stellar-accounts` 0.8.0, wrapped to deploy.
-- `src/`: the grader, the account signer and `keepAlive`.
+  That release requires `soroban-sdk` 28, so the contracts use 28 rather than 30.
+- `wasm/`: the built contracts, as deployed. `stellar contract build` rebuilds them into `target/`.
+- `src/`: the grader, the account signer, `keepAlive`, and the deploy-if-missing step.
 
 ## Limits
 

@@ -49,8 +49,10 @@ The same agent key, on three rules of one new account. Fees are the payment's re
 - With no policy the agent pays, and it can also drain the account.
 - OpenZeppelin's `spending_limit` stops `approve` and caps the amount. It doesn't restrict the recipient, so the
   agent can send its whole allowance to anyone. Every payment emits `SpendingLimitEnforced`, and the x402
-  facilitator refuses any event that isn't the transfer. The payment also costs about 12× the ceiling. We measured
-  that cost but haven't explained it yet.
+  facilitator refuses any event that isn't the transfer. The payment also costs about 12× the ceiling: each payment
+  appends to a stored history, and the added bytes pay rent for the entry's whole remaining lifetime
+  (`contracts/oz-spending-limit/src/test.rs` pins this). So that cost never falls, and a longer lifetime makes it
+  higher.
 - `payee-cap` closes both holes for about 2,500 more stroops than no policy.
 - On a new account, every rule fails the default cap: the first payment costs 1.1–2.2 million stroops. That's rent,
   not the policy, and `keepAlive` pays it ahead of time.
@@ -66,6 +68,10 @@ Evidence from the run above:
 
 **Why a new account can't pay.** The account extends the lifetime of its stored entries when it reads them, and the
 payer is charged that rent. `keepAlive` pays it ahead of time. Anyone can call it, with no access to the account.
+
+**`keepAlive` and policies whose state grows.** `keepAlive` extends entries to 90 days. A policy that writes a fixed
+amount of data (like `payee-cap`) then pays no rent at all. A policy that grows its state pays rent on every payment
+in proportion to that lifetime, about 3× more at 90 days than at 30.
 
 ## What's here
 

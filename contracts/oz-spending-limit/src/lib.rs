@@ -32,3 +32,6 @@ impl Policy for OzSpendingLimit {
         spending_limit::uninstall(e, &rule, &account)
     }
 }
+
+#[cfg(test)]
+mod test;

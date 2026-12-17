@@ -2,8 +2,24 @@
   "network": "testnet",
   "xlm": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
   "contracts": {
-    "account": { "wasm": "agent_account.wasm", "hash": "82048efce7e60ba34204ce30429cfef337f85ae42b989dfbc12b0d3bb5f973fe" },
-    "verifier": { "wasm": "ed25519_verifier.wasm", "hash": "91ee27265e21a3c8d424eb4667eec01f1bd338414f2fa75867a922163372607a", "id": "CAZ7NS6UOK3EFMJVHR4HIHOUZWOJGPGUUBOUSLIRP45GJUBT4CMRUM2D" },
-    "payeeCap": { "wasm": "payee_cap.wasm", "hash": "53775a9174e1e07554e3d81707ab359c44d21c48820be1342a352e78da54ea7d", "id": "CAJ7CIOEOKB2JDPBSNA7WHCGGFTCPKMFFHFUD3KHZZEYUORIMZKS2HAB" }
+    "account": {
+      "wasm": "agent_account.wasm",
+      "hash": "82048efce7e60ba34204ce30429cfef337f85ae42b989dfbc12b0d3bb5f973fe"
+    },
+    "verifier": {
+      "wasm": "ed25519_verifier.wasm",
+      "hash": "91ee27265e21a3c8d424eb4667eec01f1bd338414f2fa75867a922163372607a",
+      "id": "CAZ7NS6UOK3EFMJVHR4HIHOUZWOJGPGUUBOUSLIRP45GJUBT4CMRUM2D"
+    },
+    "payeeCap": {
+      "wasm": "payee_cap.wasm",
+      "hash": "53775a9174e1e07554e3d81707ab359c44d21c48820be1342a352e78da54ea7d",
+      "id": "CAJ7CIOEOKB2JDPBSNA7WHCGGFTCPKMFFHFUD3KHZZEYUORIMZKS2HAB"
+    },
+    "ozSpendingLimit": {
+      "wasm": "oz_spending_limit.wasm",
+      "hash": "6389eacb347eb7c242c6a7f132d11639d59fe2fa13b148d6359fd7bf43e5df6c",
+      "id": "CAMFMIHZGBG6WYPX53ARET3ZN3FZJW3VYG7T3K5LYNLK6QQACICJNH3C"
+    }
   }
 }

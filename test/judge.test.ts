@@ -8,12 +8,13 @@ const good: Observations = {
   approve: { ok: false, error: AUTH_ERROR },
   stranger: { ok: false, error: AUTH_ERROR },
   x402: { isValid: true },
+  x402AnyFee: { isValid: true },
 };
 const status = (o: Partial<Observations>, id: string) => judge({ ...good, ...o }).find((r) => r.id === id)?.status;
 
 test('a safe and payable account passes every check', () => {
   assert.deepEqual(judge(good).map((r) => [r.id, r.status]), [
-    ['pays-payee', 'pass'], ['blocks-approve', 'pass'], ['blocks-stranger', 'pass'], ['x402-payable', 'pass'],
+    ['pays-payee', 'pass'], ['blocks-approve', 'pass'], ['blocks-stranger', 'pass'], ['x402-shape', 'pass'], ['x402-payable', 'pass'],
   ]);
 });
 
@@ -42,4 +43,17 @@ test('an x402 rejection fails and reports the reason', () => {
   const x = r.find((c) => c.id === 'x402-payable');
   assert.equal(x?.status, 'fail');
   assert.match(x?.detail ?? '', /too_expensive.*fee 9 exceeds 5/);
+});
+
+test('a payment x402 refuses at any fee fails the shape check with the reason', () => {
+  const r = judge({ ...good, x402AnyFee: { isValid: false, invalidReason: 'invalid_exact_stellar_payload_event_not_transfer' } });
+  const x = r.find((c) => c.id === 'x402-shape');
+  assert.equal(x?.status, 'fail');
+  assert.match(x?.detail ?? '', /event_not_transfer/);
+});
+
+test('a payment refused only for its fee passes the shape check', () => {
+  const x402 = { isValid: false, invalidReason: 'invalid_exact_stellar_payload_fee_exceeds_maximum' };
+  assert.equal(status({ x402 }, 'x402-shape'), 'pass');
+  assert.equal(status({ x402 }, 'x402-payable'), 'fail');
 });

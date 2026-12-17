@@ -19,7 +19,7 @@ export const simulatePayment = (s: Subject, source: string) =>
   simulateAs(s.agent, source, s.token, 'transfer', [addr(s.agent.account), addr(s.payee), i128(s.amount)]);
 
 /** Pay through the unmodified x402 client and facilitator, with the facilitator's default limits. */
-export async function x402(s: Subject, facilitatorKey: Keypair) {
+export async function x402(s: Subject, facilitatorKey: Keypair, maxTransactionFeeStroops?: number) {
   const requirements = {
     scheme: 'exact', network: 'stellar:testnet' as const, asset: s.token, amount: String(s.amount), payTo: s.payee,
     maxTimeoutSeconds: 60, extra: { areFeesSponsored: true },
@@ -30,7 +30,7 @@ export async function x402(s: Subject, facilitatorKey: Keypair) {
     authorizeEntry: (entry: xdr.SorobanAuthorizationEntry, _signer: unknown, validUntil: number) => signEntry(s.agent, entry, validUntil),
   });
   const payload = { ...(await client.createPaymentPayload(2, requirements)), accepted: requirements };
-  const facilitator = new Facilitator([createEd25519Signer(facilitatorKey.secret(), 'stellar:testnet')]);
+  const facilitator = new Facilitator([createEd25519Signer(facilitatorKey.secret(), 'stellar:testnet')], maxTransactionFeeStroops ? { maxTransactionFeeStroops } : undefined);
   return { verify: () => facilitator.verify(payload, requirements), settle: () => facilitator.settle(payload, requirements) };
 }
 
@@ -45,10 +45,12 @@ export async function grade(s: Subject, payer: Keypair): Promise<Result[]> {
   const stranger = StrKey.encodeContract(Keypair.random().rawPublicKey());
   const attempt = async (fn: string, args: xdr.ScVal[]) => observe(await simulateAs(s.agent, source, s.token, fn, args));
   const payment = observe(await simulatePayment(s, source));
+  const blocked = { isValid: false, invalidReason: 'payment_blocked' };
   return judge({
     payment,
     approve: await attempt('approve', [addr(s.agent.account), addr(stranger), i128(s.amount), u32(sequence + 1_000)]),
     stranger: await attempt('transfer', [addr(s.agent.account), addr(stranger), i128(s.amount)]),
-    x402: payment.ok ? await (await x402(s, payer)).verify() : { isValid: false, invalidReason: 'payment_blocked' },
+    x402: payment.ok ? await (await x402(s, payer)).verify() : blocked,
+    x402AnyFee: payment.ok ? await (await x402(s, payer, Number.MAX_SAFE_INTEGER)).verify() : blocked,
   });
 }

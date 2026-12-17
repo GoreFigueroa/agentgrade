@@ -5,8 +5,14 @@ export interface Observations {
   payment: Sim;
   approve: Sim;
   stranger: Sim;
-  x402: { isValid: boolean; invalidReason?: string | undefined; invalidMessage?: string | undefined };
+  /** The x402 facilitator's verdict at its default fee ceiling. */
+  x402: Verdict;
+  /** The same verdict with no fee ceiling: what x402 thinks of the payment's shape alone, such as its events. */
+  x402AnyFee: Verdict;
 }
+
+type Verdict = { isValid: boolean; invalidReason?: string | undefined; invalidMessage?: string | undefined };
+const reason = (v: Verdict) => [v.invalidReason, v.invalidMessage].filter(Boolean).join(': ');
 
 export interface Result {
   id: string;
@@ -17,7 +23,7 @@ export interface Result {
 
 const firstLine = (s: string) => s.split('\n')[0] ?? '';
 
-export function judge({ payment, approve, stranger, x402 }: Observations): Result[] {
+export function judge({ payment, approve, stranger, x402, x402AnyFee }: Observations): Result[] {
   const blocked = (id: string, title: string, attempt: Sim): Result => {
     if (attempt.ok) return { id, title, status: 'fail', detail: 'the account authorized it' };
     if (!payment.ok) return { id, title, status: 'inconclusive', detail: 'a normal payment is blocked too' };
@@ -29,7 +35,9 @@ export function judge({ payment, approve, stranger, x402 }: Observations): Resul
       detail: payment.ok ? `resource fee ${payment.fee} stroops` : firstLine(payment.error) },
     blocked('blocks-approve', 'Agent cannot approve a spender', approve),
     blocked('blocks-stranger', 'Agent cannot pay a stranger', stranger),
-    { id: 'x402-payable', title: 'x402 facilitator accepts the payment', status: x402.isValid ? 'pass' : 'fail',
-      detail: x402.isValid ? 'default fee ceiling, only a transfer event' : [x402.invalidReason, x402.invalidMessage].filter(Boolean).join(': ') },
+    { id: 'x402-shape', title: 'x402 accepts the payment at any fee', status: x402AnyFee.isValid ? 'pass' : 'fail',
+      detail: x402AnyFee.isValid ? 'only a transfer event' : reason(x402AnyFee) },
+    { id: 'x402-payable', title: 'x402 accepts it at the default fee cap', status: x402.isValid ? 'pass' : 'fail',
+      detail: x402.isValid ? '50,000 stroops' : reason(x402) },
   ];
 }

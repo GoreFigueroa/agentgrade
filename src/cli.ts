@@ -11,10 +11,10 @@ const mark = { pass: '✔', fail: '✖', inconclusive: '?' };
 
 function print(title: string, results: Result[]) {
   console.log(`\n${title}`);
-  for (const r of results) console.log(`  ${mark[r.status]} ${r.title.padEnd(38)} ${r.detail}`);
+  for (const r of results) console.log(`  ${mark[r.status]} ${r.title.padEnd(40)} ${r.detail}`);
 }
 
-/** Create a throwaway agent account on testnet and grade two ways of giving the same agent a token. */
+/** Create a throwaway agent account on testnet and grade three ways of giving the same agent a token. */
 async function demo() {
   const [payer, owner, agent, payee] = [Keypair.random(), Keypair.random(), Keypair.random(), Keypair.random()];
   console.log('Creating a throwaway smart account on testnet...');
@@ -42,10 +42,17 @@ async function demo() {
   const capped = await addAgentRule(ownerSigner, payer, { ...rule, name: 'payee-cap', policies: [[deployed.payeeCap, struct({
     payees: vec([addr(payee.publicKey())]), per_payment: i128(XLM / 2n), per_window: i128(2n * XLM), window_ledgers: u32(DAY),
   })]] });
+  const stock = await addAgentRule(ownerSigner, payer, { ...rule, name: 'OZ spending_limit', policies: [[deployed.ozSpendingLimit, struct({
+    spending_limit: i128(2n * XLM), period_ledgers: u32(DAY),
+  })]] });
 
   const subject = (id: number): Subject => ({ agent: { account, rule: id, verifier, key: agent }, token: XLM_SAC, payee: payee.publicKey(), amount: XLM / 10n });
 
-  const rules = [['Token rule without a policy', bare], ['The same rule with the payee-cap policy', capped]] as const;
+  const rules = [
+    ['Token rule without a policy', bare],
+    ["The same rule with OpenZeppelin's stock spending_limit (stellar-accounts 0.8.0)", stock],
+    ['The same rule with the payee-cap policy', capped],
+  ] as const;
   for (const [title, id] of rules) print(`New account: ${title}`, await grade(subject(id), payer));
 
   for (const [, id] of rules) {

@@ -4,7 +4,7 @@ import { server, submit } from './chain.ts';
 
 interface Code { wasm: string; hash: string; id?: string }
 const deployed = JSON.parse(readFileSync(new URL('../deployments.json', import.meta.url), 'utf8'));
-const contracts: Record<'account' | 'verifier' | 'payeeCap', Code> = deployed.contracts;
+const contracts: Record<'account' | 'verifier' | 'payeeCap' | 'ozSpendingLimit', Code> = deployed.contracts;
 export const XLM_SAC: string = deployed.xlm;
 
 const codeKey = (hash: string) => xdr.LedgerKey.contractCode(new xdr.LedgerKeyContractCode({ hash: Buffer.from(hash, 'hex') }));
@@ -30,5 +30,5 @@ export async function ensureDeployed(payer: Keypair) {
     console.log(`  deployed ${c.wasm} as ${fresh}: testnet no longer has ${c.id}`);
     return fresh;
   };
-  return { accountWasmHash: contracts.account.hash, verifier: await id(contracts.verifier), payeeCap: await id(contracts.payeeCap) };
+  return { accountWasmHash: contracts.account.hash, verifier: await id(contracts.verifier), payeeCap: await id(contracts.payeeCap), ozSpendingLimit: await id(contracts.ozSpendingLimit) };
 }

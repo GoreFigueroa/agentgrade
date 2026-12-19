@@ -38,7 +38,7 @@ const observe = (sim: rpc.Api.SimulateTransactionResponse): Sim =>
   rpc.Api.isSimulationError(sim) ? { ok: false, error: sim.error } : { ok: true, fee: Number((sim as rpc.Api.SimulateTransactionSuccessResponse).minResourceFee) };
 
 /** Call a read-only contract function by simulation. */
-async function read(source: string, contract: string, fn: string, args: xdr.ScVal[]) {
+export async function read(source: string, contract: string, fn: string, args: xdr.ScVal[]) {
   const { sim } = await simulate(source, new Contract(contract).call(fn, ...args));
   if (rpc.Api.isSimulationError(sim)) throw new Error(`${fn} on ${contract}: ${sim.error}`);
   return scValToNative(sim.result!.retval);

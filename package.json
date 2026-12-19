@@ -10,6 +10,7 @@
   },
   "scripts": {
     "demo": "node src/cli.ts demo",
+    "grade": "node src/cli.ts grade",
     "test": "node --test 'test/*.test.ts'",
     "typecheck": "tsc"
   },

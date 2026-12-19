@@ -23,6 +23,24 @@ If testnet no longer has the contracts in `deployments.json` (after a testnet re
 the code in `wasm/` and deploys fresh copies. `npm test` checks that those files are the code deployed on testnet. If
 Friendbot is down, the demo stops and says so; run it again later.
 
+### Grade an account by address
+
+```sh
+AGENT_SECRET=S... npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>]
+```
+
+- **What it grades:** one context rule of any OpenZeppelin smart account on testnet, by simulation only. No funds
+  move and nothing is written to the chain.
+- **Rule requirements:** the rule must list the agent's key as an External Ed25519 signer. The token comes from the
+  rule when the rule is scoped to one contract. `--amount` is a payment the agent should be allowed to make, in the
+  token's smallest unit (default 1,000,000).
+- **Exit code:** 0 when every check passes, 1 when any check fails, 2 on bad input.
+- **The agent key:** the grader signs as the agent, so it needs the agent's secret key. It reads it only from
+  `AGENT_SECRET`, never from a flag, which would end up in shell history.
+
+The demo saves its throwaway agent key under `.agentgrade/` (ignored by git) and prints the command to grade its
+account again.
+
 Tests: `npm test`, `npm run typecheck` and `cargo test`. Build the contracts with `stellar contract build`.
 
 ## What it checks
@@ -92,6 +110,7 @@ in proportion to that lifetime, about 3× more at 90 days than at 30.
 - Unaudited, and testnet only.
 - The cap window is fixed, not rolling. Around a window restart an agent can spend up to twice the window cap.
 - The x402 facilitator runs inside the demo process, with its default settings. It isn't a hosted service.
-- The CLI only grades the account the demo creates. Grading any account by address isn't built yet.
+- Grading by address needs the agent's secret key and supports only External Ed25519 signers. Grading without the
+  key (copying the account's state into a local test environment) isn't built.
 - Not built yet: a check for how long an idle account stays payable, grading OpenZeppelin's other stock policies
   (`simple_threshold`, `weighted_threshold`), and a post-quantum owner key.

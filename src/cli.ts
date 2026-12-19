@@ -1,8 +1,10 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { Address, Keypair, Operation, rpc } from '@stellar/stellar-sdk';
 import { addAgentRule, addr, externalSigner, i128, struct, u32, vec, type RuleSigner } from './account.ts';
 import { DAY, keepAlive, server, submit } from './chain.ts';
 import { ensureDeployed, XLM_SAC } from './deploy.ts';
-import { grade, simulatePayment, type Subject, x402 } from './grade.ts';
+import { grade, read, simulatePayment, type Subject, x402 } from './grade.ts';
+import { agentSigner, parseGradeArgs, type RuleView } from './target.ts';
 import type { Result } from './judge.ts';
 
 const XLM = 10_000_000n; // stroops
@@ -15,14 +17,18 @@ function print(title: string, results: Result[]) {
 }
 
 /** Create a throwaway agent account on testnet and grade three ways of giving the same agent a token. */
+async function fund(...keys: Keypair[]) {
+  try {
+    await Promise.all(keys.map((k) => server.fundAddress(k.publicKey())));
+  } catch (e) {
+    throw new Error(`Friendbot could not fund a throwaway testnet account. Testnet may be down; try again later. (${e})`);
+  }
+}
+
 async function demo() {
   const [payer, owner, agent, payee] = [Keypair.random(), Keypair.random(), Keypair.random(), Keypair.random()];
   console.log('Creating a throwaway smart account on testnet...');
-  try {
-    await Promise.all([payer, payee].map((k) => server.fundAddress(k.publicKey())));
-  } catch (e) {
-    throw new Error(`Friendbot could not fund the throwaway accounts. Testnet may be down; try again later. (${e})`);
-  }
+  await fund(payer, payee);
   const deployed = await ensureDeployed(payer);
   const verifier = deployed.verifier;
   const created = await submit(payer, Operation.createCustomContract({
@@ -71,10 +77,40 @@ async function demo() {
     console.log(`\nPaid 0.1 XLM through x402: ${explorer('tx', paid.transaction)}`);
     print('payee-cap on the next payment', await grade(subject(capped), payer));
   }
+
+  // Throwaway testnet key, kept out of git and out of the output, so the account can be graded again by address.
+  mkdirSync(new URL('../.agentgrade/', import.meta.url), { recursive: true });
+  const keyFile = `.agentgrade/agent-${account}.secret`;
+  writeFileSync(new URL(`../${keyFile}`, import.meta.url), agent.secret(), { mode: 0o600 });
+  console.log(`\nGrade a rule again by address: ${bare} is no policy, ${stock} OpenZeppelin spending_limit, ${capped} payee-cap.`);
+  console.log(`  AGENT_SECRET=$(cat ${keyFile}) npm run grade -- ${account} --rule ${capped} --payee ${payee.publicKey()}`);
 }
 
-if (process.argv[2] === 'demo') await demo();
-else {
-  console.error('usage: npm run demo');
+/** Grade one agent rule of any OpenZeppelin smart account on testnet, by simulation only. */
+async function gradeByAddress(args: string[]) {
+  const t = parseGradeArgs(args, process.env);
+  const payer = Keypair.random(); // pays nothing: it is only the simulation's source account
+  await fund(payer);
+  const rule: RuleView = await read(payer.publicKey(), t.account, 'get_context_rule', [u32(t.rule)]).catch((e: Error) => {
+    // 3000 is ContextRuleNotFound in OpenZeppelin's stellar-accounts.
+    throw e.message.includes('Error(Contract, #3000)') ? new Error(`rule: ${t.account} has no context rule ${t.rule}`) : e;
+  });
+  const { verifier, token } = agentSigner(rule, t.agent, t.token);
+  const results = await grade({ agent: { account: t.account, rule: t.rule, verifier, key: t.agent }, token, payee: t.payee, amount: t.amount }, payer);
+  print(`Rule ${t.rule} of ${t.account}, paying ${t.payee} with ${token}`, results);
+  if (results.some((r) => r.status !== 'pass')) process.exitCode = 1;
+}
+
+const usage = `usage:
+  npm run demo
+  AGENT_SECRET=S... npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>]`;
+
+const [command, ...args] = process.argv.slice(2);
+try {
+  if (command === 'demo') await demo();
+  else if (command === 'grade') await gradeByAddress(args);
+  else throw new Error('unknown command');
+} catch (e) {
+  console.error(`${e instanceof Error ? e.message : e}\n\n${usage}`);
   process.exitCode = 2;
 }

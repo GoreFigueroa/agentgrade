@@ -1,0 +1,24 @@
+# The full demo against testnet: Friendbot, real contracts, a real x402 payment. Run by hand, and weekly so we
+# learn early if testnet changes break it. Each run also extends the shared contracts' lifetime.
+name: demo
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run demo

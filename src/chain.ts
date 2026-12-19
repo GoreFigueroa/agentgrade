@@ -27,6 +27,19 @@ export async function submit(source: Keypair, op: xdr.Operation, data?: xdr.Soro
   return { hash: sent.hash, returnValue: got.returnValue };
 }
 
+/** Submit classic operations (trustlines, path payments), signed by every key given. */
+export async function submitClassic(source: Keypair, ops: xdr.Operation[], ...cosigners: Keypair[]) {
+  const b = new TransactionBuilder(await server.getAccount(source.publicKey()), { fee: BASE_FEE, networkPassphrase: NETWORK });
+  for (const op of ops) b.addOperation(op);
+  const tx = b.setTimeout(120).build();
+  tx.sign(source, ...cosigners);
+  const sent = await server.sendTransaction(tx);
+  if (sent.status !== 'PENDING') throw new Error(`transaction ${sent.hash} was not accepted: ${sent.status}`);
+  const got = await server.pollTransaction(sent.hash, { attempts: 30 });
+  if (got.status !== rpc.Api.GetTransactionStatus.SUCCESS) throw new Error(`transaction ${sent.hash} ended as ${got.status}`);
+  return sent.hash;
+}
+
 /**
  * Extend every entry a payment touches that has less than `days` left. Anyone can pay for this; it needs no
  * authorization from the account. OpenZeppelin's account tops its entries up to 30 days when they fall below 29, at

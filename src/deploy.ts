@@ -6,6 +6,8 @@ interface Code { wasm: string; hash: string; id?: string }
 const deployed = JSON.parse(readFileSync(new URL('../deployments.json', import.meta.url), 'utf8'));
 const contracts: Record<'account' | 'verifier' | 'payeeCap' | 'ozSpendingLimit', Code> = deployed.contracts;
 export const XLM_SAC: string = deployed.xlm;
+/** Circle's testnet USDC: the classic asset and its Stellar Asset Contract, the x402 package's testnet default. */
+export const USDC: { sac: string; code: string; issuer: string } = deployed.usdc;
 
 const codeKey = (hash: string) => xdr.LedgerKey.contractCode(new xdr.LedgerKeyContractCode({ hash: Buffer.from(hash, 'hex') }));
 

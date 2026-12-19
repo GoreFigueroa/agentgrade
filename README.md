@@ -19,6 +19,10 @@ npm run demo
 The demo deploys a fresh smart account, gives one agent key three rules, and grades each by simulation. It then makes
 one real x402 payment and prints the explorer links. It takes about a minute.
 
+`npm run demo -- --usdc` runs the same demo in Circle's testnet USDC, the x402 package's testnet default. It buys the
+USDC with Friendbot XLM on the testnet exchange, so it depends on other people's offers there; XLM is the default for
+that reason.
+
 If testnet no longer has the contracts in `deployments.json` (after a testnet reset, for example), the demo uploads
 the code in `wasm/` and deploys fresh copies. `npm test` checks that those files are the code deployed on testnet. If
 Friendbot is down, the demo stops and says so; run it again later.
@@ -71,7 +75,8 @@ All three rules expire in 30 days, which the demo sets, so all pass that check.
 - With no policy the agent pays, and it can also send the whole balance anywhere.
 - OpenZeppelin's `spending_limit` stops `approve` and caps the amount. It doesn't restrict the recipient, so the
   agent can send its whole allowance to anyone. Every payment emits `SpendingLimitEnforced`, and the x402
-  facilitator refuses any event that isn't the transfer. The payment also costs about 12× the ceiling: each payment
+  facilitator refuses any event that isn't the transfer. The payment also costs 12–16× the ceiling (594,000 to 823,000 stroops across our runs on Dec 16–19, while
+  `payee-cap` stayed near 18,600–18,900): each payment
   appends to a stored history, and the added bytes pay rent for the entry's whole remaining lifetime
   (`contracts/oz-spending-limit/src/test.rs` pins this). So that cost never falls, and a longer lifetime makes it
   higher.
@@ -84,6 +89,7 @@ Evidence from the run above:
 - Account: [`CCF76HKA…`](https://stellar.expert/explorer/testnet/contract/CCF76HKA3NYBZ3FF2VEWYEHQSJUEWLBVEEYHCA57TWY5GHFQR4DCTHCO)
 - `keepAlive`: [`1a60a01f…`](https://stellar.expert/explorer/testnet/tx/1a60a01f96ea689bbbe591d594f355c0b32a49d88598b7177f92056ec9e7d7de), [`55712d1a…`](https://stellar.expert/explorer/testnet/tx/55712d1a4e19ae13086163459cd1a4e31633f9bf45fa62849f7495e831cb54e3), [`6f6d2071…`](https://stellar.expert/explorer/testnet/tx/6f6d2071610ada9e6079a689f4889db999f50baf9003db099a9fe234113a6cbb)
 - x402 payment through `payee-cap`: [`82d54100…`](https://stellar.expert/explorer/testnet/tx/82d541000f7ab0530a982ceb1fabe0a3d38edeee193d4bf0d89c399d74204e92)
+- The same demo in USDC (Dec 19): x402 payment through `payee-cap` [`8bcc99c9…`](https://stellar.expert/explorer/testnet/tx/8bcc99c986e2a963a140573609c146eec244676e438409fb23d7a0c0e433f9ec), resource fee 18,911 stroops, the same verdicts on every check
 - `payee-cap` policy: [`CAJ7CIOE…`](https://stellar.expert/explorer/testnet/contract/CAJ7CIOEOKB2JDPBSNA7WHCGGFTCPKMFFHFUD3KHZZEYUORIMZKS2HAB)
 - OpenZeppelin `spending_limit`, deployed unchanged: [`CAMFMIHZ…`](https://stellar.expert/explorer/testnet/contract/CAMFMIHZGBG6WYPX53ARET3ZN3FZJW3VYG7T3K5LYNLK6QQACICJNH3C)
 - Ed25519 verifier: [`CAZ7NS6U…`](https://stellar.expert/explorer/testnet/contract/CAZ7NS6UOK3EFMJVHR4HIHOUZWOJGPGUUBOUSLIRP45GJUBT4CMRUM2D)

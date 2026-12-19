@@ -1,13 +1,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { Address, Keypair, Operation, rpc } from '@stellar/stellar-sdk';
+import { Address, Asset, Keypair, Operation, rpc } from '@stellar/stellar-sdk';
 import { addAgentRule, addr, externalSigner, i128, struct, u32, vec, type RuleSigner } from './account.ts';
-import { DAY, keepAlive, server, submit } from './chain.ts';
-import { ensureDeployed, XLM_SAC } from './deploy.ts';
+import { DAY, keepAlive, server, submit, submitClassic } from './chain.ts';
+import { ensureDeployed, USDC, XLM_SAC } from './deploy.ts';
 import { grade, read, simulatePayment, type Subject, x402 } from './grade.ts';
 import { agentSigner, parseGradeArgs, type RuleView } from './target.ts';
 import type { Result } from './judge.ts';
 
-const XLM = 10_000_000n; // stroops
+const UNIT = 10_000_000n; // XLM and testnet USDC both have 7 decimals
 const explorer = (kind: 'tx' | 'contract', id: string) => `https://stellar.expert/explorer/testnet/${kind}/${id}`;
 const mark = { pass: '✔', fail: '✖', inconclusive: '?' };
 
@@ -25,10 +25,28 @@ async function fund(...keys: Keypair[]) {
   }
 }
 
-async function demo() {
+/** Give the payer and payee USDC trustlines, and buy USDC for the payer with Friendbot XLM on the testnet exchange. */
+async function buyUsdc(payer: Keypair, payee: Keypair, amount: bigint) {
+  const usdc = new Asset(USDC.code, USDC.issuer);
+  const units = (n: bigint) => (Number(n) / Number(UNIT)).toFixed(7);
+  try {
+    await submitClassic(payer, [
+      Operation.changeTrust({ asset: usdc }),
+      Operation.changeTrust({ asset: usdc, source: payee.publicKey() }),
+      Operation.pathPaymentStrictReceive({ sendAsset: Asset.native(), sendMax: '1000', destination: payer.publicKey(), destAsset: usdc, destAmount: units(amount), path: [] }),
+    ], payee);
+  } catch (e) {
+    throw new Error(`Could not buy testnet USDC on the testnet exchange, which depends on other people's offers. Run the demo without --usdc. (${e})`);
+  }
+}
+
+async function demo(args: string[]) {
+  const usdc = args.includes('--usdc');
+  const [token, symbol] = usdc ? [USDC.sac, 'USDC'] : [XLM_SAC, 'XLM'];
   const [payer, owner, agent, payee] = [Keypair.random(), Keypair.random(), Keypair.random(), Keypair.random()];
-  console.log('Creating a throwaway smart account on testnet...');
+  console.log(`Creating a throwaway smart account on testnet, paying in ${symbol}...`);
   await fund(payer, payee);
+  if (usdc) await buyUsdc(payer, payee, 10n * UNIT);
   const deployed = await ensureDeployed(payer);
   const verifier = deployed.verifier;
   const created = await submit(payer, Operation.createCustomContract({
@@ -39,20 +57,20 @@ async function demo() {
   const account = Address.fromScVal(created.returnValue!).toString();
   console.log(`  account ${explorer('contract', account)}`);
   await submit(payer, Operation.invokeContractFunction({
-    contract: XLM_SAC, function: 'transfer', args: [addr(payer.publicKey()), addr(account), i128(10n * XLM)],
+    contract: token, function: 'transfer', args: [addr(payer.publicKey()), addr(account), i128(10n * UNIT)],
   }));
 
   const ownerSigner: RuleSigner = { account, rule: 0, verifier, key: owner };
-  const rule = { token: XLM_SAC, agent, verifier, validDays: 30 };
+  const rule = { token, agent, verifier, validDays: 30 };
   const bare = await addAgentRule(ownerSigner, payer, { ...rule, name: 'no policy', policies: [] });
   const capped = await addAgentRule(ownerSigner, payer, { ...rule, name: 'payee-cap', policies: [[deployed.payeeCap, struct({
-    payees: vec([addr(payee.publicKey())]), per_payment: i128(XLM / 2n), per_window: i128(2n * XLM), window_ledgers: u32(DAY),
+    payees: vec([addr(payee.publicKey())]), per_payment: i128(UNIT / 2n), per_window: i128(2n * UNIT), window_ledgers: u32(DAY),
   })]] });
   const stock = await addAgentRule(ownerSigner, payer, { ...rule, name: 'OZ spending_limit', policies: [[deployed.ozSpendingLimit, struct({
-    spending_limit: i128(2n * XLM), period_ledgers: u32(DAY),
+    spending_limit: i128(2n * UNIT), period_ledgers: u32(DAY),
   })]] });
 
-  const subject = (id: number): Subject => ({ agent: { account, rule: id, verifier, key: agent }, token: XLM_SAC, payee: payee.publicKey(), amount: XLM / 10n });
+  const subject = (id: number): Subject => ({ agent: { account, rule: id, verifier, key: agent }, token, payee: payee.publicKey(), amount: UNIT / 10n });
 
   const rules = [
     ['Token rule without a policy', bare],
@@ -74,7 +92,7 @@ async function demo() {
   else {
     const paid = await (await x402(subject(capped), payer)).settle();
     if (!paid.success) throw new Error(`x402 settlement failed: ${paid.errorReason}`);
-    console.log(`\nPaid 0.1 XLM through x402: ${explorer('tx', paid.transaction)}`);
+    console.log(`\nPaid 0.1 ${symbol} through x402: ${explorer('tx', paid.transaction)}`);
     print('payee-cap on the next payment', await grade(subject(capped), payer));
   }
 
@@ -102,12 +120,12 @@ async function gradeByAddress(args: string[]) {
 }
 
 const usage = `usage:
-  npm run demo
+  npm run demo [-- --usdc]
   AGENT_SECRET=S... npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>]`;
 
 const [command, ...args] = process.argv.slice(2);
 try {
-  if (command === 'demo') await demo();
+  if (command === 'demo') await demo(args);
   else if (command === 'grade') await gradeByAddress(args);
   else throw new Error('unknown command');
 } catch (e) {

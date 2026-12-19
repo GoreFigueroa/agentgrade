@@ -6,6 +6,8 @@ version = 4
 name = "agent-account"
 version = "0.1.0"
 dependencies = [
+ "ed25519-dalek",
+ "ed25519-verifier",
  "soroban-sdk",
  "stellar-accounts",
 ]

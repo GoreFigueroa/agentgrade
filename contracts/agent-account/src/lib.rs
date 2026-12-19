@@ -49,3 +49,6 @@ impl SmartAccount for AgentAccount {}
 
 #[contractimpl(contracttrait)]
 impl ExecutionEntryPoint for AgentAccount {}
+
+#[cfg(test)]
+mod test;

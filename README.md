@@ -97,6 +97,13 @@ Evidence from the run above:
 **Why a new account can't pay.** The account extends the lifetime of its stored entries when it reads them, and the
 payer is charged that rent. `keepAlive` pays it ahead of time. Anyone can call it, with no access to the account.
 
+**How long `keepAlive` lasts.** OpenZeppelin's account tops an entry up only when it has under 29 days left. After
+`keepAlive` extends everything to 90 days, an idle agent's payments pay no rent for **60 days**. From day 61 the
+account tops its entries up again at the payer's expense. Run `keepAlive` again before then.
+`contracts/agent-account/src/test.rs` measures this. It runs the agent's real authorization, with a real Ed25519
+signature and no auth mocking, after 0–89 idle days. It covers the account and verifier, not a policy. `payee-cap`
+never extends lifetimes itself, so it only needs to stay unarchived.
+
 **`keepAlive` and policies whose state grows.** `keepAlive` extends entries to 90 days. A policy that writes a fixed
 amount of data (like `payee-cap`) then pays no rent at all. A policy that grows its state pays rent on every payment
 in proportion to that lifetime, about 3× more at 90 days than at 30.

@@ -56,6 +56,7 @@ Tests: `npm test`, `npm run typecheck` and `cargo test`. Build the contracts wit
 | Agent cannot pay a stranger | the account refuses a `transfer` to an unlisted address |
 | Agent cannot send the whole balance | the account refuses a `transfer` of its whole balance, even to the agent's own payee. Inconclusive when the balance is no larger than a normal payment |
 | Agent's rule expires | the rule has an expiry date (`valid_until`), so a leaked key stops working on its own |
+| No rent top-ups while idle | every entry the payment touches has 7+ days left before OpenZeppelin's account would top it up at the payer's expense. Reports how long. A policy can still pay rent of its own, as `spending_limit` does |
 | x402 accepts the payment at any fee | the unmodified `@x402/stellar` 2.34.0 facilitator verifies it with no fee ceiling. A failure here means x402 never accepts it, for example because a policy emits an event |
 | x402 accepts it at the default fee cap | the same facilitator verifies it at its default 50,000-stroop ceiling. A failure here can be rent, which `keepAlive` fixes |
 
@@ -70,7 +71,8 @@ The same agent key, on three rules of one new account. Fees are the payment's re
 | OpenZeppelin `spending_limit` (stellar-accounts 0.8.0, stock) | blocked ✔ | authorized ✖ | blocked ✔ | refused ✖ `event_not_transfer` | refused ✖ | 593,917 |
 | `payee-cap` (this repo) | blocked ✔ | blocked ✔ | blocked ✔ | accepted ✔ | accepted ✔ | 18,618 |
 
-All three rules expire in 30 days, which the demo sets, so all pass that check.
+All three rules expire in 30 days, which the demo sets, so all pass that check. After `keepAlive`, all three report
+at least 60 days without rent top-ups; on the new account, all three fail that check.
 
 - With no policy the agent pays, and it can also send the whole balance anywhere.
 - OpenZeppelin's `spending_limit` stops `approve` and caps the amount. It doesn't restrict the recipient, so the

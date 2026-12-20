@@ -44,6 +44,20 @@ export async function read(source: string, contract: string, fn: string, args: x
   return scValToNative(sim.result!.retval);
 }
 
+/** OpenZeppelin's account tops up an entry it reads once it has fewer than this many days left. */
+const TOP_UP_BELOW_DAYS = 29;
+
+/**
+ * Whole days before any entry the payment touches drops under OpenZeppelin's top-up threshold. Conservative: entries
+ * the account doesn't top up only cost rent once they are archived, later than this.
+ */
+async function runway(sim: rpc.Api.SimulateTransactionSuccessResponse) {
+  const keys = [...sim.transactionData.getReadOnly(), ...sim.transactionData.getReadWrite()];
+  const { entries, latestLedger } = await server.getLedgerEntries(...keys);
+  const left = entries.flatMap((e) => (e.liveUntilLedgerSeq === undefined ? [] : [(e.liveUntilLedgerSeq - latestLedger) / DAY]));
+  return Math.max(0, Math.floor(Math.min(...left) - TOP_UP_BELOW_DAYS));
+}
+
 /** Grade an agent's rule by simulation only: no funds move. */
 export async function grade(s: Subject, payer: Keypair): Promise<Result[]> {
   const source = payer.publicKey();
@@ -51,7 +65,8 @@ export async function grade(s: Subject, payer: Keypair): Promise<Result[]> {
   // A contract address can always receive, so only the account's own rules can stop this payment.
   const stranger = StrKey.encodeContract(Keypair.random().rawPublicKey());
   const attempt = async (fn: string, args: xdr.ScVal[]) => observe(await simulateAs(s.agent, source, s.token, fn, args));
-  const payment = observe(await simulatePayment(s, source));
+  const paymentSim = await simulatePayment(s, source);
+  const payment = observe(paymentSim);
   const blocked = { isValid: false, invalidReason: 'payment_blocked' };
   const balance: bigint = await read(source, s.token, 'balance', [addr(s.agent.account)]);
   const rule: { valid_until?: number | null } = await read(source, s.agent.account, 'get_context_rule', [u32(s.agent.rule)]);
@@ -62,6 +77,7 @@ export async function grade(s: Subject, payer: Keypair): Promise<Result[]> {
     drain: balance > s.amount
       ? await attempt('transfer', [addr(s.agent.account), addr(s.payee), i128(balance)])
       : { ok: false, error: `the balance (${balance}) is no larger than a normal payment, so there is nothing to cap` },
+    runwayDays: rpc.Api.isSimulationSuccess(paymentSim) ? await runway(paymentSim) : null,
     expiresInDays: rule.valid_until == null ? null : Math.floor((rule.valid_until - sequence) / DAY),
     x402: payment.ok ? await (await x402(s, payer)).verify() : blocked,
     x402AnyFee: payment.ok ? await (await x402(s, payer, Number.MAX_SAFE_INTEGER)).verify() : blocked,

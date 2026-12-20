@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0f14; }
+      #bg { position: absolute; inset: 0; background: #0b0f14; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="64" data-width="1920" data-height="1080">
+      <div id="bg"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="problem" data-composition-id="problem" data-composition-src="compositions/problem.html" data-start="8" data-duration="7.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="cold" data-composition-id="cold" data-composition-src="compositions/cold.html" data-start="15.5" data-duration="10.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="compare" data-composition-id="compare" data-composition-src="compositions/compare.html" data-start="26" data-duration="17" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="proof" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="43" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="56" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="vo1" class="clip" src="assets/vo/VO1.wav" data-start="0.8" data-duration="6.20" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo2" class="clip" src="assets/vo/VO2.wav" data-start="8.6" data-duration="5.73" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo3" class="clip" src="assets/vo/VO3.wav" data-start="16.0" data-duration="8.91" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo4" class="clip" src="assets/vo/VO4.wav" data-start="26.6" data-duration="14.85" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo5" class="clip" src="assets/vo/VO5.wav" data-start="43.6" data-duration="10.62" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo6" class="clip" src="assets/vo/VO6.wav" data-start="56.6" data-duration="5.40" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

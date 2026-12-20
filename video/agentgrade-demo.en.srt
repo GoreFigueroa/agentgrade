@@ -1,0 +1,23 @@
+1
+00:00:00,800 --> 00:00:07,004
+Before you give an AI agent a Stellar wallet, check two things: it can't be drained, and it can still pay.
+
+2
+00:00:08,600 --> 00:00:14,332
+A token rule with no policy lets the agent approve a spender, pay a stranger, or send everything.
+
+3
+00:00:16,000 --> 00:00:24,913
+Add a policy, and x402 may refuse every payment. Even a brand-new account fails: rent pushes it past the 50,000-stroop fee ceiling.
+
+4
+00:00:26,600 --> 00:00:41,446
+agentgrade signs as the agent and simulates. No policy: it pays, but it can be drained. OpenZeppelin's stock spending_limit: it can pay a stranger, and x402 refuses its event at any fee. payee-cap passes all eight checks.
+
+5
+00:00:43,600 --> 00:00:54,221
+keepAlive pays the rent ahead of time. Then a real x402 payment settles on testnet, for under 19,000 stroops. And the account stays rent-free for 60 idle days.
+
+6
+00:00:56,600 --> 00:01:02,002
+Grade your own agent's rule with one command. Safe and payable aren't the same test. Run both.

@@ -1,0 +1,30 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; background: #0b0f14; color: #e8edf2; font-family: Inter, sans-serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.ok { color: #3ddc84; } .bad { color: #ff5d5d; } .dim { color: #7d8a99; } .accent { color: #f5c451; }
+.term { position: absolute; left: 160px; top: 150px; width: 1600px; background: #11161d; border: 1px solid #222a35;
+  border-radius: 14px; padding: 34px 40px; font-family: 'JetBrains Mono', monospace; font-size: 26px; line-height: 1.6; }
+.row { white-space: pre; opacity: 0; }
+.note { position: absolute; left: 160px; bottom: 96px; font-size: 28px; color: #7d8a99; }
+.hl { position: absolute; border: 3px solid #f5c451; border-radius: 10px; opacity: 0; }
+</style>
+  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080">
+
+    <div class="term" style="top:110px;font-size:24px;padding:24px 34px">
+      <div id="proof-r0" class="row">keepAlive extended 12 entries: <span class="dim">tx 64564e28…</span></div>
+      <div id="proof-r1" class="row"><span class="ok">Paid 0.1 XLM through x402:</span> <span class="dim">tx 5a2a8b8c…</span></div>
+    </div>
+    <img id="proof-shot" src="assets/x402-tx.png" style="position:absolute;left:460px;top:270px;width:1000px;border-radius:12px;border:1px solid #222a35;opacity:0" />
+    <div id="proof-n" class="note" style="opacity:0">The x402 payment on stellar.expert (testnet). An idle account then stays rent-free for 60 days, measured in the repo's tests.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#proof-r0", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, 0.30);
+    tl.fromTo("#proof-r1", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, 2.50);
+    tl.fromTo("#proof-shot", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 3.4);
+    tl.fromTo("#proof-n", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.0);
+    tl.fromTo("#proof-shot", { scale: 1 }, { scale: 1.05, duration: 8.5, ease: "none" }, 4.1);
+    window.__timelines["proof"] = tl;
+  </script>
+</template>

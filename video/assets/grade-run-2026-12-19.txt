@@ -1,0 +1,14 @@
+
+> agentgrade@0.1.0 grade
+> node src/cli.ts grade CDJKVVZLKW2FLGIJ6FJPVJA45PKJC3W3H6VH4F2GGJBF2GTOXFYUKBAL --rule 2 --payee GCZL3DLG4ROREKJLIBCMZGK5KE3WIL5FNXTILTZNVULUBPACSGSARLYS
+
+
+Rule 2 of CDJKVVZLKW2FLGIJ6FJPVJA45PKJC3W3H6VH4F2GGJBF2GTOXFYUKBAL, paying GCZL3DLG4ROREKJLIBCMZGK5KE3WIL5FNXTILTZNVULUBPACSGSARLYS with CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+  ✔ Agent can pay its payee                  resource fee 18764 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✔ No rent top-ups while idle               for at least 60 days; run keepAlive before then
+  ✔ x402 accepts the payment at any fee      only a transfer event
+  ✔ x402 accepts it at the default fee cap   50,000 stroops

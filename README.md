@@ -1,6 +1,10 @@
 # agentgrade
 
-Grades a Stellar agent account on two questions: **is it safe**, and **can it actually pay through x402?**
+**Before you give an AI agent a Stellar wallet, check that it can't be drained, and that it can still pay.**
+
+AI agents are getting Stellar smart accounts to pay for APIs over x402. agentgrade signs as your agent and simulates
+the payments it shouldn't be able to make: `approve`, a stranger, the whole balance. Then it asks the real x402
+facilitator whether it will accept the ones it should. One command, and no funds move.
 
 It is for developers who give an AI agent a key on an [OpenZeppelin smart account](https://github.com/OpenZeppelin/stellar-contracts).
 Those two goals pull against each other. A token rule with no policy also lets the agent `approve` a spender. A policy

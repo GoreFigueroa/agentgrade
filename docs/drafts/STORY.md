@@ -34,7 +34,7 @@ OpenZeppelin's stock policies, factually. Other teams' products stay unnamed.
 3. **Insight:** the usual fix, a spending policy, can make the wallet unable to pay. The x402 facilitator refuses
    any payment that emits an event besides the transfer, and any payment over 50,000 stroops in resource fees. A
    new account is also over that ceiling, because of rent.
-4. **Product:** agentgrade grades one agent rule on seven checks by simulation. It also ships `keepAlive`, which
+4. **Product:** agentgrade grades one agent rule on eight checks by simulation. It also ships `keepAlive`, which
    pays the rent ahead of time, and `payee-cap`, a reference policy that passes every check.
 5. **Proof (testnet, README links):**
 
@@ -56,7 +56,7 @@ OpenZeppelin's stock policies, factually. Other teams' products stay unnamed.
 | 0–8 s | Title card: the positioning line | "Before you give an AI agent a Stellar wallet, check two things: it can't be drained, and it can still pay." |
 | 8–20 s | A smart account with an agent rule; the `approve` call | "A token rule with no policy lets the agent approve a spender, pay a stranger, or send everything." |
 | 20–35 s | `npm run demo`, the "New account" block, x402 refused | "Add a policy, and x402 may refuse every payment. A new account fails too: rent pushes it past the 50,000-stroop ceiling." |
-| 35–55 s | The "After keepAlive" block, three rules | "agentgrade signs as the agent and simulates. With no policy it pays but can be drained. OpenZeppelin's stock spending limit lets it pay a stranger, and x402 refuses its event at any fee. payee-cap passes all seven checks." |
+| 35–55 s | The "After keepAlive" block, three rules | "agentgrade signs as the agent and simulates. With no policy it pays but can be drained. OpenZeppelin's stock spending limit lets it pay a stranger, and x402 refuses its event at any fee. payee-cap passes all eight checks." |
 | 55–65 s | "Paid 0.1 USDC through x402" plus the explorer page | "keepAlive pays the rent ahead of time. Then a real x402 payment settles for 18,911 stroops, and the account stays rent-free for 60 idle days." |
 | 65–75 s | `npm run grade -- <account>`, exit code 0; closing card | "Grade your own agent's rule in one command. Safe and payable aren't the same test. Run both." |
 
@@ -72,7 +72,7 @@ grades one agent rule of an OpenZeppelin smart account by simulation:
 
 On testnet, a rule with no policy pays but can be drained. OpenZeppelin's stock `spending_limit` (0.8.0) lets the
 agent pay any recipient, and x402 refuses its payments at any fee because the policy emits an event. Our reference
-policy, `payee-cap`, passes all seven checks and settles x402 payments in XLM and USDC for under 19,000 stroops.
+policy, `payee-cap`, passes all eight checks and settles x402 payments in XLM and USDC for under 19,000 stroops.
 `keepAlive` pays an account's rent ahead of time, so a new or idle account can pay at all. A test measures that this
 lasts 60 idle days.
 

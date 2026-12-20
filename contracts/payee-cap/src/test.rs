@@ -1,3 +1,4 @@
+extern crate std;
 use soroban_sdk::{
     auth::{Context, ContractContext},
     testutils::{Address as _, Events, Ledger, MuxedAddress as _},
@@ -199,15 +200,55 @@ fn blocks_payments_that_exceed_the_window_cap() {
 }
 
 #[test]
-fn window_cap_resets_only_after_the_full_window() {
+fn blocks_the_double_spend_around_a_window_restart() {
+    let s = Setup::installed();
+    s.e.ledger().set_sequence_number(1_000 + WINDOW - 1);
+    s.pay(60).unwrap();
+    s.pay(40).unwrap();
+    s.e.ledger().set_sequence_number(1_000 + WINDOW);
+    assert_eq!(s.pay(1), denied(CapError::OverWindowCap));
+}
+
+#[test]
+fn budget_returns_within_one_bucket_after_the_full_window() {
     let s = Setup::installed();
     s.pay(60).unwrap();
     s.pay(40).unwrap();
     s.e.ledger().set_sequence_number(1_000 + WINDOW - 1);
     assert_eq!(s.pay(1), denied(CapError::OverWindowCap));
-    s.e.ledger().set_sequence_number(1_000 + WINDOW);
+    s.e.ledger()
+        .set_sequence_number(1_000 + WINDOW + WINDOW.div_ceil(8));
     assert_eq!(s.pay(60), Ok(()));
     assert_eq!(s.pay(41), denied(CapError::OverWindowCap));
+}
+
+#[test]
+fn never_more_than_the_window_cap_in_any_span_of_window_ledgers() {
+    let s = Setup::installed();
+    let mut seed: u32 = 7;
+    let mut paid: std::vec::Vec<(u32, i128)> = std::vec::Vec::new();
+    let mut ledger = 1_000;
+    for _ in 0..2_000 {
+        seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+        ledger += seed % 9; // sometimes the same ledger, sometimes a jump
+        s.e.ledger().set_sequence_number(ledger);
+        let amount = 1 + (seed >> 8) as i128 % 60;
+        if s.pay(amount).is_ok() {
+            paid.push((ledger, amount));
+        }
+    }
+    assert!(paid.len() > 100, "the schedule should accept many payments");
+    for &(start, _) in &paid {
+        let spent: i128 = paid
+            .iter()
+            .filter(|(l, _)| *l >= start && *l < start + WINDOW)
+            .map(|(_, a)| a)
+            .sum();
+        assert!(
+            spent <= 100,
+            "{spent} spent in the {WINDOW} ledgers from {start}"
+        );
+    }
 }
 
 #[test]

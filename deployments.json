@@ -13,8 +13,8 @@
     },
     "payeeCap": {
       "wasm": "payee_cap.wasm",
-      "hash": "53775a9174e1e07554e3d81707ab359c44d21c48820be1342a352e78da54ea7d",
-      "id": "CAJ7CIOEOKB2JDPBSNA7WHCGGFTCPKMFFHFUD3KHZZEYUORIMZKS2HAB"
+      "hash": "f7181de28a26dcff70fc82fcdb03cb8238a2e0d5e6fdb01de0b2ecef4b1f25ee",
+      "id": "CCB76BGP2HLAIGJQFKRGQ3FKQFFHAOMY4YAEWXWRIQHR6LNY3IDKAQZY"
     },
     "ozSpendingLimit": {
       "wasm": "oz_spending_limit.wasm",

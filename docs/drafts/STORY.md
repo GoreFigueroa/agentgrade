@@ -41,8 +41,8 @@ OpenZeppelin's stock policies, factually. Other teams' products stay unnamed.
    | Rule | Safe? | x402? | Fee |
    |---|---|---|---|
    | No policy | ✖ approve, stranger, whole balance | ✔ | 16,161 |
-   | OpenZeppelin `spending_limit` 0.8.0 | ✖ stranger | ✖ at any fee (`event_not_transfer`) | 594k–823k |
-   | `payee-cap` | ✔ | ✔, settled in XLM and USDC | 18,618–18,911 |
+   | OpenZeppelin `spending_limit` 0.8.0 | ✖ stranger | ✖ at any fee (`event_not_transfer`) | 594k–846k |
+   | `payee-cap` | ✔ | ✔, settled in XLM and USDC | 18,618–18,911 (18,764 with the rolling window) |
 
    After `keepAlive`, an idle account pays no rent for 60 days, which a test measures.
 6. **Why now:** `stellar-accounts` 0.8.0 shipped on Oct 20, 2026 and `@x402/stellar` 2.34.0 on Dec 10, 2026. Agent
@@ -78,7 +78,7 @@ lasts 60 idle days.
 
 - **Run it:** `npm ci && npm run demo`. Testnet only, no keys needed.
 - **Grade your own rule:** `npm run grade -- <account> --rule N --payee G…`.
-- **Unfinished:** grading needs the agent's key; the cap window is fixed, not rolling; the code is unaudited.
+- **Unfinished:** grading needs the agent's key; the code is unaudited.
 
 ## Consistency check
 

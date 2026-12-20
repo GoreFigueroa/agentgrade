@@ -64,16 +64,16 @@ Tests: `npm test`, `npm run typecheck` and `cargo test`. Build the contracts wit
 | x402 accepts the payment at any fee | the unmodified `@x402/stellar` 2.34.0 facilitator verifies it with no fee ceiling. A failure here means x402 never accepts it, for example because a policy emits an event |
 | x402 accepts it at the default fee cap | the same facilitator verifies it at its default 50,000-stroop ceiling. A failure here can be rent, which `keepAlive` fixes |
 
-## Results (testnet, Dec 16, 2026)
+## Results (testnet, Dec 19, 2026)
 
 The same agent key, on three rules of one new account. Fees are the payment's resource fee in stroops, after
 `keepAlive`.
 
 | Rule | approve | stranger | whole balance | x402, any fee | x402, default cap | Fee |
 |---|---|---|---|---|---|---|
-| Token rule, no policy | authorized ✖ | authorized ✖ | authorized ✖ | accepted ✔ | accepted ✔ | 16,161 |
-| OpenZeppelin `spending_limit` (stellar-accounts 0.8.0, stock) | blocked ✔ | authorized ✖ | blocked ✔ | refused ✖ `event_not_transfer` | refused ✖ | 593,917 |
-| `payee-cap` (this repo) | blocked ✔ | blocked ✔ | blocked ✔ | accepted ✔ | accepted ✔ | 18,618 |
+| Token rule, no policy | authorized ✖ | authorized ✖ | authorized ✖ | accepted ✔ | accepted ✔ | 16,214 |
+| OpenZeppelin `spending_limit` (stellar-accounts 0.8.0, stock) | blocked ✔ | authorized ✖ | blocked ✔ | refused ✖ `event_not_transfer` | refused ✖ | 845,475 |
+| `payee-cap` (this repo) | blocked ✔ | blocked ✔ | blocked ✔ | accepted ✔ | accepted ✔ | 18,764 |
 
 All three rules expire in 30 days, which the demo sets, so all pass that check. After `keepAlive`, all three report
 at least 60 days without rent top-ups; on the new account, all three fail that check.
@@ -81,8 +81,8 @@ at least 60 days without rent top-ups; on the new account, all three fail that c
 - With no policy the agent pays, and it can also send the whole balance anywhere.
 - OpenZeppelin's `spending_limit` stops `approve` and caps the amount. It doesn't restrict the recipient, so the
   agent can send its whole allowance to anyone. Every payment emits `SpendingLimitEnforced`, and the x402
-  facilitator refuses any event that isn't the transfer. The payment also costs 12–16× the ceiling (594,000 to 823,000 stroops across our runs on Dec 16–19, while
-  `payee-cap` stayed near 18,600–18,900): each payment
+  facilitator refuses any event that isn't the transfer. The payment also costs 12–17× the ceiling (594,000 to 846,000 stroops across our runs on Dec 16–19, while
+  `payee-cap` stayed between 18,600 and 18,950): each payment
   appends to a stored history, and the added bytes pay rent for the entry's whole remaining lifetime
   (`contracts/oz-spending-limit/src/test.rs` pins this). So that cost never falls, and a longer lifetime makes it
   higher.
@@ -92,11 +92,11 @@ at least 60 days without rent top-ups; on the new account, all three fail that c
 
 Evidence from the run above:
 
-- Account: [`CCF76HKA…`](https://stellar.expert/explorer/testnet/contract/CCF76HKA3NYBZ3FF2VEWYEHQSJUEWLBVEEYHCA57TWY5GHFQR4DCTHCO)
-- `keepAlive`: [`1a60a01f…`](https://stellar.expert/explorer/testnet/tx/1a60a01f96ea689bbbe591d594f355c0b32a49d88598b7177f92056ec9e7d7de), [`55712d1a…`](https://stellar.expert/explorer/testnet/tx/55712d1a4e19ae13086163459cd1a4e31633f9bf45fa62849f7495e831cb54e3), [`6f6d2071…`](https://stellar.expert/explorer/testnet/tx/6f6d2071610ada9e6079a689f4889db999f50baf9003db099a9fe234113a6cbb)
-- x402 payment through `payee-cap`: [`82d54100…`](https://stellar.expert/explorer/testnet/tx/82d541000f7ab0530a982ceb1fabe0a3d38edeee193d4bf0d89c399d74204e92)
-- The same demo in USDC (Dec 19): x402 payment through `payee-cap` [`8bcc99c9…`](https://stellar.expert/explorer/testnet/tx/8bcc99c986e2a963a140573609c146eec244676e438409fb23d7a0c0e433f9ec), resource fee 18,911 stroops, the same verdicts on every check
-- `payee-cap` policy: [`CAJ7CIOE…`](https://stellar.expert/explorer/testnet/contract/CAJ7CIOEOKB2JDPBSNA7WHCGGFTCPKMFFHFUD3KHZZEYUORIMZKS2HAB)
+- Account: [`CDJKVVZL…`](https://stellar.expert/explorer/testnet/contract/CDJKVVZLKW2FLGIJ6FJPVJA45PKJC3W3H6VH4F2GGJBF2GTOXFYUKBAL)
+- `keepAlive`: [`90734fe4…`](https://stellar.expert/explorer/testnet/tx/90734fe423812880c2fb9175afad59cb760915e985caa1ddb38cf8118145e513), [`b5e98ad2…`](https://stellar.expert/explorer/testnet/tx/b5e98ad257fed01b4a7cca896a6798aa920ee5b5d3e112c47fa4aa69a062f910), [`64564e28…`](https://stellar.expert/explorer/testnet/tx/64564e28d304bf619ad85db7c0dcbf5195d0c459f764404ed17ccc14397306e1)
+- x402 payment through `payee-cap`: [`5a2a8b8c…`](https://stellar.expert/explorer/testnet/tx/5a2a8b8cdb1c63f1085eb41124637dfb499506f843375106cb7fab7ab1419f23)
+- The same demo in USDC (Dec 19, before the rolling window): x402 payment through `payee-cap` [`8bcc99c9…`](https://stellar.expert/explorer/testnet/tx/8bcc99c986e2a963a140573609c146eec244676e438409fb23d7a0c0e433f9ec), resource fee 18,911 stroops, the same verdicts on every check
+- `payee-cap` policy: [`CCB76BGP…`](https://stellar.expert/explorer/testnet/contract/CCB76BGP2HLAIGJQFKRGQ3FKQFFHAOMY4YAEWXWRIQHR6LNY3IDKAQZY)
 - OpenZeppelin `spending_limit`, deployed unchanged: [`CAMFMIHZ…`](https://stellar.expert/explorer/testnet/contract/CAMFMIHZGBG6WYPX53ARET3ZN3FZJW3VYG7T3K5LYNLK6QQACICJNH3C)
 - Ed25519 verifier: [`CAZ7NS6U…`](https://stellar.expert/explorer/testnet/contract/CAZ7NS6UOK3EFMJVHR4HIHOUZWOJGPGUUBOUSLIRP45GJUBT4CMRUM2D)
 
@@ -116,8 +116,8 @@ in proportion to that lifetime, about 3× more at 90 days than at 30.
 
 ## What's here
 
-- `contracts/payee-cap`: the reference policy. Transfers only, to listed payees, with a per-payment and a per-window
-  cap. It emits no event when paying and overwrites one fixed-size entry.
+- `contracts/payee-cap`: the reference policy. Transfers only, to listed payees, with a per-payment cap and a rolling
+  per-window cap. It emits no event when paying and overwrites one fixed-size entry.
 - `contracts/oz-spending-limit`: OpenZeppelin's stock `spending_limit` policy, unchanged, wrapped to deploy.
 - `contracts/agent-account`, `contracts/ed25519-verifier`: OpenZeppelin `stellar-accounts` 0.8.0, wrapped to deploy.
   That release requires `soroban-sdk` 28, so the contracts use 28 rather than 30.
@@ -127,7 +127,8 @@ in proportion to that lifetime, about 3× more at 90 days than at 30.
 ## Limits
 
 - Unaudited, and testnet only.
-- The cap window is fixed, not rolling. Around a window restart an agent can spend up to twice the window cap.
+- `payee-cap`'s window rolls in 8 buckets: in no span of `window_ledgers` can the agent spend more than the cap, but
+  spent budget comes back up to 1/8 of a window later than an exact rolling window would allow.
 - The x402 facilitator runs inside the demo process, with its default settings. It isn't a hosted service.
 - Grading by address needs the agent's secret key and supports only External Ed25519 signers. Grading without the
   key (copying the account's state into a local test environment) isn't built.

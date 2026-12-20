@@ -4,9 +4,10 @@
 //! and a per-window cap. Built to stay payable through x402: a payment emits no policy event, never extends a TTL,
 //! and overwrites one fixed-size entry instead of growing a history.
 //!
-//! The window starts at install, and restarts at the first payment made after `window_ledgers` have passed. Around a
-//! restart, an agent can therefore spend up to twice `per_window` within a span of `window_ledgers`. A rolling window
-//! would need a history.
+//! The window rolls: in no span of `window_ledgers` ledgers can the agent spend more than `per_window`. It is kept in
+//! fixed-size state: the window is split into 8 buckets, and a payment must fit under the cap counting the last 9
+//! buckets, which cover every span of `window_ledgers` ending now. So spent budget comes back up to one bucket (1/8 of
+//! the window) later than an exact rolling window would allow, never earlier.
 #![no_std]
 use soroban_sdk::{
     auth::{Context, ContractContext},
@@ -22,6 +23,9 @@ use stellar_accounts::{
 mod test;
 
 pub const MAX_PAYEES: u32 = 32;
+/// The window is split into this many buckets; one more is kept so any span of the window fits inside them.
+const BUCKETS: u32 = 8;
+const SLOTS: u32 = BUCKETS + 1;
 
 #[contracterror]
 #[derive(Copy, Clone, Debug, PartialEq)]
@@ -46,11 +50,42 @@ pub struct CapParams {
     pub window_ledgers: u32,
 }
 
-/// Fixed size: overwritten on each payment, so it never owes rent for growth.
+/// Fixed size (always `SLOTS` totals): overwritten on each payment, so it never owes rent for growth.
 #[contracttype]
 struct Window {
-    start: u32,
-    spent: i128,
+    /// Index of the newest bucket, counted from ledger 0 in buckets of `window_ledgers / BUCKETS`, rounded up.
+    newest: u32,
+    /// Amount spent per bucket, in a ring indexed by `bucket % SLOTS`.
+    spent: Vec<i128>,
+}
+
+impl Window {
+    fn new(e: &Env, bucket: u32) -> Self {
+        let mut spent = Vec::new(e);
+        for _ in 0..SLOTS {
+            spent.push_back(0);
+        }
+        Window {
+            newest: bucket,
+            spent,
+        }
+    }
+
+    /// Clears the buckets that fell out of the window since the newest one, then makes `bucket` the newest.
+    fn advance(&mut self, bucket: u32) {
+        for b in self.newest + 1..=bucket.min(self.newest + SLOTS) {
+            self.spent.set(b % SLOTS, 0);
+        }
+        self.newest = self.newest.max(bucket);
+    }
+
+    fn total(&self) -> i128 {
+        self.spent.iter().sum()
+    }
+}
+
+fn bucket(e: &Env, window_ledgers: u32) -> u32 {
+    e.ledger().sequence() / window_ledgers.div_ceil(BUCKETS)
 }
 
 /// Both entries belong to one (smart account, context rule id).
@@ -101,17 +136,15 @@ impl Policy for PayeeCap {
         let mut window: Window = store
             .get(&key)
             .unwrap_or_else(|| panic_with_error!(e, CapError::NotInstalled));
-        let now = e.ledger().sequence();
-        if now - window.start >= params.window_ledgers {
-            window = Window {
-                start: now,
-                spent: 0,
-            };
-        }
-        if amount > params.per_window - window.spent {
+        let now = bucket(e, params.window_ledgers);
+        window.advance(now);
+        if amount > params.per_window - window.total() {
             panic_with_error!(e, CapError::OverWindowCap)
         }
-        window.spent += amount;
+        let slot = now % SLOTS;
+        window
+            .spent
+            .set(slot, window.spent.get_unchecked(slot) + amount);
         store.set(&key, &window);
     }
 
@@ -143,10 +176,7 @@ impl Policy for PayeeCap {
         // Created here so the owner pays for the new entry, not the first payment.
         store.set(
             &Key::Window(smart_account, context_rule.id),
-            &Window {
-                start: e.ledger().sequence(),
-                spent: 0,
-            },
+            &Window::new(e, bucket(e, p.window_ledgers)),
         );
     }
 

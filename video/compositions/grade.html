@@ -1,0 +1,126 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; }
+    #grade { position: absolute; inset: 0; color: #f4f4f5; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+    #grade .chip { position: absolute; left: 100px; top: 980px; font: 400 23px/1 "Inter", sans-serif; color: #f4f4f5; background: rgba(255,255,255,.07); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 10px 18px 10px 16px; display: flex; align-items: center; gap: 10px; }
+    #grade .chip i { width: 10px; height: 10px; border-radius: 50%; background: #3BD37A; }
+    #grade .eyebrow { position: absolute; left: 100px; top: 84px; font: 500 24px/1 "Geist Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,244,245,.78);
+      display: flex; align-items: center; gap: 16px; }
+    #grade .eyebrow::before { content: ""; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid rgba(244,244,245,.75); }
+    #grd-title { position: absolute; left: 100px; top: 126px; font: 400 72px/1.06 "Inter", sans-serif; letter-spacing: -.03em; white-space: nowrap; }
+    #grd-title span { display: inline-block; margin-right: 18px; }
+    #grd-cam { position: absolute; inset: 0; transform-origin: 82% 55%; }
+    #grade .lab { position: absolute; left: 100px; height: 46px; font: 500 32px/46px "Inter", sans-serif; white-space: nowrap; color: #f4f4f5; }
+    #grade .hd { position: absolute; top: 248px; white-space: nowrap; }
+    #grade .hd b { display: block; font: 500 32px/1 "Inter", sans-serif; }
+    #grade .hd small { display: block; margin-top: 10px; font: 500 20px/1 "Geist Mono", monospace; color: #9a9aa4; }
+    #grade .cell { position: absolute; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font: 500 24px/1 "Inter", sans-serif; }
+    #grade .cell.ok { color: #3BD37A; background: rgba(59,211,122,.14); box-shadow: inset 0 0 0 1.5px rgba(59,211,122,.7); }
+    #grade .cell.bad { color: #f87171; background: rgba(248,113,113,.16); box-shadow: inset 0 0 0 1.5px rgba(248,113,113,.75); }
+    #grade .fee { position: absolute; top: 806px; font: 500 28px/1 "Geist Mono", monospace; white-space: nowrap; }
+    #grade .fee i { font-style: normal; color: #9a9aa4; font-size: 20px; }
+    #grd-fl { position: absolute; left: 100px; top: 806px; font: 500 28px/1 "Inter", sans-serif; color: #9a9aa4; }
+    #grade .pill { position: absolute; top: 858px; padding: 10px 18px; border-radius: 999px; font: 500 26px/1 "Inter", sans-serif; white-space: nowrap; }
+    #grade .pill.bad { color: #fff; background: #7a2e2e; box-shadow: 0 0 0 1.5px rgba(248,113,113,.7); }
+    #grade .pill.ok { color: #fff; background: #256b42; box-shadow: 0 0 0 1.5px rgba(59,211,122,.7); }
+    #grd-sep { position: absolute; left: 100px; top: 790px; width: 1720px; height: 1px; background: linear-gradient(90deg, rgba(244,244,245,.35), rgba(244,244,245,.1)); transform-origin: 0 50%; }
+    #grd-box { position: absolute; left: 0; top: 0; overflow: visible; }
+    #grd-box rect { fill: none; stroke: #3BD37A; stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    #grade .note { position: absolute; font: 400 24px/1.35 "Geist Mono", monospace; color: #f4f4f5; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(14px); border-radius: 12px; padding: 10px 18px; white-space: nowrap; }
+    #grade .note svg { position: absolute; overflow: visible; }
+    #grade .note path { fill: none; stroke: rgba(244,244,245,.55); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <div id="grade" data-composition-id="grade" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div class="eyebrow" id="grd-eb">npm run demo · after keepAlive</div>
+    <div id="grd-title"><span id="grd-w1">One</span><span id="grd-w2">agent</span><span id="grd-w3">key.</span><span id="grd-w4">Three</span><span id="grd-w5">rules.</span><span id="grd-w6">Eight</span><span id="grd-w7">checks.</span></div>
+    <div id="grd-cam">
+      <div class="lab" id="grd-l1" style="top:330px">Agent can pay its payee</div>
+      <div class="lab" id="grd-l2" style="top:388px">Agent cannot approve a spender</div>
+      <div class="lab" id="grd-l3" style="top:446px">Agent cannot pay a stranger</div>
+      <div class="lab" id="grd-l4" style="top:504px">Agent cannot send the whole balance</div>
+      <div class="lab" id="grd-l5" style="top:562px">Agent's rule expires</div>
+      <div class="lab" id="grd-l6" style="top:620px">No rent top-ups while idle</div>
+      <div class="lab" id="grd-l7" style="top:678px">x402 accepts the payment at any fee</div>
+      <div class="lab" id="grd-l8" style="top:736px">x402 accepts it at the default fee cap</div>
+      
+<div class="hd" id="grd-h1" style="left:820px"><b>No policy</b><small>token rule only</small></div>
+      <div class="hd" id="grd-h2" style="left:1170px"><b>spending_limit</b><small>OpenZeppelin, stock</small></div>
+      <div class="hd" id="grd-h3" style="left:1520px"><b>payee-cap</b><small>this repo</small></div>
+      
+<div class="cell ok c1" id="grd-c1-1" style="left:820px; top:330px">✔</div>
+      <div class="cell bad c1" id="grd-c1-2" style="left:820px; top:388px">✖</div>
+      <div class="cell bad c1" id="grd-c1-3" style="left:820px; top:446px">✖</div>
+      <div class="cell bad c1" id="grd-c1-4" style="left:820px; top:504px">✖</div>
+      <div class="cell ok c1" id="grd-c1-5" style="left:820px; top:562px">✔</div>
+      <div class="cell ok c1" id="grd-c1-6" style="left:820px; top:620px">✔</div>
+      <div class="cell ok c1" id="grd-c1-7" style="left:820px; top:678px">✔</div>
+      <div class="cell ok c1" id="grd-c1-8" style="left:820px; top:736px">✔</div>
+      <div class="cell ok c2" id="grd-c2-1" style="left:1170px; top:330px">✔</div>
+      <div class="cell ok c2" id="grd-c2-2" style="left:1170px; top:388px">✔</div>
+      <div class="cell bad c2" id="grd-c2-3" style="left:1170px; top:446px">✖</div>
+      <div class="cell ok c2" id="grd-c2-4" style="left:1170px; top:504px">✔</div>
+      <div class="cell ok c2" id="grd-c2-5" style="left:1170px; top:562px">✔</div>
+      <div class="cell ok c2" id="grd-c2-6" style="left:1170px; top:620px">✔</div>
+      <div class="cell bad c2" id="grd-c2-7" style="left:1170px; top:678px">✖</div>
+      <div class="cell bad c2" id="grd-c2-8" style="left:1170px; top:736px">✖</div>
+      <div class="cell ok c3" id="grd-c3-1" style="left:1520px; top:330px">✔</div>
+      <div class="cell ok c3" id="grd-c3-2" style="left:1520px; top:388px">✔</div>
+      <div class="cell ok c3" id="grd-c3-3" style="left:1520px; top:446px">✔</div>
+      <div class="cell ok c3" id="grd-c3-4" style="left:1520px; top:504px">✔</div>
+      <div class="cell ok c3" id="grd-c3-5" style="left:1520px; top:562px">✔</div>
+      <div class="cell ok c3" id="grd-c3-6" style="left:1520px; top:620px">✔</div>
+      <div class="cell ok c3" id="grd-c3-7" style="left:1520px; top:678px">✔</div>
+      <div class="cell ok c3" id="grd-c3-8" style="left:1520px; top:736px">✔</div>
+      
+<div class="fee" id="grd-f1" style="left:820px">16,214 <i>stroops</i></div>
+      <div class="fee" id="grd-f2" style="left:1170px">845,475 <i>stroops</i></div>
+      <div class="fee" id="grd-f3" style="left:1520px">18,764 <i>stroops</i></div>
+      
+<div class="pill bad" id="grd-p1" style="left:820px">Drainable</div>
+      <div class="pill bad" id="grd-p2" style="left:1170px">x402 refuses it</div>
+      <div class="pill ok" id="grd-p3" style="left:1520px">8 / 8</div>
+      
+      <div id="grd-sep"></div>
+      <div id="grd-fl">resource fee</div>
+      <svg id="grd-box" width="1920" height="1080" viewBox="0 0 1920 1080"><rect pathLength="1" x="1496" y="226" width="330" height="696" rx="16" /></svg>
+      <div class="note" id="grd-n1" style="left:1238px; top:440px">pays a<br>stranger<svg width="10" height="10"><path d="M-8 22 C-26 24 -44 26 -60 30" /><path d="M-50 20 L-62 30 L-48 38" /></svg></div>
+      <div class="note" id="grd-n2" style="left:1238px; top:672px">x402 says<br>no, at any fee<svg width="10" height="10"><path d="M-8 22 C-26 24 -44 26 -60 30" /><path d="M-50 20 L-62 30 L-48 38" /></svg></div>
+    </div>
+    <div class="chip" id="grd-chip"><i></i>Real testnet run · Dec 19, 2026</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const words = ["#grd-w1","#grd-w2","#grd-w3","#grd-w4","#grd-w5","#grd-w6","#grd-w7"];
+    tl.fromTo("#grd-eb", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+    words.forEach((w, i) => tl.fromTo(w, { yPercent: 100, clipPath: "inset(0% -8% 100% -8%)" }, { yPercent: 0, clipPath: "inset(-20% -8% -25% -8%)", duration: 0.8, ease: "expo.out" }, 0.1 + i * 0.07 + Math.floor(i / 3) * 0.2));
+    tl.fromTo("#grd-chip", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
+    tl.fromTo("#grade .lab", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.06, ease: "expo.out" }, 0.8);
+    tl.fromTo("#grd-sep", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, 1.1);
+    tl.fromTo("#grd-fl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.4);
+    // Each rule is graded in turn: header, its eight cells top to bottom, its fee, its verdict.
+    [1, 2, 3].forEach((c, j) => {
+      const t = 1.7 + j * 1.8;
+      tl.fromTo("#grd-h" + c, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, t);
+      tl.fromTo("#grade .cell.c" + c, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.09, ease: "expo.out" }, t + 0.25);
+      tl.fromTo("#grd-f" + c, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t + 1.05);
+      tl.fromTo("#grd-p" + c, { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, t + 1.2);
+    });
+    // Focus on the stock policy: everything else dims, the notes point at its three red cells.
+    const dim = ["#grade .cell.c1", "#grade .cell.c3", "#grd-h1", "#grd-h3", "#grd-f1", "#grd-f3", "#grd-p1", "#grd-p3", "#grd-l1", "#grd-l2", "#grd-l4", "#grd-l5", "#grd-l6",
+      "#grd-c2-1", "#grd-c2-2", "#grd-c2-4", "#grd-c2-5", "#grd-c2-6"];
+    tl.to(dim, { opacity: 0.18, duration: 0.5, ease: "power2.inOut" }, 7.0);
+    tl.fromTo("#grd-n1", { opacity: 0, clipPath: "inset(0 100% 0 -80px)" }, { opacity: 1, clipPath: "inset(0 -10% 0 -80px)", duration: 0.6, ease: "power2.out" }, 7.3);
+    tl.fromTo("#grd-n2", { opacity: 0, clipPath: "inset(0 100% 0 -80px)" }, { opacity: 1, clipPath: "inset(0 -10% 0 -80px)", duration: 0.6, ease: "power2.out" }, 8.0);
+    // Back to the whole table, then the payee-cap column is boxed and the camera moves onto it.
+    tl.to(dim, { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 11.2);
+    tl.to(["#grd-n1", "#grd-n2"], { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power3.in" }, 11.2);
+    tl.fromTo("#grd-box rect", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 11.9);
+    // The other two rules step back so the passing column carries the frame.
+    tl.to(["#grade .cell.c1", "#grade .cell.c2", "#grd-h1", "#grd-h2", "#grd-f1", "#grd-f2", "#grd-p1", "#grd-p2"], { opacity: 0.3, duration: 0.6, ease: "power2.inOut" }, 12.6);
+    tl.fromTo("#grd-p3", { scale: 1 }, { scale: 1.25, duration: 0.5, ease: "expo.out", transformOrigin: "0% 50%" }, 12.9);
+    tl.to(["#grd-cam", "#grd-title", "#grd-eb", "#grd-chip"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 17.65);
+    window.__timelines["grade"] = tl;
+  </script>
+</template>

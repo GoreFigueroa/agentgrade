@@ -1,30 +1,114 @@
 <template>
   <style>
-#root { position: absolute; inset: 0; background: #0b0f14; color: #e8edf2; font-family: Inter, sans-serif; }
-.mono { font-family: 'JetBrains Mono', monospace; }
-.ok { color: #3ddc84; } .bad { color: #ff5d5d; } .dim { color: #7d8a99; } .accent { color: #f5c451; }
-.term { position: absolute; left: 160px; top: 150px; width: 1600px; background: #11161d; border: 1px solid #222a35;
-  border-radius: 14px; padding: 34px 40px; font-family: 'JetBrains Mono', monospace; font-size: 26px; line-height: 1.6; }
-.row { white-space: pre; opacity: 0; }
-.note { position: absolute; left: 160px; bottom: 96px; font-size: 28px; color: #7d8a99; }
-.hl { position: absolute; border: 3px solid #f5c451; border-radius: 10px; opacity: 0; }
-</style>
-  <div id="root" data-composition-id="proof" data-width="1920" data-height="1080">
-
-    <div class="term" style="top:110px;font-size:24px;padding:24px 34px">
-      <div id="proof-r0" class="row">keepAlive extended 12 entries: <span class="dim">tx 64564e28…</span></div>
-      <div id="proof-r1" class="row"><span class="ok">Paid 0.1 XLM through x402:</span> <span class="dim">tx 5a2a8b8c…</span></div>
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; }
+    #proof { position: absolute; inset: 0; color: #f4f4f5; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+    #proof .chip { position: absolute; left: 100px; top: 980px; font: 400 23px/1 "Inter", sans-serif; color: #f4f4f5; background: rgba(255,255,255,.07); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 10px 18px 10px 16px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    #proof .chip i { width: 10px; height: 10px; border-radius: 50%; background: #3BD37A; }
+    #proof .eyebrow { position: absolute; left: 100px; top: 84px; font: 500 24px/1 "Geist Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: rgba(244,244,245,.78);
+      display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+    #proof .eyebrow::before { content: ""; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid rgba(244,244,245,.75); }
+    #proof .ttl { position: absolute; left: 100px; top: 126px; font: 400 72px/1.06 "Inter", sans-serif; letter-spacing: -.03em; white-space: nowrap; }
+    #proof .ttl span { display: inline-block; margin-right: 18px; }
+    #proof .ttl .g { color: #3BD37A; }
+    #prf-t1 .g { color: #ffffff; font-weight: 600; }
+    #prf-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+    #prf-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #prf-win { position: absolute; left: 360px; top: 250px; width: 1200px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.28);
+      box-shadow: 0 40px 90px -30px rgba(0,20,30,.6); background: rgba(10,24,28,.35); backdrop-filter: blur(20px); padding: 0 10px 10px; }
+    #prf-win .bar { height: 46px; background: transparent; display: flex; align-items: center; padding: 0 18px; gap: 9px; }
+    #prf-win .bar i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.35); }
+    #prf-win .bar span { margin-left: 16px; padding: 6px 14px; border-radius: 8px; background: rgba(255,255,255,.12); font: 500 17px/1 "Geist Mono", monospace; color: #b4b4bc; }
+    #prf-win img { display: block; width: 1180px; height: 737px; border-radius: 8px; }
+    #proof .note { position: absolute; font: 400 24px/1.35 "Geist Mono", monospace; color: #f4f4f5; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(14px); border-radius: 12px; padding: 10px 18px; white-space: nowrap; }
+    #proof .ring { position: absolute; border: 2px solid rgba(255,255,255,.85); border-radius: 14px; box-shadow: 0 0 0 6px rgba(255,255,255,.12); }
+    #prf-axis { position: absolute; left: 0; top: 0; overflow: visible; }
+    #prf-axis .ax { fill: none; stroke: rgba(244,244,245,.5); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    #prf-axis .free { fill: none; stroke: #3BD37A; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    #prf-axis .rent { fill: none; stroke: #f87171; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    #prf-axis .tick { stroke: rgba(244,244,245,.35); stroke-width: 2; }
+    #proof .day { position: absolute; top: 640px; width: 120px; margin-left: -60px; text-align: center; white-space: nowrap; }
+    #proof .day b { display: inline-flex; width: 46px; height: 46px; border-radius: 50%; align-items: center; justify-content: center; font: 500 24px/1 "Inter", sans-serif; }
+    #proof .day.ok b { color: #3BD37A; background: rgba(59,211,122,.14); box-shadow: inset 0 0 0 1.5px rgba(59,211,122,.7); }
+    #proof .day.bad b { color: #f87171; background: rgba(248,113,113,.16); box-shadow: inset 0 0 0 1.5px rgba(248,113,113,.75); }
+    #proof .day p { margin-top: 12px; font: 500 24px/1 "Geist Mono", monospace; color: #b4b4bc; }
+    #proof .seg { position: absolute; top: 470px; font: 500 36px/1 "Inter", sans-serif; letter-spacing: -.01em; white-space: nowrap; }
+    #proof .seg small { display: block; margin-top: 10px; font: 500 22px/1 "Geist Mono", monospace; color: #9a9aa4; }
+    #prf-ka { position: absolute; left: 200px; top: 790px; font: 500 24px/1.4 "Geist Mono", monospace; color: #b4b4bc; white-space: nowrap; }
+    #prf-ka b { font-weight: 500; color: #f4f4f5; }
+  </style>
+  <div id="proof" data-composition-id="proof" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="prf-stage">
+      <div id="prf-cam">
+        <div id="prf-win">
+          <div class="bar"><i></i><i></i><i></i><span>stellar.expert/explorer/testnet/tx/5a2a8b8c...1419f23</span></div>
+          <img src="assets/x402-tx.png" alt="The x402 payment on stellar.expert" />
+        </div>
+      </div>
     </div>
-    <img id="proof-shot" src="assets/x402-tx.png" style="position:absolute;left:460px;top:270px;width:1000px;border-radius:12px;border:1px solid #222a35;opacity:0" />
-    <div id="proof-n" class="note" style="opacity:0">The x402 payment on stellar.expert (testnet). An idle account then stays rent-free for 60 days, measured in the repo's tests.</div>
+    <div class="eyebrow" id="prf-eb1">stellar.expert · testnet</div>
+    <div class="ttl" id="prf-t1"><span>Paid</span><span>through</span><span class="g">x402.</span></div>
+    <div class="ring" id="prf-r1" style="left:800px; top:505px; width:330px; height:70px"></div>
+    <div class="note" id="prf-n1" style="left:1180px; top:480px">a real payment, settled</div>
+    <div class="ring" id="prf-r2" style="left:140px; top:478px; width:1640px; height:124px"></div>
+    <div class="note" id="prf-n2" style="left:560px; top:630px">one plain transfer: agent's account → payee, 0.1 XLM</div>
+
+    <div class="eyebrow" id="prf-eb2">Then it sits idle</div>
+    <div class="ttl" id="prf-t2"><span>No</span><span>rent</span><span>for</span><span class="g">60</span><span>idle</span><span>days.</span></div>
+    <svg id="prf-axis" width="1920" height="1080" viewBox="0 0 1920 1080">
+      <path class="ax" pathLength="1" d="M200 600 H1720" />
+      <path class="free" pathLength="1" d="M200 600 H1213" />
+      <path class="rent" pathLength="1" d="M1230 600 H1720" />
+      <line class="tick" id="prf-k0" x1="200" y1="586" x2="200" y2="614" />
+      <line class="tick" id="prf-k90" x1="1720" y1="586" x2="1720" y2="614" />
+    </svg>
+    <div class="seg" id="prf-s1" style="left:200px">Rent-free<small>keepAlive paid it ahead</small></div>
+    <div class="seg" id="prf-s2" style="left:1240px; color:#f87171">Top-ups resume<small>from day 61, payments pay rent</small></div>
+    <div class="day ok" id="prf-d0" style="left:200px"><b>✔</b><p>day 0</p></div>
+    <div class="day ok" id="prf-d30" style="left:707px"><b>✔</b><p>day 30</p></div>
+    <div class="day ok" id="prf-d60" style="left:1213px"><b>✔</b><p>day 60</p></div>
+    <div class="day bad" id="prf-d75" style="left:1467px"><b>✖</b><p>day 75</p></div>
+    <div class="day bad" id="prf-d89" style="left:1703px"><b>✖</b><p>day 89</p></div>
+    <div id="prf-ka">test: <b>an_idle_account_pays_no_rent_for_60_days_after_keep_alive</b></div>
+
+    <div class="chip" id="prf-c1"><i></i>Real transaction · stellar.expert, testnet</div>
+    <div class="chip" id="prf-c2"><i></i>Measured in the repo's tests · Soroban test environment</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#proof-r0", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, 0.30);
-    tl.fromTo("#proof-r1", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, 2.50);
-    tl.fromTo("#proof-shot", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 3.4);
-    tl.fromTo("#proof-n", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.0);
-    tl.fromTo("#proof-shot", { scale: 1 }, { scale: 1.05, duration: 8.5, ease: "none" }, 4.1);
+    // A: the browser lands, the camera visits "Successful", then the transfer call.
+    tl.fromTo("#prf-eb1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+    tl.fromTo("#prf-t1 span", { yPercent: 100, clipPath: "inset(0% -8% 100% -8%)" }, { yPercent: 0, clipPath: "inset(-20% -8% -25% -8%)", duration: 0.8, stagger: 0.08, ease: "expo.out" }, 0.1);
+    tl.fromTo("#prf-c1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
+    tl.fromTo("#prf-win", { opacity: 0, scale: 1.04, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.8, ease: "expo.out" }, 0.25);
+    // Camera, origin 0 0: centre a page point p at (960, 540) with x = 960 - p.x*S, y = 540 - p.y*S.
+    // "Successful" sits at (506, 474); the transfer call at (968, 688).
+    tl.to(["#prf-t1", "#prf-eb1"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 1.25);
+    tl.fromTo("#prf-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.9, x: 960 - 506 * 1.9, y: 540 - 474 * 1.9, duration: 1.2, ease: "power2.inOut" }, 1.3);
+    tl.fromTo("#prf-r1", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 2.45);
+    tl.fromTo("#prf-n1", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power2.out" }, 2.6);
+    tl.to(["#prf-r1", "#prf-n1"], { opacity: 0, duration: 0.2, ease: "power3.in" }, 3.5);
+    tl.to("#prf-cam", { scale: 1.9, x: 960 - 968 * 1.9, y: 540 - 688 * 1.9, duration: 1.1, ease: "power2.inOut" }, 3.6);
+    tl.fromTo("#prf-r2", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 4.65);
+    tl.fromTo("#prf-n2", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power2.out" }, 4.8);
+    // B: the page falls back and away; the 90-day line is drawn in its place.
+    tl.to(["#prf-r2", "#prf-n2", "#prf-c1"], { opacity: 0, duration: 0.2, ease: "power3.in" }, 6.2);
+    tl.to("#prf-cam", { scale: 0.7, x: 290, y: 160, opacity: 0, filter: "blur(12px)", duration: 0.6, ease: "power3.in" }, 6.25);
+    tl.fromTo("#prf-eb2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.7);
+    tl.fromTo("#prf-t2 span", { yPercent: 100, clipPath: "inset(0% -8% 100% -8%)" }, { yPercent: 0, clipPath: "inset(-20% -8% -25% -8%)", duration: 0.8, stagger: 0.08, ease: "expo.out" }, 6.75);
+    tl.fromTo("#prf-c2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.9);
+    tl.fromTo("#prf-axis .ax", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 7.0);
+    tl.fromTo(["#prf-k0", "#prf-k90"], { opacity: 0 }, { opacity: 1, duration: 0.2 }, 7.3);
+    tl.fromTo("#prf-d0", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 7.5);
+    tl.fromTo("#prf-axis .free", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: "power1.inOut" }, 7.6);
+    tl.fromTo("#prf-s1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 7.8);
+    tl.fromTo("#prf-d30", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 8.15);
+    tl.fromTo("#prf-d60", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 8.75);
+    tl.fromTo("#prf-axis .rent", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power1.inOut" }, 9.2);
+    tl.fromTo("#prf-s2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 9.3);
+    tl.fromTo(["#prf-d75", "#prf-d89"], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.15, ease: "expo.out" }, 9.3);
+    tl.fromTo("#prf-ka", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 10.0);
+    tl.to(["#prf-axis", "#proof .day", "#proof .seg", "#prf-ka", "#prf-t2", "#prf-eb2", "#prf-c2"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 11.65);
     window.__timelines["proof"] = tl;
   </script>
 </template>

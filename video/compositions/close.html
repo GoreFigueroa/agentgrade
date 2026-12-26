@@ -1,0 +1,62 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; }
+    #close { position: absolute; inset: 0; color: #f4f4f5; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+    #cls-eb { position: absolute; left: 0; width: 1920px; top: 232px; text-align: center; font: 500 23px/1 "Geist Mono", monospace; letter-spacing: .22em; color: rgba(244,244,245,.7); }
+    #cls-brand { position: absolute; left: 0; width: 1920px; top: 284px; display: flex; justify-content: center; align-items: center; gap: 26px; }
+    #cls-brand svg { overflow: visible; }
+    #close .dr { fill: none; stroke: #f4f4f5; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    #close .dr.g { stroke: #3BD37A; stroke-width: 16; }
+    #cls-brand b { font: 600 104px/1 "Inter", sans-serif; letter-spacing: -.05em; }
+    #cls-line { position: absolute; left: 0; width: 1920px; top: 452px; text-align: center; font: 400 80px/1.12 "Inter", sans-serif; letter-spacing: -.04em; white-space: nowrap; }
+    #cls-line span { display: inline-block; margin: 0 10px; }
+    #cls-line .g { color: #3BD37A; }
+    #cls-cmd { position: absolute; left: 960px; top: 690px; transform: translateX(-50%); padding: 20px 24px 20px 30px; border-radius: 14px; background: rgba(255,255,255,.07);
+      backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.16); font: 500 30px/1 "Geist Mono", monospace; white-space: nowrap; display: flex; align-items: center; gap: 26px; }
+    #cls-cmd b { font-weight: 500; color: #3BD37A; }
+    #cls-cmd i { font-style: normal; color: #9a9aa4; }
+    #cls-txt { display: inline-block; }
+    #cls-copy { position: relative; width: 112px; height: 42px; border-radius: 10px; background: #f4f4f5; color: #17181b; font: 500 21px/42px "Inter", sans-serif; text-align: center; }
+    #cls-copy span { position: absolute; inset: 0; }
+    #cls-meta { position: absolute; left: 0; width: 1920px; top: 802px; text-align: center; font: 500 22px/1 "Geist Mono", monospace; letter-spacing: .06em; color: rgba(244,244,245,.6); }
+    #cls-cur { position: absolute; left: 0; top: 0; overflow: visible; }
+  </style>
+  <div id="close" data-composition-id="close" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="cls-eb">A PREFLIGHT FOR AGENT WALLETS ON STELLAR</div>
+    <div id="cls-brand">
+      <svg width="96" height="96" viewBox="0 0 170 170"><rect class="dr" pathLength="1" x="8" y="8" width="154" height="154" rx="30" /><path class="dr g" pathLength="1" d="M44 88 L74 118 L128 56" /></svg>
+      <b>agentgrade</b>
+    </div>
+    <div id="cls-line">
+      <span>Safe</span><span>and</span><span>payable</span><span>aren't</span><span>the</span><span>same</span><span>test.</span><br><span class="g" id="cls-both">Run both.</span>
+    </div>
+    <div id="cls-cmd"><span id="cls-txt">$ <b>npm run grade</b> -- <i>&lt;account&gt;</i> --rule <i>&lt;n&gt;</i> --payee <i>&lt;G...&gt;</i></span><div id="cls-copy"><span id="cls-c1">Copy</span><span id="cls-c2">Copied ✓</span></div></div>
+    <div id="cls-meta">testnet · TypeScript + Rust · Apache-2.0</div>
+    <svg id="cls-cur" width="40" height="40" viewBox="0 0 40 40"><path d="M2 2 L2 30 L10 23 L16 36 L21 34 L15 21 L26 21 Z" fill="#f4f4f5" stroke="#17181b" stroke-width="2" stroke-linejoin="round" /></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const rise = (sel, t, stagger) => tl.fromTo(sel, { yPercent: 100, clipPath: "inset(0% -8% 100% -8%)" },
+      { yPercent: 0, clipPath: "inset(-20% -8% -25% -8%)", duration: 0.8, stagger: stagger || 0, ease: "expo.out" }, t);
+    // The line first, then the payoff after a beat.
+    rise("#cls-line span:not(.g)", 0.25, 0.07);
+    rise("#cls-both", 1.45);
+    // Brand above it: eyebrow flickers on, mark draws.
+    tl.fromTo("#cls-eb", { opacity: 0 }, { opacity: 1, duration: 0.01, repeat: 4, yoyo: true, repeatDelay: 0.05 }, 1.9);
+    tl.fromTo("#cls-brand .dr:not(.g)", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 2.0);
+    tl.fromTo("#cls-brand .dr.g", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power3.out" }, 2.5);
+    rise("#cls-brand b", 2.15);
+    // The command types into its glass box; a cursor comes in and copies it.
+    tl.fromTo("#cls-cmd", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 2.6);
+    tl.fromTo("#cls-txt", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.0, ease: "steps(56)" }, 2.75);
+    tl.fromTo("#cls-meta", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.6);
+    tl.set("#cls-c2", { opacity: 0 }, 0);
+    tl.fromTo("#cls-cur", { opacity: 0, x: 1560, y: 900 }, { opacity: 1, x: 1430, y: 712, duration: 0.8, ease: "power3.inOut" }, 4.0);
+    tl.to("#cls-copy", { scale: 0.92, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut" }, 4.85);
+    tl.to("#cls-cur", { scale: 0.9, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut", transformOrigin: "0 0" }, 4.85);
+    tl.to("#cls-c1", { opacity: 0, duration: 0.12 }, 4.95);
+    tl.to("#cls-c2", { opacity: 1, duration: 0.12 }, 4.95);
+    tl.to("#cls-cur", { opacity: 0, duration: 0.4 }, 6.0);
+    window.__timelines["close"] = tl;
+  </script>
+</template>

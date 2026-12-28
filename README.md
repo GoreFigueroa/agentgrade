@@ -107,7 +107,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { repository: <owner>/agentgrade }
+        with: { repository: GoreFigueroa/agentgrade }
       - uses: actions/setup-node@v4
         with: { node-version-file: .nvmrc }
       - run: npm ci

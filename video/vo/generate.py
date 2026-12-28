@@ -1,18 +1,19 @@
-"""agentgrade demo VO (Dec 25). One narrator (Eric), one file per scene; ElevenLabs text-to-speech, previous/next text for continuity.
+"""agentgrade demo VO (v5, Dec 26). One narrator (Eric), one file per scene; ElevenLabs text-to-speech, previous/next text for continuity.
 Run from video/: zsh -ic 'python3 -I vo/generate.py [scene ...]' (reads ELEVENLABS_API_KEY; never prints it).
 Text mirrors ../script.md; "x402" and "agentgrade" are spelled the way they should be spoken."""
 import json, os, sys, urllib.request
 H = os.path.dirname(os.path.abspath(__file__))
 ERIC = "cjVigY5qzO86Huf0OWal"
 ORDER = [
-    ("hook", "Before you give an AI agent a Stellar wallet, check two things: it can't be drained, and it can still pay."),
+    ("hook", "Your agent's Stellar wallet passes every check today. By day sixty-five, it can't pay."),
     ("drain", "With a token rule and no policy, the agent can approve a spender, pay a stranger, or send the whole balance."),
-    ("unpayable", "OpenZeppelin's stock spending limit is safer. But its fee is almost seventeen times x four-oh-two's ceiling, and it emits an event x four-oh-two won't accept. So every payment is refused."),
+    ("unpayable", "OpenZeppelin's stock spending limit is safer. But its fee is over x four-oh-two's ceiling, and it emits an event x four-oh-two won't accept. So every payment is refused."),
     ("title", "So I built agent grade: a preflight for agent wallets."),
     ("grade", "It signs as the agent and checks eight things on testnet. No policy: drainable. The stock policy: x four-oh-two refuses it. Payee cap passes all eight."),
-    ("proof", "Here's a real x four-oh-two payment on testnet. And after a keep-alive call, an idle account pays no rent for sixty days."),
+    ("proof", "Here's a real x four-oh-two payment on testnet."),
+    ("clock", "But rent is a clock. After keep alive, payments are rent-free for sixty idle days. On day sixty-one, rent comes back. By day sixty-five, the fee passes x four-oh-two's ceiling, and the agent can't pay. Agent grade gives you the date, and keep alive resets it."),
     ("hood", "Under the hood: OpenZeppelin smart accounts, a Soroban policy with a rolling window, and the facilitator's own checks."),
-    ("close", "Safe and payable aren't the same test. Run both."),
+    ("close", "Safe today isn't payable on day sixty-five. Grade it every week."),
 ]
 key = os.environ["ELEVENLABS_API_KEY"]
 want = set(sys.argv[1:])

@@ -29,21 +29,22 @@
     #hook-brand .dr { fill: none; stroke: #f4f4f5; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
     #hook-meta { position: absolute; right: 140px; top: 902px; text-align: right; font: 500 21px/1.6 "Geist Mono", monospace; letter-spacing: .08em; color: rgba(244,244,245,.6); white-space: pre; }
     #hook-title .g { color: #3BD37A; }
+    #hook-title .r { color: #f87171; }
   </style>
   <div id="hook" data-composition-id="hook" data-width="1920" data-height="1080">
     <div id="hook-cam">
       <div id="hook-term">
         <div class="bar"><i></i><i></i><i></i><span>agentgrade — testnet</span></div>
         <div class="body">
-          <div id="hook-cmd">$ <b>npm run grade</b> -- CDJKVV...KBAL --rule 2 --payee GCZL3D...RLYS</div>
-          <div id="hook-head">Rule 2 of CDJKVV...KBAL, paying GCZL3D...RLYS with CDLZFC...CYSC</div>
+          <div id="hook-cmd">$ <b>npm run grade</b> -- CCE5WB...3R5B --rule 2 --payee GCRXVV...QUBQ --min-runway 14</div>
+          <div id="hook-head">Rule 2 of CCE5WB...3R5B, paying GCRXVV...QUBQ with CDLZFC...CYSC</div>
           <div id="hook-rows">
-            <div id="hook-r1"><span class="m">✔</span><span class="t">Agent can pay its payee</span><span class="r">resource fee 18764 stroops</span></div>
+            <div id="hook-r1"><span class="m">✔</span><span class="t">Agent can pay its payee</span><span class="r">resource fee 18616 stroops</span></div>
             <div id="hook-r2"><span class="m">✔</span><span class="t">Agent cannot approve a spender</span><span class="r">Error(Auth, InvalidAction)</span></div>
             <div id="hook-r3"><span class="m">✔</span><span class="t">Agent cannot pay a stranger</span><span class="r">Error(Auth, InvalidAction)</span></div>
             <div id="hook-r4"><span class="m">✔</span><span class="t">Agent cannot send the whole balance</span><span class="r">Error(Auth, InvalidAction)</span></div>
             <div id="hook-r5"><span class="m">✔</span><span class="t">Agent's rule expires</span><span class="r">in 29 days</span></div>
-            <div id="hook-r6"><span class="m">✔</span><span class="t">No rent top-ups while idle</span><span class="r">for at least 60 days</span></div>
+            <div id="hook-r6"><span class="m">✔</span><span class="t">No rent top-ups while idle</span><span class="r">until Feb 24, 2027 (60 days)</span></div>
             <div id="hook-r7"><span class="m">✔</span><span class="t">x402 accepts the payment at any fee</span><span class="r">only a transfer event</span></div>
             <div id="hook-r8"><span class="m">✔</span><span class="t">x402 accepts it at the default fee cap</span><span class="r">50,000 stroops</span></div>
           </div>
@@ -52,13 +53,13 @@
       </div>
     </div>
     <div id="hook-title">
-      <span id="hook-w1">Can't</span><span id="hook-w2">be</span><span id="hook-w3">drained.</span><br>
-      <span id="hook-w4">Can</span><span id="hook-w5">still</span><span id="hook-w6" class="g">pay.</span>
+      <span id="hook-w1">Passes</span><span id="hook-w2">every</span><span id="hook-w3">check.</span><br>
+      <span id="hook-w4">Can't pay</span><span id="hook-w5">by</span><span id="hook-w6" class="r">day 65.</span>
     </div>
     <div id="hook-brand"><svg width="40" height="40" viewBox="0 0 170 170"><rect class="dr" x="8" y="8" width="154" height="154" rx="30" /><path class="dr" d="M44 88 L74 118 L128 56" /></svg>agentgrade</div>
     <div id="hook-meta">AGENTGRADE/PREFLIGHT
-NET: TESTNET · RUN: DEC 19</div>
-    <div class="chip" id="hook-chip"><i></i>Real testnet run · Dec 19, 2026</div>
+NET: TESTNET · RUN: DEC 25</div>
+    <div class="chip" id="hook-chip"><i></i>Real testnet run · Dec 25, 2026</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });

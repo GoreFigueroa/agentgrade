@@ -23,3 +23,17 @@
 - Lines placed so key words hit their visuals: "17 times" on the 16.9x figure, "Payee cap" on the boxed column, "sixty days" on the day-60 mark.
 - check ok; verify_text ok. Remaining `line_unread` on 6 small notes and the end-card command: they are glance labels under the narration.
 - Loudness: raw render -21.4 LUFS; `agentgrade-demo-v4-vo-norm.mp4` is loudnorm'd to -16.3 LUFS. No music or SFX yet.
+
+## v5: the clock (Dec 26)
+- New headline: "Passes every check today. Can't pay by day 65." Hook title, close line and four VO lines changed;
+  new `clock` scene (idle-day counter 0 → 60 → 65, the fee bar against x402's 50,000 ceiling, refusal, keep-alive
+  resets it). The proof scene keeps only the stellar.expert transaction.
+- All numbers moved to the Dec 25 run (`../docs/demo-run-2026-12-25.txt`, `../docs/grade-run-2026-12-25.txt`): fees
+  16,066 / 134,857 / 18,616, "2.7×", tx `991d00f1…` (new screenshot). Clock fees = 16,066 + the rent
+  `contracts/agent-account/src/test.rs` measures at the live rent price. `verify_text.py` asserts all of it.
+- "Unpayable" VO re-recorded in the picture's order (fee first, then the event).
+- Sound: ElevenLabs music bed (`assets/sfx/music-bed.mp3`, 0.16, faded) and SFX on the sweeps, grows, clock ticks,
+  refusals, reset and copy click (`vo/sound.py`). Final `agentgrade-demo-v5-web.mp4`, loudnorm −16.4 LUFS, 96.6 s;
+  English captions `agentgrade-demo-v5.en.srt`.
+- check ok (warnings: small mono labels, `line_unread` on glance notes). Frames reviewed at every clock beat. Not
+  done: a human listen for tone and mix balance.

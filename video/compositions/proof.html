@@ -22,26 +22,12 @@
     #prf-win img { display: block; width: 1180px; height: 737px; border-radius: 8px; }
     #proof .note { position: absolute; font: 400 24px/1.35 "Geist Mono", monospace; color: #f4f4f5; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(14px); border-radius: 12px; padding: 10px 18px; white-space: nowrap; }
     #proof .ring { position: absolute; border: 2px solid rgba(255,255,255,.85); border-radius: 14px; box-shadow: 0 0 0 6px rgba(255,255,255,.12); }
-    #prf-axis { position: absolute; left: 0; top: 0; overflow: visible; }
-    #prf-axis .ax { fill: none; stroke: rgba(244,244,245,.5); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
-    #prf-axis .free { fill: none; stroke: #3BD37A; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-    #prf-axis .rent { fill: none; stroke: #f87171; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-    #prf-axis .tick { stroke: rgba(244,244,245,.35); stroke-width: 2; }
-    #proof .day { position: absolute; top: 640px; width: 120px; margin-left: -60px; text-align: center; white-space: nowrap; }
-    #proof .day b { display: inline-flex; width: 46px; height: 46px; border-radius: 50%; align-items: center; justify-content: center; font: 500 24px/1 "Inter", sans-serif; }
-    #proof .day.ok b { color: #3BD37A; background: rgba(59,211,122,.14); box-shadow: inset 0 0 0 1.5px rgba(59,211,122,.7); }
-    #proof .day.bad b { color: #f87171; background: rgba(248,113,113,.16); box-shadow: inset 0 0 0 1.5px rgba(248,113,113,.75); }
-    #proof .day p { margin-top: 12px; font: 500 24px/1 "Geist Mono", monospace; color: #b4b4bc; }
-    #proof .seg { position: absolute; top: 470px; font: 500 36px/1 "Inter", sans-serif; letter-spacing: -.01em; white-space: nowrap; }
-    #proof .seg small { display: block; margin-top: 10px; font: 500 22px/1 "Geist Mono", monospace; color: #9a9aa4; }
-    #prf-ka { position: absolute; left: 200px; top: 790px; font: 500 24px/1.4 "Geist Mono", monospace; color: #b4b4bc; white-space: nowrap; }
-    #prf-ka b { font-weight: 500; color: #f4f4f5; }
   </style>
   <div id="proof" data-composition-id="proof" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
     <div id="prf-stage">
       <div id="prf-cam">
         <div id="prf-win">
-          <div class="bar"><i></i><i></i><i></i><span>stellar.expert/explorer/testnet/tx/5a2a8b8c...1419f23</span></div>
+          <div class="bar"><i></i><i></i><i></i><span>stellar.expert/explorer/testnet/tx/991d00f1...15889c</span></div>
           <img src="assets/x402-tx.png" alt="The x402 payment on stellar.expert" />
         </div>
       </div>
@@ -53,26 +39,7 @@
     <div class="ring" id="prf-r2" style="left:140px; top:478px; width:1640px; height:124px"></div>
     <div class="note" id="prf-n2" style="left:560px; top:630px">one plain transfer: agent's account → payee, 0.1 XLM</div>
 
-    <div class="eyebrow" id="prf-eb2">Then it sits idle</div>
-    <div class="ttl" id="prf-t2"><span>No</span><span>rent</span><span>for</span><span class="g">60</span><span>idle</span><span>days.</span></div>
-    <svg id="prf-axis" width="1920" height="1080" viewBox="0 0 1920 1080">
-      <path class="ax" pathLength="1" d="M200 600 H1720" />
-      <path class="free" pathLength="1" d="M200 600 H1213" />
-      <path class="rent" pathLength="1" d="M1230 600 H1720" />
-      <line class="tick" id="prf-k0" x1="200" y1="586" x2="200" y2="614" />
-      <line class="tick" id="prf-k90" x1="1720" y1="586" x2="1720" y2="614" />
-    </svg>
-    <div class="seg" id="prf-s1" style="left:200px">Rent-free<small>keepAlive paid it ahead</small></div>
-    <div class="seg" id="prf-s2" style="left:1240px; color:#f87171">Top-ups resume<small>from day 61, payments pay rent</small></div>
-    <div class="day ok" id="prf-d0" style="left:200px"><b>✔</b><p>day 0</p></div>
-    <div class="day ok" id="prf-d30" style="left:707px"><b>✔</b><p>day 30</p></div>
-    <div class="day ok" id="prf-d60" style="left:1213px"><b>✔</b><p>day 60</p></div>
-    <div class="day bad" id="prf-d75" style="left:1467px"><b>✖</b><p>day 75</p></div>
-    <div class="day bad" id="prf-d89" style="left:1703px"><b>✖</b><p>day 89</p></div>
-    <div id="prf-ka">test: <b>an_idle_account_pays_no_rent_for_60_days_after_keep_alive</b></div>
-
     <div class="chip" id="prf-c1"><i></i>Real transaction · stellar.expert, testnet</div>
-    <div class="chip" id="prf-c2"><i></i>Measured in the repo's tests · Soroban test environment</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -91,24 +58,9 @@
     tl.to("#prf-cam", { scale: 1.9, x: 960 - 968 * 1.9, y: 540 - 688 * 1.9, duration: 1.1, ease: "power2.inOut" }, 3.6);
     tl.fromTo("#prf-r2", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 4.65);
     tl.fromTo("#prf-n2", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power2.out" }, 4.8);
-    // B: the page falls back and away; the 90-day line is drawn in its place.
-    tl.to(["#prf-r2", "#prf-n2", "#prf-c1"], { opacity: 0, duration: 0.2, ease: "power3.in" }, 6.2);
-    tl.to("#prf-cam", { scale: 0.7, x: 290, y: 160, opacity: 0, filter: "blur(12px)", duration: 0.6, ease: "power3.in" }, 6.25);
-    tl.fromTo("#prf-eb2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.7);
-    tl.fromTo("#prf-t2 span", { yPercent: 100, clipPath: "inset(0% -8% 100% -8%)" }, { yPercent: 0, clipPath: "inset(-20% -8% -25% -8%)", duration: 0.8, stagger: 0.08, ease: "expo.out" }, 6.75);
-    tl.fromTo("#prf-c2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.9);
-    tl.fromTo("#prf-axis .ax", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 7.0);
-    tl.fromTo(["#prf-k0", "#prf-k90"], { opacity: 0 }, { opacity: 1, duration: 0.2 }, 7.3);
-    tl.fromTo("#prf-d0", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 7.5);
-    tl.fromTo("#prf-axis .free", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: "power1.inOut" }, 7.6);
-    tl.fromTo("#prf-s1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 7.8);
-    tl.fromTo("#prf-d30", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 8.15);
-    tl.fromTo("#prf-d60", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 8.75);
-    tl.fromTo("#prf-axis .rent", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power1.inOut" }, 9.2);
-    tl.fromTo("#prf-s2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 9.3);
-    tl.fromTo(["#prf-d75", "#prf-d89"], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.15, ease: "expo.out" }, 9.3);
-    tl.fromTo("#prf-ka", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 10.0);
-    tl.to(["#prf-axis", "#proof .day", "#proof .seg", "#prf-ka", "#prf-t2", "#prf-eb2", "#prf-c2"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 11.65);
+    // The page falls back and away, into the clock.
+    tl.to(["#prf-r2", "#prf-n2", "#prf-c1"], { opacity: 0, duration: 0.2, ease: "power3.in" }, 5.8);
+    tl.to("#prf-cam", { scale: 0.7, x: 290, y: 160, opacity: 0, filter: "blur(12px)", duration: 0.6, ease: "power3.in" }, 5.85);
     window.__timelines["proof"] = tl;
   </script>
 </template>

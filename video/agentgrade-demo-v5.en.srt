@@ -1,0 +1,108 @@
+1
+00:00:00,400 --> 00:00:03,670
+Your agent's Stellar wallet passes every check today.
+
+2
+00:00:03,720 --> 00:00:06,220
+By day 65, it can't pay.
+
+3
+00:00:07,860 --> 00:00:10,170
+With a token rule and no policy,
+
+4
+00:00:10,220 --> 00:00:12,070
+the agent can approve a spender,
+
+5
+00:00:12,120 --> 00:00:14,760
+pay a stranger, or send the whole balance.
+
+6
+00:00:16,400 --> 00:00:19,390
+OpenZeppelin's stock spending limit is safer,
+
+7
+00:00:19,440 --> 00:00:22,350
+but its fee is over x402's ceiling,
+
+8
+00:00:22,400 --> 00:00:25,550
+and it emits an event x402 won't accept,
+
+9
+00:00:25,600 --> 00:00:27,340
+so every payment is refused.
+
+10
+00:00:29,520 --> 00:00:33,500
+So I built agentgrade, a preflight for agent wallets.
+
+11
+00:00:35,660 --> 00:00:39,410
+It signs as the agent and checks eight things on testnet.
+
+12
+00:00:39,460 --> 00:00:41,470
+No policy: drainable.
+
+13
+00:00:41,520 --> 00:00:45,030
+The stock policy: x402 refuses it.
+
+14
+00:00:45,080 --> 00:00:47,160
+payee-cap passes all eight.
+
+15
+00:00:52,580 --> 00:00:55,440
+Here's a real x402 payment on testnet.
+
+16
+00:00:58,980 --> 00:01:01,070
+But rent is a clock.
+
+17
+00:01:01,120 --> 00:01:05,410
+After keep-alive, payments are rent-free for 60 idle days.
+
+18
+00:01:05,460 --> 00:01:08,270
+On day 61, rent comes back.
+
+19
+00:01:08,320 --> 00:01:12,090
+By day 65, the fee passes x402's ceiling,
+
+20
+00:01:12,140 --> 00:01:14,070
+and the agent can't pay.
+
+21
+00:01:14,120 --> 00:01:15,730
+agentgrade gives you the date,
+
+22
+00:01:15,780 --> 00:01:17,640
+and keep-alive resets it.
+
+23
+00:01:19,080 --> 00:01:22,230
+Under the hood: OpenZeppelin smart accounts,
+
+24
+00:01:22,280 --> 00:01:24,830
+a Soroban policy with a rolling window,
+
+25
+00:01:24,880 --> 00:01:26,900
+and the facilitator's own checks.
+
+26
+00:01:29,020 --> 00:01:32,230
+Safe today isn't payable on day 65.
+
+27
+00:01:32,280 --> 00:01:33,660
+Grade it every week.
+

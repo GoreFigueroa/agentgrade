@@ -46,7 +46,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="82" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="96.6" data-width="1920" data-height="1080">
       <div id="ground" class="gm">
         <div id="m-base" class="gm"></div>
         <div id="m-dusk" class="gm"><div class="gb" data-layout-ignore></div></div>
@@ -68,18 +68,37 @@
       <div id="unpayable" data-composition-id="unpayable" data-composition-src="compositions/unpayable.html" data-start="16" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
       <div id="title" data-composition-id="title" data-composition-src="compositions/title.html" data-start="29" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
       <div id="grade" data-composition-id="grade" data-composition-src="compositions/grade.html" data-start="34" data-duration="18" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="proof" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="52" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="hood" data-composition-id="hood" data-composition-src="compositions/hood.html" data-start="64" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="close" data-composition-id="close" data-composition-src="compositions/close.html" data-start="74" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="proof" data-composition-id="proof" data-composition-src="compositions/proof.html" data-start="52" data-duration="6.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="clock" data-composition-id="clock" data-composition-src="compositions/clock.html" data-start="58.6" data-duration="20" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="hood" data-composition-id="hood" data-composition-src="compositions/hood.html" data-start="78.6" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="close" data-composition-id="close" data-composition-src="compositions/close.html" data-start="88.6" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
       <!-- Voiceover: one narrator line per scene, placed so key words land on their visuals (vo/words.json). -->
-      <audio id="vo-hook" class="clip" src="assets/vo/hook.mp3" data-start="0.15" data-duration="7.36" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-hook" class="clip" src="assets/vo/hook.mp3" data-start="0.3" data-duration="5.76" data-track-index="2" data-volume="1"></audio>
       <audio id="vo-drain" class="clip" src="assets/vo/drain.mp3" data-start="7.8" data-duration="7.36" data-track-index="2" data-volume="1"></audio>
-      <audio id="vo-unpayable" class="clip" src="assets/vo/unpayable.mp3" data-start="16.15" data-duration="12.80" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-unpayable" class="clip" src="assets/vo/unpayable.mp3" data-start="16.3" data-duration="11.60" data-track-index="2" data-volume="1"></audio>
       <audio id="vo-title" class="clip" src="assets/vo/title.mp3" data-start="29.4" data-duration="4.08" data-track-index="2" data-volume="1"></audio>
       <audio id="vo-grade" class="clip" src="assets/vo/grade.mp3" data-start="35.6" data-duration="11.68" data-track-index="2" data-volume="1"></audio>
-      <audio id="vo-proof" class="clip" src="assets/vo/proof.mp3" data-start="53.0" data-duration="8.80" data-track-index="2" data-volume="1"></audio>
-      <audio id="vo-hood" class="clip" src="assets/vo/hood.mp3" data-start="64.4" data-duration="7.76" data-track-index="2" data-volume="1"></audio>
-      <audio id="vo-close" class="clip" src="assets/vo/close.mp3" data-start="74.3" data-duration="3.76" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-proof" class="clip" src="assets/vo/proof.mp3" data-start="52.5" data-duration="3.28" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-clock" class="clip" src="assets/vo/clock.mp3" data-start="58.9" data-duration="18.88" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-hood" class="clip" src="assets/vo/hood.mp3" data-start="79.0" data-duration="7.76" data-track-index="2" data-volume="1"></audio>
+      <audio id="vo-close" class="clip" src="assets/vo/close.mp3" data-start="88.9" data-duration="4.80" data-track-index="2" data-volume="1"></audio>
+      <!-- Music bed (faded in and out) and sound effects on visual beats: sweeps, grows, the clock ticks, refusals, the reset, the copy click. -->
+      <audio id="sfx-music-bed-1" class="clip" src="assets/sfx/music-bed.mp3" data-start="0" data-duration="96.60" data-track-index="3" data-volume="0.16"></audio>
+      <audio id="sfx-whoosh-1" class="clip" src="assets/sfx/whoosh.mp3" data-start="7.25" data-duration="0.80" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-whoosh-2" class="clip" src="assets/sfx/whoosh.mp3" data-start="33.75" data-duration="0.80" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-whoosh-3" class="clip" src="assets/sfx/whoosh.mp3" data-start="58.2" data-duration="0.80" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-whoosh-4" class="clip" src="assets/sfx/whoosh.mp3" data-start="78.35" data-duration="0.80" data-track-index="4" data-volume="0.25"></audio>
+      <audio id="sfx-rise-1" class="clip" src="assets/sfx/rise.mp3" data-start="28.7" data-duration="1.20" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="sfx-rise-2" class="clip" src="assets/sfx/rise.mp3" data-start="51.45" data-duration="1.20" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="sfx-tick-1" class="clip" src="assets/sfx/tick.mp3" data-start="65.7" data-duration="0.45" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="sfx-tick-2" class="clip" src="assets/sfx/tick.mp3" data-start="67.0" data-duration="0.45" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="sfx-tick-3" class="clip" src="assets/sfx/tick.mp3" data-start="67.5" data-duration="0.45" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="sfx-tick-4" class="clip" src="assets/sfx/tick.mp3" data-start="68.0" data-duration="0.45" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="sfx-tick-5" class="clip" src="assets/sfx/tick.mp3" data-start="68.5" data-duration="0.45" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="sfx-refuse-1" class="clip" src="assets/sfx/refuse.mp3" data-start="22.7" data-duration="0.88" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-refuse-2" class="clip" src="assets/sfx/refuse.mp3" data-start="71.0" data-duration="0.88" data-track-index="4" data-volume="0.45"></audio>
+      <audio id="sfx-rewind-1" class="clip" src="assets/sfx/rewind.mp3" data-start="76.2" data-duration="1.00" data-track-index="4" data-volume="0.3"></audio>
+      <audio id="sfx-click-1" class="clip" src="assets/sfx/click.mp3" data-start="93.45" data-duration="0.48" data-track-index="4" data-volume="0.8"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -87,9 +106,9 @@
       tl.set(L, { opacity: 0 }, 0);
       tl.set("#m-dusk", { opacity: 1 }, 0);
       // Grain flickers at 12 fps: each step jumps the tile by an amount that never lines up with 512 px.
-      tl.fromTo("#grain", { backgroundPosition: "0px 0px" }, { backgroundPosition: (948 * 173) + "px " + (948 * 97) + "px", duration: 82, ease: "steps(948)" }, 0);
+      tl.fromTo("#grain", { backgroundPosition: "0px 0px" }, { backgroundPosition: (948 * 173) + "px " + (948 * 97) + "px", duration: 96.6, ease: "steps(948)" }, 0);
       // Every gradient drifts slowly for the whole film.
-      L.forEach((s, i) => tl.fromTo(s + " .gb", { x: i % 2 ? 70 : -70, y: -30, scale: 1 }, { x: i % 2 ? -70 : 70, y: 30, scale: 1.08, duration: 82, ease: "none" }, 0));
+      L.forEach((s, i) => tl.fromTo(s + " .gb", { x: i % 2 ? 70 : -70, y: -30, scale: 1 }, { x: i % 2 ? -70 : 70, y: 30, scale: 1.08, duration: 96.6, ease: "none" }, 0));
 
       // Crosshair frame draws in under the opening, leaves with the hook.
       gsap.set(["#hx1"], { top: 220 }); gsap.set(["#hx2"], { top: 880 }); gsap.set(["#hx3"], { left: 120 }); gsap.set(["#hx4"], { left: 1800 });
@@ -125,17 +144,17 @@
       grow(28.45, "#m-teal", "52% 20% 22% 56%", "#m-ember");   // unpayable -> title
       sweep(33.75, "#m-char", "#m-teal");                      // title -> grade
       grow(51.2, "#m-teal", "79.4% 13.5% 16.3% 79.2%", "#m-char"); // grade -> proof: grows out of the 8 / 8 pill
-      sweep(58.2, "#m-blue", "#m-teal");                       // proof: tx -> 90-day line
-      sweep(63.75, "#m-char", "#m-blue");                      // proof -> hood
-      tl.set("#m-end", { opacity: 0 }, 73.5);
-      tl.to("#m-end", { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 73.6);  // hood -> close
-      tl.set("#m-char", { opacity: 0 }, 74.5);
+      sweep(58.2, "#m-blue", "#m-teal");                       // proof -> clock
+      sweep(78.35, "#m-char", "#m-blue");                      // clock -> hood
+      tl.set("#m-end", { opacity: 0 }, 88.1);
+      tl.to("#m-end", { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 88.2);  // hood -> close
+      tl.set("#m-char", { opacity: 0 }, 89.1);
       // End card: its own, tighter crosshair frame.
       gsap.set("#hx5", { top: 170 }); gsap.set("#hx6", { top: 900 }); gsap.set("#hx7", { left: 420 }); gsap.set("#hx8", { left: 1500 });
       gsap.set("#cr3", { left: 1500, top: 170 }); gsap.set("#cr4", { left: 420, top: 900 });
-      tl.fromTo(["#hx5", "#hx6"], { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power3.inOut", stagger: 0.1 }, 74.1);
-      tl.fromTo(["#hx7", "#hx8"], { scaleY: 0 }, { scaleY: 1, duration: 1.1, ease: "power3.inOut", stagger: 0.1 }, 74.2);
-      tl.fromTo(["#cr3", "#cr4"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)", stagger: 0.12 }, 75);
+      tl.fromTo(["#hx5", "#hx6"], { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power3.inOut", stagger: 0.1 }, 88.7);
+      tl.fromTo(["#hx7", "#hx8"], { scaleY: 0 }, { scaleY: 1, duration: 1.1, ease: "power3.inOut", stagger: 0.1 }, 88.8);
+      tl.fromTo(["#cr3", "#cr4"], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)", stagger: 0.12 }, 89.6);
       window.__timelines["main"] = tl;
     </script>
   </body>

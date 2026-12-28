@@ -1,0 +1,7 @@
+agentgrade
+Copyright 2026 the agentgrade authors. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The contracts in wasm/ and contracts/agent-account, contracts/ed25519-verifier and contracts/oz-spending-limit
+compile OpenZeppelin stellar-accounts 0.8.0, and contracts/oz-recipient-guard compiles OpenZeppelin
+stellar-contracts commit 1f88887 (v0.9.0-rc.1) (https://github.com/OpenZeppelin/stellar-contracts),
+Copyright (c) OpenZeppelin, licensed under the MIT License.

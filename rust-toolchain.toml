@@ -1,0 +1,4 @@
+[toolchain]
+channel = "1.100.1"  # pinned: wasm/ is rebuilt byte for byte with this toolchain (CI checks it)
+targets = ["wasm32v1-none"]
+components = ["clippy", "rustfmt"]

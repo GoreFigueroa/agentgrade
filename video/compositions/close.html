@@ -31,7 +31,7 @@
     <div id="cls-line">
       <span>Safe</span><span>today</span><span>isn't</span><span>payable</span><span>on</span><span class="r">day 65.</span><br><span class="g" id="cls-both">Grade it every week.</span>
     </div>
-    <div id="cls-cmd"><span id="cls-txt">$ <b>npm run grade</b> -- <i>&lt;account&gt;</i> --rule <i>&lt;n&gt;</i> --payee <i>&lt;G...&gt;</i> --min-runway 14</span><div id="cls-copy"><span id="cls-c1">Copy</span><span id="cls-c2">Copied ✓</span></div></div>
+    <div id="cls-cmd"><span id="cls-txt">$ <b>npm ci &amp;&amp; npm run demo</b></span><div id="cls-copy"><span id="cls-c1">Copy</span><span id="cls-c2">Copied ✓</span></div></div>
     <div id="cls-meta">testnet · TypeScript + Rust · Apache-2.0</div>
     <svg id="cls-cur" width="40" height="40" viewBox="0 0 40 40"><path d="M2 2 L2 30 L10 23 L16 36 L21 34 L15 21 L26 21 Z" fill="#f4f4f5" stroke="#17181b" stroke-width="2" stroke-linejoin="round" /></svg>
   </div>
@@ -49,10 +49,10 @@
     rise("#cls-brand b", 2.15);
     // The command types into its glass box; a cursor comes in and copies it.
     tl.fromTo("#cls-cmd", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 2.6);
-    tl.fromTo("#cls-txt", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.0, ease: "steps(66)" }, 2.75);
+    tl.fromTo("#cls-txt", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.0, ease: "steps(24)" }, 2.75);
     tl.fromTo("#cls-meta", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.6);
     tl.set("#cls-c2", { opacity: 0 }, 0);
-    tl.fromTo("#cls-cur", { opacity: 0, x: 1700, y: 900 }, { opacity: 1, x: 1574, y: 712, duration: 0.8, ease: "power3.inOut" }, 4.0);
+    tl.fromTo("#cls-cur", { opacity: 0, x: 1700, y: 900 }, { opacity: 1, x: 1178, y: 712, duration: 0.8, ease: "power3.inOut" }, 4.0);
     tl.to("#cls-copy", { scale: 0.92, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut" }, 4.85);
     tl.to("#cls-cur", { scale: 0.9, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut", transformOrigin: "0 0" }, 4.85);
     tl.to("#cls-c1", { opacity: 0, duration: 0.12 }, 4.95);

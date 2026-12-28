@@ -5,6 +5,6 @@
 - Every on-chain claim in the README links to a real testnet transaction or contract created for this project.
 - Say in the README what is unfinished or mocked. Separate measured numbers from estimates.
 - Grade OpenZeppelin's stock policies by name. Refer to other teams' products generically.
-- Never post, comment or submit anything on Jose's behalf. Put drafts in `docs/drafts/`.
+- Never post, comment or submit anything on the maintainer's behalf.
 - Write the failing test first. Run `cargo test` and `npm test` before each commit.
 - Policies emit no events and never extend TTLs on the payment path, and their state has a fixed size.

@@ -2,6 +2,9 @@
 
 **Your agent's Stellar wallet passes every check today. Leave it idle, and by day 65 it can't pay.**
 
+_Day 0 and day 60 are measured on testnet; days 61–65 are modelled from the live fee settings, and a test checks that the
+refusal day stays at 64–65 with rent 20% lower or 25% higher. See [The clock](#the-clock)._
+
 AI agents are getting Stellar smart accounts to pay for APIs over x402. agentgrade grades the agent's rule on a live
 testnet account, signing as the agent:
 
@@ -13,6 +16,41 @@ testnet account, signing as the agent:
 
 It is for developers who give an AI agent a key on an [OpenZeppelin smart account](https://github.com/OpenZeppelin/stellar-contracts),
 and want one command in CI that fails before their agent does.
+
+## Try it in three minutes
+
+```sh
+npm ci && npm run demo
+```
+
+No keys or setup: it deploys a throwaway smart account on testnet, grades five rules for the same agent key, resets the
+rent clock and makes one real x402 payment. This is the end of a real run ([full log](docs/demo-run-2026-12-27.txt)):
+
+```text
+After keepAlive: The same rule with OpenZeppelin's recipient_guard and spending_limit together
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+  ✖ x402 accepts it at the default fee cap   ... simulation-derived fee 172448 stroops exceeds ceiling 50000 stroops
+
+After keepAlive: The same rule with the payee-cap policy
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ No rent top-ups while idle               until Feb 26, 2027 (60 days); run keep-alive before then
+  ✔ x402 accepts it at the default fee cap   50,000 stroops
+
+Paid 0.1 XLM through x402: https://stellar.expert/explorer/testnet/tx/a5c52549b8035017e40ee397bb396f009dff5062de04e061787f3167038e5911
+```
+
+Details and options are in [How to run](#how-to-run).
+
+## Who hits this, and why now
+
+- **Dec 10, 2026:** [`@x402/stellar` 2.34.0](https://www.npmjs.com/package/@x402/stellar) ships with a 50,000-stroop
+  default fee ceiling. Any agent payment whose fee includes rent goes over it.
+- **Dec 4 and Dec 8, 2026:** OpenZeppelin merges a payee allowlist, `recipient_guard` ([#1008](https://github.com/OpenZeppelin/stellar-contracts/pull/1008)),
+  and a request for call guards opens ([#1016](https://github.com/OpenZeppelin/stellar-contracts/issues/1016)):
+  people are limiting what agent keys may do right now, and x402 refuses payments under both stock policies.
+- **The case it breaks:** an agent that pays an API once a week passes every check in December, sits idle over the
+  holidays, and on its first payment in March the facilitator refuses the fee. Nothing in its code changed.
 
 ## The clock
 
@@ -128,7 +166,8 @@ for its account.
 - `npm test` and `npm run typecheck`: the grader's logic and argument parsing, and that `wasm/` matches the hashes
   in `deployments.json`. Offline.
 - `cargo test`: the contracts, including the rent measurements above. Needs Rust;
-  `rust-toolchain.toml` pins Rust 1.100.1 with the `wasm32v1-none` target.
+  `rust-toolchain.toml` pins Rust 1.100.1 with the `wasm32v1-none` target. If `cargo` isn't found after installing rustup, add
+  `~/.cargo/bin` to your `PATH`.
 - `scripts/check-wasm.sh` rebuilds the contracts with `stellar contract build` (stellar CLI 30.0.1) and checks they
   match `wasm/` byte for byte.
 

@@ -6,3 +6,8 @@ node_modules/
 test_snapshots/
 # local handoff notes, not published
 docs/HANDOFF.md
+
+# Local notes: drafts, reviews and per-agent files stay out of the repo
+docs/drafts/
+video/REVIEW.md
+video/CLAUDE.md

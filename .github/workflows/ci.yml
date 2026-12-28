@@ -12,12 +12,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@1.100.1
         with:
           components: clippy, rustfmt
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
+
+  # wasm/ is the code deployed on testnet; rebuild it from source and check it matches byte for byte.
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          targets: wasm32v1-none
+      - name: stellar CLI 30.0.1
+        run: |
+          sudo apt-get install -y -qq libdbus-1-3
+          curl -sSfL https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz | sudo tar -xz -C /usr/local/bin stellar
+      - run: ./scripts/check-wasm.sh
 
   grader:
     runs-on: ubuntu-latest

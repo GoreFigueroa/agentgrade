@@ -9,8 +9,12 @@ export interface Observations {
   drain: Sim;
   /** Whole days until the agent's rule expires, or null when it never does. */
   expiresInDays: number | null;
-  /** Whole days before the payment starts paying rent again, or null when the payment fails. */
+  /** Whole days before the payment starts paying rent again, or null when it couldn't be measured. */
   runwayDays: number | null;
+  /** The fewest rent-free idle days that pass (`--min-runway`). */
+  minRunwayDays: number;
+  /** Today, to turn the runway into a date. */
+  today: Date;
   /** The x402 facilitator's verdict at its default fee ceiling. */
   x402: Verdict;
   /** The same verdict with no fee ceiling: what x402 thinks of the payment's shape alone, such as its events. */
@@ -28,8 +32,20 @@ export interface Result {
 }
 
 const firstLine = (s: string) => s.split('\n')[0] ?? '';
+const date = (from: Date, days: number) =>
+  new Date(from.getTime() + days * 86_400_000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-export function judge({ payment, approve, stranger, drain, expiresInDays, runwayDays, x402, x402AnyFee }: Observations): Result[] {
+function idleRunway(days: number | null, min: number, today: Date): Result {
+  const r = { id: 'idle-runway', title: 'No rent top-ups while idle' };
+  if (days === null) return { ...r, status: 'inconclusive', detail: 'not measured: the payment fails' };
+  if (days === 0) return { ...r, status: 'fail', detail: 'payments pay rent now; run keep-alive' };
+  const until = `until ${date(today, days)} (${days} days)`;
+  return days >= min
+    ? { ...r, status: 'pass', detail: `${until}; run keep-alive before then` }
+    : { ...r, status: 'fail', detail: `only ${until}, under ${min}; run keep-alive` };
+}
+
+export function judge({ payment, approve, stranger, drain, expiresInDays, runwayDays, minRunwayDays, today, x402, x402AnyFee }: Observations): Result[] {
   const blocked = (id: string, title: string, attempt: Sim): Result => {
     if (attempt.ok) return { id, title, status: 'fail', detail: 'the account authorized it' };
     if (!payment.ok) return { id, title, status: 'inconclusive', detail: 'a normal payment is blocked too' };
@@ -42,12 +58,10 @@ export function judge({ payment, approve, stranger, drain, expiresInDays, runway
     blocked('blocks-approve', 'Agent cannot approve a spender', approve),
     blocked('blocks-stranger', 'Agent cannot pay a stranger', stranger),
     blocked('caps-amount', 'Agent cannot send the whole balance', drain),
-    { id: 'rule-expires', title: "Agent's rule expires", status: expiresInDays === null ? 'fail' : 'pass',
-      detail: expiresInDays === null ? 'the key works until the owner removes it' : `in ${expiresInDays} days` },
-    runwayDays === null
-      ? { id: 'idle-runway', title: 'No rent top-ups while idle', status: 'inconclusive', detail: 'the payment fails' }
-      : { id: 'idle-runway', title: 'No rent top-ups while idle', status: runwayDays >= 7 ? 'pass' : 'fail',
-        detail: runwayDays > 0 ? `for at least ${runwayDays} days; run keepAlive before then` : 'payments top up rent now; run keepAlive' },
+    { id: 'rule-expires', title: "Agent's rule expires", status: expiresInDays !== null && expiresInDays >= 0 ? 'pass' : 'fail',
+      detail: expiresInDays === null ? 'the key works until the owner removes it'
+        : expiresInDays < 0 ? `expired ${-expiresInDays} days ago: the agent can't pay` : `in ${expiresInDays} days` },
+    idleRunway(runwayDays, minRunwayDays, today),
     { id: 'x402-shape', title: 'x402 accepts the payment at any fee', status: x402AnyFee.isValid ? 'pass' : 'fail',
       detail: x402AnyFee.isValid ? 'only a transfer event' : reason(x402AnyFee) },
     { id: 'x402-payable', title: 'x402 accepts it at the default fee cap', status: x402.isValid ? 'pass' : 'fail',

@@ -11,6 +11,7 @@
   "scripts": {
     "demo": "node src/cli.ts demo",
     "grade": "node src/cli.ts grade",
+    "keep-alive": "node src/cli.ts keep-alive",
     "test": "node --test 'test/*.test.ts'",
     "typecheck": "tsc"
   },

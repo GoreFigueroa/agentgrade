@@ -31,10 +31,13 @@ export async function signEntry(s: RuleSigner, entry: xdr.SorobanAuthorizationEn
   }, validUntil, NETWORK);
 }
 
-/** Build a contract call authorized by `s`. Throws if the call fails before authorization is even checked. */
+/** The chain refused a simulated call: an observation about the account or token, not a network failure. */
+export class SimulationError extends Error {}
+
+/** Build a contract call authorized by `s`. Throws SimulationError if the call fails before authorization is checked. */
 async function authorized(s: RuleSigner, source: string, contract: string, fn: string, args: xdr.ScVal[]) {
   const { sim } = await simulate(source, new Contract(contract).call(fn, ...args));
-  if (rpc.Api.isSimulationError(sim)) throw new Error(sim.error);
+  if (rpc.Api.isSimulationError(sim)) throw new SimulationError(sim.error);
   const auth = await Promise.all((sim.result?.auth ?? []).map((a) => signEntry(s, a, sim.latestLedger + 60)));
   return Operation.invokeContractFunction({ contract, function: fn, args, auth });
 }
@@ -64,7 +67,9 @@ export async function addAgentRule(owner: RuleSigner, source: Keypair, r: Rule):
     xdr.ScVal.scvString(r.name),
     u32(sequence + r.validDays * DAY),
     vec([externalSigner(r.verifier, r.agent)]),
-    xdr.ScVal.scvMap(r.policies.map(([a, p]) => new xdr.ScMapEntry({ key: addr(a), val: p }))),
+    // Soroban maps need their keys in ascending order; for contract addresses that's the order of their XDR bytes.
+    xdr.ScVal.scvMap([...r.policies].sort(([a], [b]) => Buffer.compare(addr(a).toXDR(), addr(b).toXDR()))
+      .map(([a, p]) => new xdr.ScMapEntry({ key: addr(a), val: p }))),
   ]);
   return scValToNative(returnValue!).id;
 }

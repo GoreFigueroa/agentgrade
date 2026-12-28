@@ -10,6 +10,8 @@ const good: Observations = {
   drain: { ok: false, error: AUTH_ERROR },
   expiresInDays: 30,
   runwayDays: 60,
+  minRunwayDays: 7,
+  today: new Date('2026-12-25T12:00:00Z'),
   x402: { isValid: true },
   x402AnyFee: { isValid: true },
 };
@@ -70,8 +72,8 @@ test('a rule that never expires fails, and the detail gives the days left otherw
   assert.match(judge(good).find((r) => r.id === 'rule-expires')?.detail ?? '', /30 days/);
 });
 
-test('idle runway: passes with a week or more of rent-free payments, says how long, and fails below that', () => {
-  assert.match(judge(good).find((r) => r.id === 'idle-runway')?.detail ?? '', /60 days/);
+test('idle runway: passes with a week or more of rent-free payments, says until when, and fails below that', () => {
+  assert.match(judge(good).find((r) => r.id === 'idle-runway')?.detail ?? '', /until Feb 23, 2027 \(60 days\)/);
   assert.equal(status({ runwayDays: 7 }, 'idle-runway'), 'pass');
   assert.equal(status({ runwayDays: 6 }, 'idle-runway'), 'fail');
   assert.equal(status({ runwayDays: 0 }, 'idle-runway'), 'fail');
@@ -79,4 +81,15 @@ test('idle runway: passes with a week or more of rent-free payments, says how lo
 
 test('idle runway is inconclusive when the payment itself fails', () => {
   assert.equal(status({ runwayDays: null }, 'idle-runway'), 'inconclusive');
+});
+
+test('idle runway: --min-runway sets the threshold, so CI can fail weeks before rent starts', () => {
+  assert.equal(status({ runwayDays: 20, minRunwayDays: 30 }, 'idle-runway'), 'fail');
+  assert.equal(status({ runwayDays: 30, minRunwayDays: 30 }, 'idle-runway'), 'pass');
+  assert.match(judge({ ...good, runwayDays: 20, minRunwayDays: 30 }).find((r) => r.id === 'idle-runway')?.detail ?? '', /Jan 14, 2027.*under 30/);
+});
+
+test('a rule that has already expired fails, instead of reporting negative days', () => {
+  assert.equal(status({ expiresInDays: -3 }, 'rule-expires'), 'fail');
+  assert.match(judge({ ...good, expiresInDays: -3 }).find((r) => r.id === 'rule-expires')?.detail ?? '', /expired/);
 });

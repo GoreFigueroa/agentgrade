@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Keypair, StrKey } from '@stellar/stellar-sdk';
-import { agentSigner, parseGradeArgs } from '../src/target.ts';
+import { agentSigner, parseGradeArgs, UsageError } from '../src/target.ts';
 
 const account = StrKey.encodeContract(Buffer.alloc(32, 1));
 const token = StrKey.encodeContract(Buffer.alloc(32, 2));
@@ -18,6 +18,21 @@ test('parses an account, a rule and a payee, with the agent key from the environ
   assert.equal(t.agent.publicKey(), agent.publicKey());
   assert.equal(t.amount, 1_000_000n);
   assert.equal(t.token, undefined);
+  assert.equal(t.minRunwayDays, 7);
+});
+
+test('takes --min-runway in whole days', () => {
+  assert.equal(parseGradeArgs([account, '--rule', '3', '--payee', payee, '--min-runway', '30'], env).minRunwayDays, 30);
+  assert.throws(() => parseGradeArgs([account, '--rule', '3', '--payee', payee, '--min-runway', '-1'], env), /min-runway/);
+});
+
+test('refuses a rule id that is not a u32', () => {
+  assert.throws(() => parseGradeArgs([account, '--rule', '4294967296', '--payee', payee], env), /rule/);
+  assert.equal(parseGradeArgs([account, '--rule', '4294967295', '--payee', payee], env).rule, 4294967295);
+});
+
+test('input errors are UsageErrors, so the CLI can tell them from network failures', () => {
+  assert.throws(() => parseGradeArgs([account, '--rule', 'x', '--payee', payee], env), UsageError);
 });
 
 test('takes an optional token and amount', () => {

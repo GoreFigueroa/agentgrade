@@ -4,7 +4,7 @@ import { server, submit } from './chain.ts';
 
 interface Code { wasm: string; hash: string; id?: string }
 const deployed = JSON.parse(readFileSync(new URL('../deployments.json', import.meta.url), 'utf8'));
-const contracts: Record<'account' | 'verifier' | 'payeeCap' | 'ozSpendingLimit', Code> = deployed.contracts;
+const contracts: Record<'account' | 'verifier' | 'payeeCap' | 'ozSpendingLimit' | 'ozRecipientGuard', Code> = deployed.contracts;
 export const XLM_SAC: string = deployed.xlm;
 /** Circle's testnet USDC: the classic asset and its Stellar Asset Contract, the x402 package's testnet default. */
 export const USDC: { sac: string; code: string; issuer: string } = deployed.usdc;
@@ -26,11 +26,11 @@ export async function ensureDeployed(payer: Keypair) {
     await submit(payer, Operation.uploadContractWasm({ wasm: readFileSync(new URL(`../wasm/${c.wasm}`, import.meta.url)) }));
   }
   const id = async (c: Code) => {
-    if (present.has(new Contract(c.id!).getFootprint().toXDR('base64'))) return c.id!;
+    if (c.id && present.has(new Contract(c.id).getFootprint().toXDR('base64'))) return c.id;
     const { returnValue } = await submit(payer, Operation.createCustomContract({ address: new Address(payer.publicKey()), wasmHash: Buffer.from(c.hash, 'hex') }));
     const fresh = Address.fromScVal(returnValue!).toString();
-    console.log(`  deployed ${c.wasm} as ${fresh}: testnet no longer has ${c.id}`);
+    console.log(`  deployed ${c.wasm} as ${fresh}${c.id ? `: testnet no longer has ${c.id}` : ''}`);
     return fresh;
   };
-  return { accountWasmHash: contracts.account.hash, verifier: await id(contracts.verifier), payeeCap: await id(contracts.payeeCap), ozSpendingLimit: await id(contracts.ozSpendingLimit) };
+  return { accountWasmHash: contracts.account.hash, verifier: await id(contracts.verifier), payeeCap: await id(contracts.payeeCap), ozSpendingLimit: await id(contracts.ozSpendingLimit), ozRecipientGuard: await id(contracts.ozRecipientGuard) };
 }

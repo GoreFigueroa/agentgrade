@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { Address, Asset, Keypair, Operation, rpc } from '@stellar/stellar-sdk';
-import { addAgentRule, addr, externalSigner, i128, struct, u32, vec, type RuleSigner } from './account.ts';
+import { addAgentRule, addr, externalSigner, i128, SimulationError, struct, u32, vec, type RuleSigner } from './account.ts';
 import { DAY, keepAlive, server, submit, submitClassic } from './chain.ts';
 import { ensureDeployed, USDC, XLM_SAC } from './deploy.ts';
-import { grade, read, simulatePayment, type Subject, x402 } from './grade.ts';
-import { agentSigner, parseGradeArgs, type RuleView } from './target.ts';
+import { grade, read, runway, simulatePayment, type Subject, x402 } from './grade.ts';
+import { agentSigner, type GradeTarget, parseGradeArgs, type RuleView, UsageError } from './target.ts';
 import type { Result } from './judge.ts';
 
 const UNIT = 10_000_000n; // XLM and testnet USDC both have 7 decimals
@@ -16,7 +16,6 @@ function print(title: string, results: Result[]) {
   for (const r of results) console.log(`  ${mark[r.status]} ${r.title.padEnd(40)} ${r.detail}`);
 }
 
-/** Create a throwaway agent account on testnet and grade three ways of giving the same agent a token. */
 async function fund(...keys: Keypair[]) {
   try {
     await Promise.all(keys.map((k) => server.fundAddress(k.publicKey())));
@@ -40,6 +39,7 @@ async function buyUsdc(payer: Keypair, payee: Keypair, amount: bigint) {
   }
 }
 
+/** Create a throwaway agent account on testnet and grade five ways of giving the same agent a token. */
 async function demo(args: string[]) {
   const usdc = args.includes('--usdc');
   const [token, symbol] = usdc ? [USDC.sac, 'USDC'] : [XLM_SAC, 'XLM'];
@@ -66,15 +66,21 @@ async function demo(args: string[]) {
   const capped = await addAgentRule(ownerSigner, payer, { ...rule, name: 'payee-cap', policies: [[deployed.payeeCap, struct({
     payees: vec([addr(payee.publicKey())]), per_payment: i128(UNIT / 2n), per_window: i128(2n * UNIT), window_ledgers: u32(DAY),
   })]] });
-  const stock = await addAgentRule(ownerSigner, payer, { ...rule, name: 'OZ spending_limit', policies: [[deployed.ozSpendingLimit, struct({
-    spending_limit: i128(2n * UNIT), period_ledgers: u32(DAY),
-  })]] });
+  const limit = struct({ spending_limit: i128(2n * UNIT), period_ledgers: u32(DAY) });
+  const allow = struct({ recipients: vec([addr(payee.publicKey())]) });
+  const stock = await addAgentRule(ownerSigner, payer, { ...rule, name: 'OZ spending_limit', policies: [[deployed.ozSpendingLimit, limit]] });
+  const guard = await addAgentRule(ownerSigner, payer, { ...rule, name: 'OZ recipient_guard', policies: [[deployed.ozRecipientGuard, allow]] });
+  const both = await addAgentRule(ownerSigner, payer, { ...rule, name: 'OZ guard + limit', policies: [
+    [deployed.ozRecipientGuard, allow], [deployed.ozSpendingLimit, limit],
+  ] });
 
   const subject = (id: number): Subject => ({ agent: { account, rule: id, verifier, key: agent }, token, payee: payee.publicKey(), amount: UNIT / 10n });
 
   const rules = [
     ['Token rule without a policy', bare],
     ["The same rule with OpenZeppelin's stock spending_limit (stellar-accounts 0.8.0)", stock],
+    ["The same rule with OpenZeppelin's recipient_guard (stellar-contracts v0.9.0-rc.1)", guard],
+    ["The same rule with OpenZeppelin's recipient_guard and spending_limit together", both],
     ['The same rule with the payee-cap policy', capped],
   ] as const;
   for (const [title, id] of rules) print(`New account: ${title}`, await grade(subject(id), payer));
@@ -100,35 +106,84 @@ async function demo(args: string[]) {
   mkdirSync(new URL('../.agentgrade/', import.meta.url), { recursive: true });
   const keyFile = `.agentgrade/agent-${account}.secret`;
   writeFileSync(new URL(`../${keyFile}`, import.meta.url), agent.secret(), { mode: 0o600 });
-  console.log(`\nGrade a rule again by address: ${bare} is no policy, ${stock} OpenZeppelin spending_limit, ${capped} payee-cap.`);
-  console.log(`  AGENT_SECRET=$(cat ${keyFile}) npm run grade -- ${account} --rule ${capped} --payee ${payee.publicKey()}`);
+  const target = `${account} --rule ${capped} --payee ${payee.publicKey()}`;
+  console.log(`\nThe clock is running. These payments are rent-free for 60 idle days. From day 61 every payment pays rent again,`);
+  console.log(`and by day 64–65 the fee passes x402's ceiling at today's rent price (contracts/agent-account/src/test.rs).`);
+  console.log(`\nGrade a rule again by address (${bare} no policy, ${stock} OZ spending_limit, ${guard} OZ recipient_guard, ${both} both, ${capped} payee-cap); add`);
+  console.log(`--min-runway 14 to fail two weeks before rent starts:`);
+  console.log(`  AGENT_SECRET=$(cat ${keyFile}) npm run grade -- ${target}`);
+  console.log(`Reset the clock (anyone can pay for this; the key only signs a simulation):`);
+  console.log(`  AGENT_SECRET=$(cat ${keyFile}) npm run keep-alive -- ${target}`);
+}
+
+/** keep-alive on a rule whose payment fails: a failed check (exit 1), not bad input or a network error. */
+class PaymentFails extends Error {}
+
+/** The agent's rule on a live account, as a Subject, with a throwaway funded testnet key as the transaction source. */
+async function subjectOf(t: GradeTarget) {
+  const payer = Keypair.random();
+  await fund(payer);
+  const rule: RuleView = await read(payer.publicKey(), t.account, 'get_context_rule', [u32(t.rule)]).catch((e: Error) => {
+    // 3000 is ContextRuleNotFound in OpenZeppelin's stellar-accounts.
+    throw e.message.includes('Error(Contract, #3000)') ? new UsageError(`rule: ${t.account} has no context rule ${t.rule}`) : e;
+  });
+  const { verifier, token } = agentSigner(rule, t.agent, t.token);
+  const subject: Subject = { agent: { account: t.account, rule: t.rule, verifier, key: t.agent }, token, payee: t.payee, amount: t.amount };
+  return { subject, payer };
 }
 
 /** Grade one agent rule of any OpenZeppelin smart account on testnet, by simulation only. */
 async function gradeByAddress(args: string[]) {
   const t = parseGradeArgs(args, process.env);
-  const payer = Keypair.random(); // pays nothing: it is only the simulation's source account
-  await fund(payer);
-  const rule: RuleView = await read(payer.publicKey(), t.account, 'get_context_rule', [u32(t.rule)]).catch((e: Error) => {
-    // 3000 is ContextRuleNotFound in OpenZeppelin's stellar-accounts.
-    throw e.message.includes('Error(Contract, #3000)') ? new Error(`rule: ${t.account} has no context rule ${t.rule}`) : e;
-  });
-  const { verifier, token } = agentSigner(rule, t.agent, t.token);
-  const results = await grade({ agent: { account: t.account, rule: t.rule, verifier, key: t.agent }, token, payee: t.payee, amount: t.amount }, payer);
-  print(`Rule ${t.rule} of ${t.account}, paying ${t.payee} with ${token}`, results);
+  const { subject, payer } = await subjectOf(t); // the payer pays nothing here: it is only the simulation's source
+  const results = await grade(subject, payer, t.minRunwayDays);
+  print(`Rule ${t.rule} of ${t.account}, paying ${t.payee} with ${subject.token}`, results);
   if (results.some((r) => r.status !== 'pass')) process.exitCode = 1;
+}
+
+/**
+ * Pay the rent of every entry the agent's payment touches 90 days ahead, so idle payments stay rent-free for 60 days.
+ * The agent key only signs a simulation, to learn which entries the payment touches; the extension itself needs no
+ * authorization from the account, and a throwaway testnet key pays for it.
+ */
+async function keepAliveByAddress(args: string[]) {
+  const t = parseGradeArgs(args, process.env);
+  const { subject, payer } = await subjectOf(t);
+  const touched = async () => {
+    const sim = await simulatePayment(subject, payer.publicKey()).catch((e: unknown) => {
+      if (e instanceof SimulationError) return { error: e.message } as rpc.Api.SimulateTransactionErrorResponse;
+      throw e;
+    });
+    if (rpc.Api.isSimulationError(sim)) throw new PaymentFails(`the agent's payment fails, so there is nothing to keep alive: ${sim.error.split('\n')[0]}`);
+    return sim;
+  };
+  const kept = await keepAlive(payer, await touched());
+  console.log(kept ? `keepAlive extended ${kept.entries} entries: ${explorer('tx', kept.hash)}` : 'Every entry already has 90 days or more.');
+  const days = await runway(await touched());
+  if (days !== null) console.log(`Payments stay rent-free for ${days} idle days. Run keep-alive again before then.`);
 }
 
 const usage = `usage:
   npm run demo [-- --usdc]
-  AGENT_SECRET=S... npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>]`;
+  AGENT_SECRET=S... npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>] [--min-runway <days>]
+  AGENT_SECRET=S... npm run keep-alive -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>]
+exit codes: 0 every check passed, 1 a check failed, 2 bad input, 3 the run stopped on an error (not a grade)`;
 
 const [command, ...args] = process.argv.slice(2);
 try {
   if (command === 'demo') await demo(args);
   else if (command === 'grade') await gradeByAddress(args);
-  else throw new Error('unknown command');
+  else if (command === 'keep-alive') await keepAliveByAddress(args);
+  else throw new UsageError(`unknown command: ${command ?? '(none)'}`);
 } catch (e) {
-  console.error(`${e instanceof Error ? e.message : e}\n\n${usage}`);
-  process.exitCode = 2;
+  if (e instanceof PaymentFails) {
+    console.error(e.message);
+    process.exitCode = 1;
+  } else if (e instanceof UsageError) {
+    console.error(`${e.message}\n\n${usage}`);
+    process.exitCode = 2;
+  } else {
+    console.error(`${e instanceof Error ? e.message : e}\n\nThis is not a grade: the run stopped on an error (testnet, the RPC, or a bug). Try again, or set RPC_URL to another testnet RPC.`);
+    process.exitCode = 3;
+  }
 }

@@ -17,4 +17,8 @@ stellar-accounts.workspace = true
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
 ed25519-verifier = { path = "../ed25519-verifier" }
+payee-cap = { path = "../payee-cap" }
+oz-recipient-guard = { path = "../oz-recipient-guard" }
 ed25519-dalek = "2.2.0"
+# Only to price the measured resources with the live network fee settings (the SDK's own estimate uses fixed ones).
+soroban-env-host = "=28.0.2"

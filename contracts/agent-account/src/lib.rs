@@ -51,4 +51,6 @@ impl SmartAccount for AgentAccount {}
 impl ExecutionEntryPoint for AgentAccount {}
 
 #[cfg(test)]
+mod policy_test;
+#[cfg(test)]
 mod test;

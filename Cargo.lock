@@ -8,8 +8,11 @@ version = "0.1.0"
 dependencies = [
  "ed25519-dalek",
  "ed25519-verifier",
+ "oz-recipient-guard",
+ "payee-cap",
+ "soroban-env-host",
  "soroban-sdk",
- "stellar-accounts",
+ "stellar-accounts 0.8.0 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
@@ -649,7 +652,7 @@ name = "ed25519-verifier"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
- "stellar-accounts",
+ "stellar-accounts 0.8.0 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
@@ -1208,11 +1211,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "oz-recipient-guard"
+version = "0.1.0"
+dependencies = [
+ "soroban-sdk",
+ "stellar-accounts 0.8.0 (git+https://github.com/OpenZeppelin/stellar-contracts?rev=1f88887cacd8b4788226db406dbee32527293858)",
+]
+
+[[package]]
 name = "oz-spending-limit"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
- "stellar-accounts",
+ "stellar-accounts 0.8.0 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
@@ -1238,7 +1249,7 @@ name = "payee-cap"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",
- "stellar-accounts",
+ "stellar-accounts 0.8.0 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
@@ -1828,6 +1839,16 @@ name = "stellar-accounts"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "36d4054459c5f06ff81e470cfa9f687f455182a4f6990f474731ed642f50865b"
+dependencies = [
+ "serde",
+ "serde-json-core",
+ "soroban-sdk",
+]
+
+[[package]]
+name = "stellar-accounts"
+version = "0.8.0"
+source = "git+https://github.com/OpenZeppelin/stellar-contracts?rev=1f88887cacd8b4788226db406dbee32527293858#1f88887cacd8b4788226db406dbee32527293858"
 dependencies = [
  "serde",
  "serde-json-core",

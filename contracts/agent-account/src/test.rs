@@ -29,7 +29,8 @@ struct Setup {
     rule: u32,
 }
 
-fn setup() -> Setup {
+/// `extra` more agent rules on the same account, added after the measured one, like the demo's other rules.
+fn setup_with(extra: u32) -> Setup {
     let e = Env::default();
     e.ledger().set_sequence_number(1_000);
     let verifier = e.register(Ed25519Verifier, ());
@@ -52,6 +53,18 @@ fn setup() -> Setup {
         &vec![&e, agent_signer.clone()],
         &Map::new(&e),
     );
+    for i in 0..extra {
+        AgentAccountClient::new(&e, &account).add_context_rule(
+            &ContextRuleType::CallContract(token.clone()),
+            &String::from_str(
+                &e,
+                ["rule a", "rule b", "rule c", "rule d", "rule e"][i as usize],
+            ),
+            &None,
+            &vec![&e, agent_signer.clone()],
+            &Map::new(&e),
+        );
+    }
     e.set_auths(&[]);
     Setup {
         e,
@@ -89,8 +102,23 @@ fn keep_alive(s: &Setup) {
 
 /// Rent the agent's authorization of one payment pays, `days` after keepAlive.
 fn rent_after_idle(days: u32) -> i64 {
-    let s = setup();
-    keep_alive(&s);
+    rent(true, days)
+}
+
+/// Rent the agent's first payment pays on a brand-new account.
+fn rent_without_keep_alive() -> i64 {
+    rent(false, 0)
+}
+
+fn rent(keep: bool, days: u32) -> i64 {
+    rent_with(0, keep, days)
+}
+
+fn rent_with(extra: u32, keep: bool, days: u32) -> i64 {
+    let s = setup_with(extra);
+    if keep {
+        keep_alive(&s);
+    }
     s.e.ledger().with_mut(|l| l.sequence_number += days * DAY);
 
     let payload = BytesN::<32>::from_array(&s.e, &[9; 32]);
@@ -118,8 +146,32 @@ fn rent_after_idle(days: u32) -> i64 {
         &vec![&s.e, transfer],
     )
     .expect("the agent's signature is valid");
-    s.e.cost_estimate().fee().persistent_entry_rent
+    // Priced with the live network settings rather than the SDK's fixed snapshot: mainnet and testnet had the same fee
+    // settings on Dec 25, 2026 (`stellar network settings`), and both charged the protocol minimum rent, 1,000
+    // stroops per KB, because their state was under its target size. Rent also pays a fixed write fee per extended
+    // entry, which doesn't scale with the rent price.
+    let live = soroban_env_host::fees::FeeConfiguration {
+        fee_per_instruction_increment: 3,
+        fee_per_disk_read_entry: 781,
+        fee_per_write_entry: 1_250,
+        fee_per_disk_read_1kb: 223,
+        fee_per_write_1kb: 437,
+        fee_per_historical_1kb: 2_029,
+        fee_per_contract_event_1kb: 2_500,
+        fee_per_transaction_size_1kb: 203,
+    };
+    s.e.cost_estimate()
+        .resources()
+        .estimate_fees(&live, LIVE_RENT_PER_KB, 1_215, 2_430)
+        .persistent_entry_rent
 }
+
+/// The protocol's minimum rent price, stroops per KB, which both networks charged on Dec 25, 2026.
+const LIVE_RENT_PER_KB: i64 = 1_000;
+/// x402's default fee ceiling, in stroops.
+const X402_MAX_FEE: i64 = 50_000;
+/// The rent-free payment fee measured on testnet after keepAlive, no policy (docs/demo-run-2026-12-25.txt).
+const PAYMENT_FEE_WITHOUT_RENT: i64 = 16_066;
 
 #[test]
 fn an_idle_account_pays_no_rent_for_60_days_after_keep_alive() {
@@ -133,5 +185,42 @@ fn from_day_61_the_account_tops_up_its_entries_at_the_payers_expense() {
     // 90 - 61 = 29 days left: OpenZeppelin's account extends entries that fall below 29 days, at the payer's expense.
     for days in [61, 75, 89] {
         assert!(rent_after_idle(days) > 0, "after {days} idle days");
+    }
+}
+
+#[test]
+fn a_brand_new_account_pays_more_rent_than_x402_allows() {
+    // Without keepAlive the first payment extends every entry from its initial lifetime. This prices at 243,953.
+    // Testnet measured 220,404 (Dec 25) and 287,824 (Dec 27) of rent for that payment (resource fee minus the
+    // rent-free fee): the model sits between them, 10% above the first and 15% below the second.
+    assert!(rent_without_keep_alive() > X402_MAX_FEE);
+}
+
+#[test]
+fn the_accounts_other_rules_dont_change_the_rent() {
+    // A payment touches only its own rule's entries, so an account with more rules (the demo's has several) prices
+    // the same.
+    for extra in 1..=4 {
+        assert_eq!(rent_with(extra, false, 0), rent_without_keep_alive());
+        assert_eq!(rent_with(extra, true, 64), rent_after_idle(64));
+    }
+}
+
+#[test]
+fn x402_refuses_an_idle_agents_payment_by_day_65() {
+    // Day 61 adds ~10,700 stroops of rent and each further idle day ~8,100, until the fee passes x402's ceiling:
+    // day 64 as priced here. The model is within -10%..+15% of testnet's measurements; with rent anywhere from 20%
+    // lower to 25% higher the first refused day is still 64 or 65.
+    let first_refused = |scale: f64| {
+        (60..=89)
+            .find(|&days| {
+                PAYMENT_FEE_WITHOUT_RENT + (rent_after_idle(days) as f64 * scale) as i64
+                    > X402_MAX_FEE
+            })
+            .expect("refused before day 90")
+    };
+    assert_eq!(first_refused(1.0), 64);
+    for scale in [0.80, 0.90, 1.18, 1.25] {
+        assert!((64..=65).contains(&first_refused(scale)), "rent x{scale}");
     }
 }

@@ -20,6 +20,11 @@
       "wasm": "oz_spending_limit.wasm",
       "hash": "6389eacb347eb7c242c6a7f132d11639d59fe2fa13b148d6359fd7bf43e5df6c",
       "id": "CAMFMIHZGBG6WYPX53ARET3ZN3FZJW3VYG7T3K5LYNLK6QQACICJNH3C"
+    },
+    "ozRecipientGuard": {
+      "wasm": "oz_recipient_guard.wasm",
+      "hash": "fd7628b3a5cf001facb8c7de1b7c3fa9fc82e9bdeedfb7e36edae717bad90f0d",
+      "id": "CCWCNPCR2ZU667WY4N3PVRCDVPFDUBYGEMPWD6WXLHCXRVPAKJLGPFGM"
     }
   },
   "usdc": {

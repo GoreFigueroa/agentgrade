@@ -1,0 +1,19 @@
+[package]
+name = "oz-recipient-guard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk.workspace = true
+# recipient_guard is not on crates.io (newest is 0.8.0, which predates it). This is OZ PR #1008's merge commit, also
+# tagged v0.9.0-rc.1; it still builds on soroban-sdk 28.0.0. shortcut: git pin, switch to crates.io once 0.9 ships.
+stellar-accounts = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "1f88887cacd8b4788226db406dbee32527293858" }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

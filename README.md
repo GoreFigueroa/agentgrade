@@ -1,55 +1,136 @@
 # agentgrade
 
-**Before you give an AI agent a Stellar wallet, check that it can't be drained, and that it can still pay.**
+**Your agent's Stellar wallet passes every check today. Leave it idle, and by day 65 it can't pay.**
 
-AI agents are getting Stellar smart accounts to pay for APIs over x402. agentgrade signs as your agent and simulates
-the payments it shouldn't be able to make: `approve`, a stranger, the whole balance. Then it asks the real x402
-facilitator whether it will accept the ones it should. One command, and no funds move.
+AI agents are getting Stellar smart accounts to pay for APIs over x402. agentgrade grades the agent's rule on a live
+testnet account, signing as the agent:
 
-It is for developers who give an AI agent a key on an [OpenZeppelin smart account](https://github.com/OpenZeppelin/stellar-contracts).
-Those two goals pull against each other. A token rule with no policy also lets the agent `approve` a spender. A policy
-that guards the rule can make every payment fail at the x402 facilitator, because it emits an event or costs too much.
+- **Can it be drained?** It simulates the payments the agent shouldn't be able to make: `approve`, a stranger, the
+  whole balance.
+- **Can it pay?** It asks the unmodified x402 facilitator whether it accepts the payments it should.
+- **How long will it keep paying?** It reads the lifetime of every entry the payment touches and gives the date rent
+  starts, then `keep-alive` resets that clock.
+
+It is for developers who give an AI agent a key on an [OpenZeppelin smart account](https://github.com/OpenZeppelin/stellar-contracts),
+and want one command in CI that fails before their agent does.
+
+## The clock
+
+OpenZeppelin's smart account extends the lifetime of its stored entries when a payment reads them, and the payer of
+that payment is charged the rent. x402's facilitator refuses any payment whose fee is over 50,000 stroops by default.
+So rent decides whether an agent can pay:
+
+| The same payment, no policy | Fee (stroops) | x402 at its default ceiling |
+|---|---|---|
+| On a brand-new account | 236,470 | refused |
+| After `keep-alive` (rent paid 90 days ahead) | 16,066 | accepted |
+| After 60 idle days | 16,066 | accepted |
+| After 61 idle days | ≈ 26,700 | accepted, and paying rent again |
+| After 64 idle days | ≈ 51,100 | **refused** |
+| After 65 idle days | ≈ 59,200 | **refused** |
+
+- The first two rows are measured on testnet on Dec 25, 2026 ([`docs/demo-run-2026-12-25.txt`](docs/demo-run-2026-12-25.txt)).
+- The idle rows add modelled rent to the measured 16,066. `contracts/agent-account/src/test.rs` runs the agent's real
+  authorization (a real Ed25519 signature through the verifier, no auth mocking) after 0–89 idle days and prices
+  the rent it pays with the live network settings: no rent through day 60, about 10,700 stroops on day 61 and about
+  8,100 more for each idle day after. Mainnet and testnet had the same fee settings on Dec 25, and both charged the
+  protocol's minimum rent price, 1,000 stroops per KB, because their state was under its target size (mainnet 1.68
+  of 3 GB, testnet 8.5 of 13 GB, `stellar network settings --internal`). That price rises as state grows.
+- How good the model is: it prices a brand-new account's rent at 243,953 stroops. Testnet measured 220,404 on Dec 25
+  and 287,824 on Dec 27 for that payment (resource fee minus the rent-free fee), so the model is within -10%..+15% of
+  testnet. As modelled, x402 refuses the payment from day 64; with rent anywhere from 20% lower to 25% higher, from
+  day 64 or 65. The test asserts that, and that the account's other rules don't change the rent. The model covers
+  the account and verifier, not a policy or the token. Settings read on Dec 27: [`docs/network-settings-2026-12-27.txt`](docs/network-settings-2026-12-27.txt).
+
+Why day 61: OpenZeppelin's account tops an entry up when it has under 29 days left. `keep-alive` extends every entry
+the payment touches to 90 days, so an idle agent pays no rent for 60 days.
 
 ## How to run
 
-Needs Node 22.18 or later (`nvm use` reads `.nvmrc`). No keys, accounts or environment variables: the demo creates throwaway testnet accounts
-and funds them with Friendbot.
+Needs Node 22.18 or later (`nvm use` reads `.nvmrc`). No keys, accounts or environment variables: the demo creates
+throwaway testnet accounts and funds them with Friendbot.
 
 ```sh
 npm ci
 npm run demo
 ```
 
-The demo deploys a fresh smart account, gives one agent key three rules, and grades each by simulation. It then makes
-one real x402 payment and prints the explorer links. It takes about a minute.
+The demo deploys a fresh smart account, gives one agent key five rules (no policy, `payee-cap`, and OpenZeppelin's
+`spending_limit`, `recipient_guard` and both), grades each on the new account, runs `keepAlive`, and grades them
+again. It then makes one real x402 payment and prints the explorer links. It takes two to three minutes.
 
 `npm run demo -- --usdc` runs the same demo in Circle's testnet USDC, the x402 package's testnet default. It buys the
 USDC with Friendbot XLM on the testnet exchange, so it depends on other people's offers there; XLM is the default for
 that reason.
 
 If testnet no longer has the contracts in `deployments.json` (after a testnet reset, for example), the demo uploads
-the code in `wasm/` and deploys fresh copies. `npm test` checks that those files are the code deployed on testnet. If
-Friendbot is down, the demo stops and says so; run it again later.
+the code in `wasm/` and deploys fresh copies. If Friendbot, the RPC or anything else fails mid-run, the command
+stops, says it isn't a grade and exits 3; `RPC_URL` points every call, the x402 checks included, at another testnet
+RPC.
 
 ### Grade an account by address
 
 ```sh
-AGENT_SECRET=S... npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>]
+AGENT_SECRET=S... npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>] [--min-runway <days>]
 ```
 
 - **What it grades:** one context rule of any OpenZeppelin smart account on testnet, by simulation only. No funds
-  move and nothing is written to the chain.
+  move. It funds a throwaway key with Friendbot to be the simulations' source account.
 - **Rule requirements:** the rule must list the agent's key as an External Ed25519 signer. The token comes from the
   rule when the rule is scoped to one contract. `--amount` is a payment the agent should be allowed to make, in the
   token's smallest unit (default 1,000,000).
-- **Exit code:** 0 when every check passes, 1 when any check fails, 2 on bad input.
+- **`--min-runway`:** the fewest rent-free idle days that pass (default 7). `--min-runway 14` fails two weeks before
+  the agent's payments start paying rent.
+- **Exit code:** 0 when every check passes, 1 when any check fails, 2 on bad input, 3 when the run stops on an error (testnet, the RPC or a bug), which is not a grade.
 - **The agent key:** the grader signs as the agent, so it needs the agent's secret key. It reads it only from
   `AGENT_SECRET`, never from a flag, which would end up in shell history.
 
-The demo saves its throwaway agent key under `.agentgrade/` (ignored by git) and prints the command to grade its
-account again.
+### Reset the clock
 
-Tests: `npm test`, `npm run typecheck` and `cargo test`. Build the contracts with `stellar contract build`.
+```sh
+AGENT_SECRET=S... npm run keep-alive -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>]
+```
+
+Extends every entry the agent's payment touches to 90 days and prints the transaction. The extension needs no
+authorization from the account, and a throwaway Friendbot key pays for it; the agent key only signs a simulation, to
+learn which entries the payment touches.
+
+### In CI
+
+A weekly job that fails two weeks before the agent's payments start paying rent, and resets the clock when it does:
+
+```yaml
+on:
+  schedule: [{ cron: '0 9 * * 1' }]
+jobs:
+  agent-wallet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: <owner>/agentgrade }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc }
+      - run: npm ci
+      - run: npm run grade -- $ACCOUNT --rule $RULE --payee $PAYEE --min-runway 14
+        env: { AGENT_SECRET: '${{ secrets.AGENT_SECRET }}' }
+      - if: failure()
+        run: npm run keep-alive -- $ACCOUNT --rule $RULE --payee $PAYEE
+        env: { AGENT_SECRET: '${{ secrets.AGENT_SECRET }}' }
+    env: { ACCOUNT: C..., RULE: '2', PAYEE: G... }
+```
+
+The job fails on any failing check, not only the runway, and stays red after a successful reset; the next week's run
+is green again. The demo saves its throwaway agent key under `.agentgrade/` (ignored by git) and prints both commands
+for its account.
+
+### Tests and contracts
+
+- `npm test` and `npm run typecheck`: the grader's logic and argument parsing, and that `wasm/` matches the hashes
+  in `deployments.json`. Offline.
+- `cargo test`: the contracts, including the rent measurements above. Needs Rust;
+  `rust-toolchain.toml` pins Rust 1.100.1 with the `wasm32v1-none` target.
+- `scripts/check-wasm.sh` rebuilds the contracts with `stellar contract build` (stellar CLI 30.0.1) and checks they
+  match `wasm/` byte for byte.
 
 ## What it checks
 
@@ -59,78 +140,130 @@ Tests: `npm test`, `npm run typecheck` and `cargo test`. Build the contracts wit
 | Agent cannot approve a spender | the account refuses to authorize `approve` |
 | Agent cannot pay a stranger | the account refuses a `transfer` to an unlisted address |
 | Agent cannot send the whole balance | the account refuses a `transfer` of its whole balance, even to the agent's own payee. Inconclusive when the balance is no larger than a normal payment |
-| Agent's rule expires | the rule has an expiry date (`valid_until`), so a leaked key stops working on its own |
-| No rent top-ups while idle | every entry the payment touches has 7+ days left before OpenZeppelin's account would top it up at the payer's expense. Reports how long. A policy can still pay rent of its own, as `spending_limit` does |
+| Agent's rule expires | the rule has an expiry date (`valid_until`) still in the future, so a leaked key stops working on its own |
+| No rent top-ups while idle | every entry the payment touches has at least `--min-runway` days (default 7) before OpenZeppelin's account would top it up at the payer's expense. Reports the date. A policy can still pay rent of its own, as `spending_limit` does |
 | x402 accepts the payment at any fee | the unmodified `@x402/stellar` 2.34.0 facilitator verifies it with no fee ceiling. A failure here means x402 never accepts it, for example because a policy emits an event |
-| x402 accepts it at the default fee cap | the same facilitator verifies it at its default 50,000-stroop ceiling. A failure here can be rent, which `keepAlive` fixes |
+| x402 accepts it at the default fee cap | the same facilitator verifies it at its default 50,000-stroop ceiling. A failure here can be rent, which `keep-alive` fixes |
 
-## Results (testnet, Dec 19, 2026)
+## Results (testnet, Dec 25, 2026)
 
-The same agent key, on three rules of one new account. Fees are the payment's resource fee in stroops, after
-`keepAlive`.
+The same agent key, on three rules of one new account, after `keepAlive`. Fees are the payment's resource fee in
+stroops. Full output: [`docs/demo-run-2026-12-25.txt`](docs/demo-run-2026-12-25.txt).
 
 | Rule | approve | stranger | whole balance | x402, any fee | x402, default cap | Fee |
 |---|---|---|---|---|---|---|
-| Token rule, no policy | authorized ✖ | authorized ✖ | authorized ✖ | accepted ✔ | accepted ✔ | 16,214 |
-| OpenZeppelin `spending_limit` (stellar-accounts 0.8.0, stock) | blocked ✔ | authorized ✖ | blocked ✔ | refused ✖ `event_not_transfer` | refused ✖ | 845,475 |
-| `payee-cap` (this repo) | blocked ✔ | blocked ✔ | blocked ✔ | accepted ✔ | accepted ✔ | 18,764 |
+| Token rule, no policy | authorized ✖ | authorized ✖ | authorized ✖ | accepted ✔ | accepted ✔ | 16,066 |
+| OpenZeppelin `spending_limit` (stellar-accounts 0.8.0, stock) | blocked ✔ | authorized ✖ | blocked ✔ | refused ✖ `event_not_transfer` | refused ✖ | 134,857 |
+| `payee-cap` (this repo) | blocked ✔ | blocked ✔ | blocked ✔ | accepted ✔ | accepted ✔ | 18,616 |
 
-All three rules expire in 30 days, which the demo sets, so all pass that check. After `keepAlive`, all three report
-at least 60 days without rent top-ups; on the new account, all three fail that check.
+On the new account, before `keepAlive`, all three fail the default cap (236,470, 471,078 and 312,484 stroops) and the
+idle-rent check. After it, all three report 60 days without rent top-ups. The demo sets each rule to expire in 30
+days, which reads as 29 a few minutes later.
 
 - With no policy the agent pays, and it can also send the whole balance anywhere.
 - OpenZeppelin's `spending_limit` stops `approve` and caps the amount. It doesn't restrict the recipient, so the
-  agent can send its whole allowance to anyone. Every payment emits `SpendingLimitEnforced`, and the x402
-  facilitator refuses any event that isn't the transfer. The payment also costs 12–17× the ceiling (594,000 to 846,000 stroops across our runs on Dec 16–19, while
-  `payee-cap` stayed between 18,600 and 18,950): each payment
-  appends to a stored history, and the added bytes pay rent for the entry's whole remaining lifetime
-  (`contracts/oz-spending-limit/src/test.rs` pins this). So that cost never falls, and a longer lifetime makes it
-  higher.
-- `payee-cap` closes both holes for about 2,500 more stroops than no policy.
-- On a new account, every rule fails the default cap: the first payment costs 1.1–2.2 million stroops. That's rent,
-  not the policy, and `keepAlive` pays it ahead of time.
+  agent can send its whole allowance to anyone. Every payment emits `SpendingLimitEnforced`, which the x402
+  facilitator refuses ([x402#3764](https://github.com/x402-foundation/x402/issues/3764) reports the same). Its fee
+  stays above the ceiling after `keepAlive` too: each payment appends to a stored history, and the added bytes pay
+  rent for the entry's whole remaining lifetime (`contracts/oz-spending-limit/src/test.rs` pins this), so paying rent
+  ahead doesn't remove it.
+- `payee-cap` closes both holes for about 2,500 more stroops than no policy, and writes a fixed amount of data, so
+  `keepAlive` takes all of its rent out of payments.
 
-Evidence from the run above:
+Fees depend on testnet's rent price on the day. On Dec 19, when testnet charged more rent, the same demo
+measured 845,475 for `spending_limit` and up to 3.2 million for a new account's first payment
+([`video/assets/demo-run-2026-12-19.txt`](video/assets/demo-run-2026-12-19.txt)); every verdict was the same.
 
-- Account: [`CDJKVVZL…`](https://stellar.expert/explorer/testnet/contract/CDJKVVZLKW2FLGIJ6FJPVJA45PKJC3W3H6VH4F2GGJBF2GTOXFYUKBAL)
-- `keepAlive`: [`90734fe4…`](https://stellar.expert/explorer/testnet/tx/90734fe423812880c2fb9175afad59cb760915e985caa1ddb38cf8118145e513), [`b5e98ad2…`](https://stellar.expert/explorer/testnet/tx/b5e98ad257fed01b4a7cca896a6798aa920ee5b5d3e112c47fa4aa69a062f910), [`64564e28…`](https://stellar.expert/explorer/testnet/tx/64564e28d304bf619ad85db7c0dcbf5195d0c459f764404ed17ccc14397306e1)
-- x402 payment through `payee-cap`: [`5a2a8b8c…`](https://stellar.expert/explorer/testnet/tx/5a2a8b8cdb1c63f1085eb41124637dfb499506f843375106cb7fab7ab1419f23)
-- The same demo in USDC (Dec 19, before the rolling window): x402 payment through `payee-cap` [`8bcc99c9…`](https://stellar.expert/explorer/testnet/tx/8bcc99c986e2a963a140573609c146eec244676e438409fb23d7a0c0e433f9ec), resource fee 18,911 stroops, the same verdicts on every check
+Evidence from the Dec 25 run:
+
+- Account: [`CCE5WBQY…`](https://stellar.expert/explorer/testnet/contract/CCE5WBQYBJH4HYUBQOD4JL47NB3HW2OFACPTNPTT5MW6BT4N7YAI3R5B)
+- `keepAlive`: [`a7af3bad…`](https://stellar.expert/explorer/testnet/tx/a7af3badddb8476f3cba6a0c05b5328987c4d1dd219c876e6155a714f4e87ac3), [`11e25140…`](https://stellar.expert/explorer/testnet/tx/11e25140c3a1d7294cc35c9acc4a6e6be8cd005710e9c7f5b9340346f46c52f9), [`5c5c27c0…`](https://stellar.expert/explorer/testnet/tx/5c5c27c0b9a5e133fae06d0646efc70657b27053d2c9215216d58798afc96b22)
+- x402 payment through `payee-cap`: [`991d00f1…`](https://stellar.expert/explorer/testnet/tx/991d00f160bbad1bf149fc38a1a679f1fdb1ae112dcc33790fd847f95a15889c)
+- The same demo again on Dec 26 with the current code ([`docs/demo-run-2026-12-26.txt`](docs/demo-run-2026-12-26.txt)): the same fees and verdicts, x402 payment [`02d67584…`](https://stellar.expert/explorer/testnet/tx/02d67584d7171f437b0da5fe17f6d3a822bde8bd19dfd4a4aeaeebfc9c4ce9d3)
+- The same demo in USDC ([`docs/demo-run-2026-12-25-usdc.txt`](docs/demo-run-2026-12-25-usdc.txt)): the same verdicts on every check, fees within 250 stroops, x402 payment [`8697e44d…`](https://stellar.expert/explorer/testnet/tx/8697e44db614bf24399cbcc245c8766f12120544302cb6c2f1f71bb0398af38a)
 - `payee-cap` policy: [`CCB76BGP…`](https://stellar.expert/explorer/testnet/contract/CCB76BGP2HLAIGJQFKRGQ3FKQFFHAOMY4YAEWXWRIQHR6LNY3IDKAQZY)
 - OpenZeppelin `spending_limit`, deployed unchanged: [`CAMFMIHZ…`](https://stellar.expert/explorer/testnet/contract/CAMFMIHZGBG6WYPX53ARET3ZN3FZJW3VYG7T3K5LYNLK6QQACICJNH3C)
 - Ed25519 verifier: [`CAZ7NS6U…`](https://stellar.expert/explorer/testnet/contract/CAZ7NS6UOK3EFMJVHR4HIHOUZWOJGPGUUBOUSLIRP45GJUBT4CMRUM2D)
 
-**Why a new account can't pay.** The account extends the lifetime of its stored entries when it reads them, and the
-payer is charged that rent. `keepAlive` pays it ahead of time. Anyone can call it, with no access to the account.
+### OpenZeppelin's `recipient_guard` (testnet, Dec 27, 2026)
 
-**How long `keepAlive` lasts.** OpenZeppelin's account tops an entry up only when it has under 29 days left. After
-`keepAlive` extends everything to 90 days, an idle agent's payments pay no rent for **60 days**. From day 61 the
-account tops its entries up again at the payer's expense. Run `keepAlive` again before then.
-`contracts/agent-account/src/test.rs` measures this. It runs the agent's real authorization, with a real Ed25519
-signature and no auth mocking, after 0–89 idle days. It covers the account and verifier, not a policy. `payee-cap`
-never extends lifetimes itself, so it only needs to stay unarchived.
+OpenZeppelin merged a payee allowlist, `recipient_guard`, on Dec 4 (stellar-contracts v0.9.0-rc.1, not on crates.io
+yet). The demo now grades it too, alone and together with `spending_limit`, on five rules of one new account, after
+`keepAlive`. Full output: [`docs/demo-run-2026-12-27.txt`](docs/demo-run-2026-12-27.txt).
 
-**`keepAlive` and policies whose state grows.** `keepAlive` extends entries to 90 days. A policy that writes a fixed
-amount of data (like `payee-cap`) then pays no rent at all. A policy that grows its state pays rent on every payment
-in proportion to that lifetime, about 3× more at 90 days than at 30.
+| Rule | approve | stranger | whole balance | x402, any fee | x402, default cap | Fee |
+|---|---|---|---|---|---|---|
+| Token rule, no policy | authorized ✖ | authorized ✖ | authorized ✖ | accepted ✔ | accepted ✔ | 16,074 |
+| OpenZeppelin `spending_limit` | blocked ✔ | authorized ✖ | blocked ✔ | refused ✖ `event_not_transfer` | refused ✖ | 170,515 |
+| OpenZeppelin `recipient_guard` | blocked ✔ | blocked ✔ | authorized ✖ | refused ✖ `event_not_transfer` | refused ✖ `event_not_transfer` | 17,903 |
+| `recipient_guard` + `spending_limit` | blocked ✔ | blocked ✔ | blocked ✔ | refused ✖ `event_not_transfer` | refused ✖ | 172,348 |
+| `payee-cap` (this repo) | blocked ✔ | blocked ✔ | blocked ✔ | accepted ✔ | accepted ✔ | 18,626 |
+
+- `recipient_guard` is cheap (it writes nothing), but it emits `RecipientGuardEnforced` on every payment, so the x402
+  facilitator refuses every payment whatever the fee. It limits who gets paid, not how much.
+- Together with `spending_limit` the rule closes every hole, and x402 refuses it for both the events and the fee.
+  With today's stock OpenZeppelin policies an agent's rule can be safe or payable through x402, not both.
+- The fees of the rules that appear in both runs are within 10 stroops of Dec 25, except `spending_limit`'s, whose
+  fee depends on its stored history; it stays above the ceiling in every run. A new account's first payments cost more
+  here (304k–799k) because the account holds five rules.
+
+Evidence: account [`CDOKHZS2…`](https://stellar.expert/explorer/testnet/contract/CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL),
+`recipient_guard` deployed unchanged as [`CCWCNPCR…`](https://stellar.expert/explorer/testnet/contract/CCWCNPCR2ZU667WY4N3PVRCDVPFDUBYGEMPWD6WXLHCXRVPAKJLGPFGM),
+x402 payment through `payee-cap` [`a5c52549…`](https://stellar.expert/explorer/testnet/tx/a5c52549b8035017e40ee397bb396f009dff5062de04e061787f3167038e5911).
+
+## What's already known, and what's new here
+
+- x402 refusing `spending_limit`'s event and fee is reported in [x402#3764](https://github.com/x402-foundation/x402/issues/3764).
+  agentgrade reproduces it as one check among eight.
+- OpenZeppelin merged a payee allowlist policy, `recipient_guard` ([#1003](https://github.com/OpenZeppelin/stellar-contracts/issues/1003),
+  [#1008](https://github.com/OpenZeppelin/stellar-contracts/pull/1008)), after stellar-accounts 0.8.0. agentgrade
+  grades it unchanged; a GitHub search on Dec 27 found no report that x402 refuses it. `payee-cap` is here to show
+  that a rule can pass all eight checks, not as a replacement.
+- New here, as far as we found: grading "can't be drained" and "can pay" together on a live account, signing as the
+  agent; the rent clock (rent-free for 60 idle days after `keepAlive`, refused by x402 from day 64–65); x402 refusing
+  `recipient_guard`, so no stock OpenZeppelin policy combination is both safe and payable; and why a policy whose
+  state grows keeps its fee above the ceiling.
 
 ## What's here
 
 - `contracts/payee-cap`: the reference policy. Transfers only, to listed payees, with a per-payment cap and a rolling
   per-window cap. It emits no event when paying and overwrites one fixed-size entry.
 - `contracts/oz-spending-limit`: OpenZeppelin's stock `spending_limit` policy, unchanged, wrapped to deploy.
-- `contracts/agent-account`, `contracts/ed25519-verifier`: OpenZeppelin `stellar-accounts` 0.8.0, wrapped to deploy.
-  That release requires `soroban-sdk` 28, so the contracts use 28 rather than 30.
-- `wasm/`: the built contracts, as deployed. `stellar contract build` rebuilds them into `target/`.
+- `contracts/oz-recipient-guard`: OpenZeppelin's `recipient_guard`, unchanged, wrapped to deploy. It pins
+  stellar-contracts commit `1f88887` (v0.9.0-rc.1, the last one on `soroban-sdk` 28) as a git dependency.
+- `contracts/agent-account`, `contracts/ed25519-verifier`: OpenZeppelin `stellar-accounts` 0.8.0, wrapped to deploy,
+  plus the rent measurements. That release requires `soroban-sdk` 28, so the contracts use 28 rather than 30.
+- `wasm/`: the built contracts, as deployed. CI rebuilds them and checks they match byte for byte
+  (`scripts/check-wasm.sh`).
 - `src/`: the grader, the account signer, `keepAlive`, and the deploy-if-missing step.
+- `docs/`: the demo logs the numbers above come from.
+
+## What's mocked
+
+Nothing in the grade: every check simulates on live testnet, signed with the agent's real key, and the x402 checks
+run the unmodified `@x402/stellar` facilitator in-process. What isn't live:
+
+- The idle rows of the clock (day 61 onwards) are modelled in `contracts/agent-account/src/test.rs`, at the rent
+  price read from the network, not waited out on testnet.
+- The x402 facilitator runs inside the grader with its default settings, not as a hosted service.
+- Accounts, keys and funds are throwaway testnet ones from Friendbot.
 
 ## Limits
 
 - Unaudited, and testnet only.
+- The day-64–65 figure adds modelled rent to a measured fee, at today's rent price. The model covers the account and
+  verifier, not a policy or the token, and the price rises as network state grows.
 - `payee-cap`'s window rolls in 8 buckets: in no span of `window_ledgers` can the agent spend more than the cap, but
   spent budget comes back up to 1/8 of a window later than an exact rolling window would allow.
-- The x402 facilitator runs inside the demo process, with its default settings. It isn't a hosted service.
+- The x402 facilitator runs inside the grader, with its default settings. A hosted facilitator configured with a
+  higher fee ceiling would accept payments this grades as refused at the default cap.
 - Grading by address needs the agent's secret key and supports only External Ed25519 signers. Grading without the
   key (copying the account's state into a local test environment) isn't built.
-- Not built yet: a check for how long an idle account stays payable, grading OpenZeppelin's other stock policies
-  (`simple_threshold`, `weighted_threshold`), and a post-quantum owner key.
+- `recipient_guard` comes from a release candidate pinned by commit, not a crates.io release.
+- `payee-cap` doesn't extend its own entries' lifetime; `keep-alive` does, as it extends every entry a payment
+  touches.
+- Not built yet: grading OpenZeppelin's threshold policies, and a post-quantum owner key.
+
+## License
+
+Apache-2.0 (`LICENSE`). The OpenZeppelin `stellar-accounts` code compiled into `wasm/` is MIT (`NOTICE`).

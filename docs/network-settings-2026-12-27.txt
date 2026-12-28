@@ -1,0 +1,27 @@
+Read on 2026-12-28 04:45 UTC with stellar CLI 30.0.1: stellar network settings --internal --output json
+
+testnet (https://soroban-testnet.stellar.org):
+  live state size, window average: 8.82 GB (target 13 GB): under target, so rent is at the protocol minimum, 1,000 stroops/KB
+  fee_rate_per_instructions_increment: 3
+  fee_disk_read_ledger_entry: 781
+  fee_write_ledger_entry: 1250
+  fee_disk_read1_kb: 223
+  fee_write1_kb: 437
+  fee_historical1_kb: 2029
+  fee_contract_events1_kb: 2500
+  fee_tx_size1_kb: 203
+  persistent_rent_rate_denominator: 1215
+  temp_rent_rate_denominator: 2430
+
+mainnet (https://mainnet.sorobanrpc.com):
+  live state size, window average: 1.71 GB (target 3 GB): under target, so rent is at the protocol minimum, 1,000 stroops/KB
+  fee_rate_per_instructions_increment: 3
+  fee_disk_read_ledger_entry: 781
+  fee_write_ledger_entry: 1250
+  fee_disk_read1_kb: 223
+  fee_write1_kb: 437
+  fee_historical1_kb: 2029
+  fee_contract_events1_kb: 2500
+  fee_tx_size1_kb: 203
+  persistent_rent_rate_denominator: 1215
+  temp_rent_rate_denominator: 2430

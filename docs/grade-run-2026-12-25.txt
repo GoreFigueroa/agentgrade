@@ -1,0 +1,12 @@
+$ npm run grade -- CCE5WBQYBJH4HYUBQOD4JL47NB3HW2OFACPTNPTT5MW6BT4N7YAI3R5B --rule 2 --payee GCRXVVZIIXUMNR2NTHCWMVS6DBOJHMCKCZIWZE22VZXKJHHIS54WQUBQ --min-runway 14
+
+Rule 2 of CCE5WBQYBJH4HYUBQOD4JL47NB3HW2OFACPTNPTT5MW6BT4N7YAI3R5B, paying GCRXVVZIIXUMNR2NTHCWMVS6DBOJHMCKCZIWZE22VZXKJHHIS54WQUBQ with CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+  ✔ Agent can pay its payee                  resource fee 18616 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✔ No rent top-ups while idle               until Feb 24, 2027 (60 days); run keep-alive before then
+  ✔ x402 accepts the payment at any fee      only a transfer event
+  ✔ x402 accepts it at the default fee cap   50,000 stroops
+exit 0

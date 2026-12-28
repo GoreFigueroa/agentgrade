@@ -1,98 +1,93 @@
-# agentgrade: story draft (Dec 19, for Jose to review)
+# agentgrade: story (Dec 26 draft, for Jose to review)
 
-Draft only. Nothing here is posted or submitted. Every claim about the product matches the code and the testnet runs
-in the README on Dec 16–19.
+Draft only. Nothing here is posted or submitted; Jose submits the DoraHacks page himself. Every claim matches the
+code, the tests and the testnet runs in `docs/` (Dec 25–27, 2026).
 
 ## Positioning line
 
-**Before you give an AI agent a Stellar wallet, check that it can't be drained, and that it can still pay.**
+**Your agent's Stellar wallet passes every check today. Leave it idle, and by day 65 it can't pay.**
 
-## Hero (README opener, video title card, DoraHacks title and first sentence)
+- **How (line 2):** agentgrade signs as your agent on a live testnet account, checks that it can't be drained and
+  that x402 accepts its payments, and gives you the date its payments start paying rent. `keep-alive` resets the
+  clock.
+- **Primary CTA:** `npm ci && npm run demo`. A judge can run it in two minutes with no keys.
+- **Secondary CTA:** `npm run grade -- <account> --rule N --payee G… --min-runway 14`, weekly in CI.
+- **Close:** "Safe today isn't payable on day 65. Grade it every week."
 
-- **Line 1 (audience + shift):** AI agents are getting Stellar smart accounts to pay for APIs over x402. Check
-  your agent's wallet before it spends.
-- **Line 2 (how):** agentgrade signs as your agent and simulates the payments it shouldn't be able to make
-  (`approve`, a stranger, the whole balance), then asks the real x402 facilitator whether it will accept the ones
-  it should. One command, no funds move.
-- **Primary CTA:** `npm run demo`. It's what a judge can do in one minute with no keys.
-- **Secondary CTA:** `npm run grade -- <your account>`, the action for a developer with a real account.
-- **Close:** "Safe and payable aren't the same test. Run both."
+## The arc (60–90 s)
 
-## The obvious entry, and how we differ
-
-Most agent-payment entries build an agent wallet with spending limits, or an x402 paywall. We build neither. We
-build the check that tells you whether a wallet like that is safe and can actually pay. We name only
-OpenZeppelin's stock policies, factually. Other teams' products stay unnamed.
-
-## The 60-second arc
-
-1. **Problem:** a developer gives an agent a key on a smart account, scoped to one token. That key can also
-   `approve` a spender, pay anyone, and empty the account. OpenZeppelin tracks this as an open feature request
-   (#1016, Dec 8, 2026).
-2. **Shift:** x402 now has a Stellar package (`@x402/stellar`, first release Mar 10, 2026; 2.34.0 on Dec 10, 2026),
-   so agents can pay per request from these accounts.
-3. **Insight:** the usual fix, a spending policy, can make the wallet unable to pay. The x402 facilitator refuses
-   any payment that emits an event besides the transfer, and any payment over 50,000 stroops in resource fees. A
-   new account is also over that ceiling, because of rent.
-4. **Product:** agentgrade grades one agent rule on eight checks by simulation. It also ships `keepAlive`, which
-   pays the rent ahead of time, and `payee-cap`, a reference policy that passes every check.
-5. **Proof (testnet, README links):**
-
-   | Rule | Safe? | x402? | Fee |
-   |---|---|---|---|
-   | No policy | ✖ approve, stranger, whole balance | ✔ | 16,161 |
-   | OpenZeppelin `spending_limit` 0.8.0 | ✖ stranger | ✖ at any fee (`event_not_transfer`) | 594k–846k |
-   | `payee-cap` | ✔ | ✔, settled in XLM and USDC | 18,618–18,911 (18,764 with the rolling window) |
-
-   After `keepAlive`, an idle account pays no rent for 60 days, which a test measures.
-6. **Why now:** `stellar-accounts` 0.8.0 shipped on Oct 20, 2026 and `@x402/stellar` 2.34.0 on Dec 10, 2026. Agent
-   wallets are being set up on these two releases right now.
+1. **Problem:** a developer gives an agent a key on an OpenZeppelin smart account, scoped to one token. That key can
+   also `approve` a spender, pay anyone and empty the account (OpenZeppelin #1016, Dec 8, 2026).
+2. **Shift:** x402 has a Stellar package (`@x402/stellar`, 2.34.0 on Dec 10, 2026), so agents pay per request from
+   these accounts.
+3. **Known insight, cited:** a spending policy can make the wallet unable to pay. x402 refuses
+   `spending_limit`'s event and fee (x402#3764).
+4. **New insight:** rent is a clock. A new account's first payment costs 236,470 stroops, almost all of it rent;
+   x402's ceiling is 50,000. `keepAlive` pays rent 90 days ahead, so payments are rent-free for 60 idle days. From
+   day 61 rent comes back (about 10,700 stroops on day 61, then about 8,100 more each day), and x402 refuses the
+   payment from day 64–65.
+5. **Product:** `grade` (eight checks, the rent date, `--min-runway` for CI) and `keep-alive` (resets the clock;
+   anyone can pay for it). `payee-cap` shows a rule can pass all eight checks.
+6. **Proof:** the Dec 25 runs in `docs/` (XLM and USDC, real x402 payments) and the rent tests in
+   `contracts/agent-account/src/test.rs`.
 7. **CTA:** clone, `npm ci && npm run demo`.
 
-## Video script (about 75 s, terminal plus captions; optional for the entry)
+## Video voiceover (v5)
 
-| Time | Screen | Voiceover |
-|---|---|---|
-| 0–8 s | Title card: the positioning line | "Before you give an AI agent a Stellar wallet, check two things: it can't be drained, and it can still pay." |
-| 8–20 s | A smart account with an agent rule; the `approve` call | "A token rule with no policy lets the agent approve a spender, pay a stranger, or send everything." |
-| 20–35 s | `npm run demo`, the "New account" block, x402 refused | "Add a policy, and x402 may refuse every payment. A new account fails too: rent pushes it past the 50,000-stroop ceiling." |
-| 35–55 s | The "After keepAlive" block, three rules | "agentgrade signs as the agent and simulates. With no policy it pays but can be drained. OpenZeppelin's stock spending limit lets it pay a stranger, and x402 refuses its event at any fee. payee-cap passes all eight checks." |
-| 55–65 s | "Paid 0.1 USDC through x402" plus the explorer page | "keepAlive pays the rent ahead of time. Then a real x402 payment settles for 18,911 stroops, and the account stays rent-free for 60 idle days." |
-| 65–75 s | `npm run grade -- <account>`, exit code 0; closing card | "Grade your own agent's rule in one command. Safe and payable aren't the same test. Run both." |
+Changed from v4: hook, unpayable, proof (now the clock) and close. Pronunciation: "x402" as "x four-oh-two",
+"agentgrade" as "agent grade".
+
+| Scene | Line |
+|---|---|
+| hook | Your agent's Stellar wallet passes every check today. By day sixty-five, it can't pay. |
+| drain | With a token rule and no policy, the agent can approve a spender, pay a stranger, or send the whole balance. |
+| unpayable | OpenZeppelin's stock spending limit is safer. But its fee is over x four-oh-two's ceiling, and it emits an event x four-oh-two won't accept. So every payment is refused. |
+| title | So I built agent grade: a preflight for agent wallets. |
+| grade | It signs as the agent and checks eight things on testnet. No policy: drainable. The stock policy: x four-oh-two refuses it. Payee cap passes all eight. |
+| proof | Here's a real x four-oh-two payment on testnet. |
+| clock | But rent is a clock. After keep alive, payments are rent-free for sixty idle days. On day sixty-one, rent comes back. By day sixty-five, the fee passes x four-oh-two's ceiling, and the agent can't pay. Agent grade gives you the date, and keep alive resets it. |
+| hood | Under the hood: OpenZeppelin smart accounts, a Soroban policy with a rolling window, and the facilitator's own checks. |
+| close | Safe today isn't payable on day sixty-five. Grade it every week. |
 
 ## DoraHacks description (draft)
 
-**agentgrade: check that an agent's Stellar wallet is safe and can pay through x402**
+**agentgrade: your agent's Stellar wallet passes every check today. Leave it idle, and by day 65 it can't pay.**
 
-Before you give an AI agent a Stellar wallet, check that it can't be drained and that it can still pay. agentgrade
-grades one agent rule of an OpenZeppelin smart account by simulation:
-- **Safety checks:** can the agent `approve` a spender, pay a stranger, or send the whole balance?
-- **x402 checks:** does the rule expire, and will the unmodified x402 facilitator accept the agent's payment, both
-  at any fee and at its default ceiling?
+AI agents are getting OpenZeppelin smart accounts on Stellar to pay for APIs over x402. agentgrade grades the
+agent's rule on a live testnet account, signing as the agent:
+- **Can it be drained?** It simulates `approve`, a payment to a stranger and a transfer of the whole balance.
+- **Can it pay?** It asks the unmodified x402 facilitator to verify a normal payment, at any fee and at its default
+  50,000-stroop ceiling.
+- **How long will it keep paying?** It reads the lifetime of every entry the payment touches and gives the date rent
+  starts.
 
-On testnet, a rule with no policy pays but can be drained. OpenZeppelin's stock `spending_limit` (0.8.0) lets the
-agent pay any recipient, and x402 refuses its payments at any fee because the policy emits an event. Our reference
-policy, `payee-cap`, passes all eight checks and settles x402 payments in XLM and USDC for under 19,000 stroops.
-`keepAlive` pays an account's rent ahead of time, so a new or idle account can pay at all. A test measures that this
-lasts 60 idle days.
+Rent is the part nobody checks. A new account's first payment costs 236,470 stroops, almost all of it rent, so x402
+refuses it. `keep-alive` pays rent 90 days ahead and the fee drops to 16,066. From day 61 rent comes back, and by
+day 65 the fee passes the ceiling again (modelled in the repo's tests at today's network rent price: day 64 as
+priced, and still day 64 or 65 with rent 20% lower or 25% higher). `grade --min-runway 14` fails your CI two weeks
+before that, and `keep-alive` resets the clock; anyone can pay for it.
+
+Also on testnet: a rule with no policy pays but can be drained. OpenZeppelin's stock `spending_limit` lets the agent
+pay anyone, and x402 refuses its event (as x402#3764 reports). OpenZeppelin's new payee allowlist, `recipient_guard`
+(merged Dec 4), is cheap (17,903) but emits an event on every payment, so x402 refuses it too, and alone it doesn't
+cap the amount. With both stock policies the rule is safe and x402 refuses it twice over (172,348 stroops, events).
+`payee-cap`, our reference policy, passes all eight checks (18,626) and settled real x402 payments in XLM and USDC.
 
 - **Run it:** `npm ci && npm run demo`. Testnet only, no keys needed.
-- **Grade your own rule:** `npm run grade -- <account> --rule N --payee G…`.
-- **Unfinished:** grading needs the agent's key; the code is unaudited.
-
-## Consistency check
-
-These still need to match once Jose approves the line:
-- **README:** the opener still says "Grades a Stellar agent account on two questions". Replace it with Line 1 and
-  Line 2 above.
-- **Not written yet:** the video, and the DoraHacks page, which Jose submits himself.
+- **Grade your own rule:** `AGENT_SECRET=S… npm run grade -- <account> --rule N --payee G… --min-runway 14`.
+- **Unfinished:** grading needs the agent's key, the day-64–65 figure is modelled from the account's rent (not a policy's or the
+  token's), the x402 facilitator runs in-process with default settings, and the code is unaudited.
 
 ## Sources
 
-- OpenZeppelin issue #1016, "call guard policy, function allowlist and argument pinning for `CallContract` rules",
-  opened Dec 8, 2026: https://github.com/OpenZeppelin/stellar-contracts/issues/1016
-- `@x402/stellar` on npm: first release Mar 10, 2026; 2.34.0 on Dec 10, 2026. The 50,000-stroop default
-  (`maxTransactionFeeStroops`) and the testnet USDC address are in the package source:
+- OpenZeppelin #1016, opened Dec 8, 2026: https://github.com/OpenZeppelin/stellar-contracts/issues/1016
+- OpenZeppelin `recipient_guard`: https://github.com/OpenZeppelin/stellar-contracts/issues/1003 and
+  https://github.com/OpenZeppelin/stellar-contracts/pull/1008
+- x402#3764 (`event_not_transfer`, fees over the ceiling): https://github.com/x402-foundation/x402/issues/3764
+- `@x402/stellar` 2.34.0, Dec 10, 2026, with the 50,000-stroop default `maxTransactionFeeStroops`:
   https://www.npmjs.com/package/@x402/stellar
-- `stellar-accounts` 0.8.0 on crates.io, Oct 20, 2026: https://crates.io/crates/stellar-accounts/0.8.0
-- Every fee, verdict and transaction: the README results section (testnet runs, Dec 16–19, 2026).
+- `stellar-accounts` 0.8.0, Oct 20, 2026: https://crates.io/crates/stellar-accounts/0.8.0
+- Rent price: `stellar network settings --internal` on mainnet and testnet, Dec 25, 2026 (both at the 1,000
+  stroops/KB minimum).
+- Fees, verdicts and transactions: `docs/demo-run-2026-12-25.txt`, `docs/demo-run-2026-12-25-usdc.txt`,
+  `docs/demo-run-2026-12-27.txt` (`recipient_guard`). Rent price re-read Dec 27: unchanged (both under target).

@@ -5,267 +5,348 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>agentgrade: live on Stellar testnet</title>
 <meta name="description" content="Your agent's Stellar wallet passes every check today. Leave it idle, and by day 65 it can't pay. The latest live run on testnet.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141517'/%3E%3Crect x='6' y='6' width='20' height='20' rx='4' fill='none' stroke='%23f4f4f5' stroke-width='2.5'/%3E%3Cpath d='M11 16.5l3.5 3.5 7-8' fill='none' stroke='%233BD37A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101113'/%3E%3Crect x='6' y='6' width='20' height='20' rx='4' fill='none' stroke='%23f4f4f5' stroke-width='2.5'/%3E%3Cpath d='M11 16.5l3.5 3.5 7-8' fill='none' stroke='%233BD37A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: "Geist"; src: url("fonts/Geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
   @font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
   :root {
-    --bg: #141517; --panel: #1b1c1f; --panel2: #212226; --line: #2a2c30; --line2: #3a3d42;
-    --ink: #f4f4f5; --soft: #b4b4bc; --dim: #9a9aa4; --accent: #3BD37A; --tint: #8ff0b6; --bad: #f87171;
+    --bg: #101113; --card: #16171a; --card2: #1c1d21; --line: rgba(255, 255, 255, .08); --line2: rgba(255, 255, 255, .14);
+    --ink: #f4f4f5; --soft: rgba(244, 244, 245, .72); --dim: rgba(244, 244, 245, .48); --faint: rgba(244, 244, 245, .3);
+    --accent: #3BD37A; --tint: #8ff0b6; --bad: #f87171;
+    --kw: #f0877a; --key: #8fb3f5; --str: #c3c9f2;
     --sans: "Geist", ui-sans-serif, system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
     --ease: cubic-bezier(.2, .7, .2, 1);
+    --shadow: 0 40px 80px -32px rgba(0, 0, 0, .85);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; text-decoration: none; }
   p { margin: 0; }
-  code, .mono { font-family: var(--mono); font-size: .9em; }
+  code { font-family: var(--mono); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
   .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 6px; z-index: 50; }
   .skip:focus { left: 8px; }
+  .mono { font: 500 11px/1.4 var(--mono); letter-spacing: .06em; color: var(--dim); }
 
-  .nav { position: sticky; top: 0; z-index: 20; background: rgba(20, 21, 23, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  .nav-in { display: flex; align-items: center; gap: 32px; min-height: 60px; }
-  .mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; font-size: 18px; }
-  .mark svg { flex: none; }
-  .links { display: flex; gap: 24px; font-size: 14px; color: var(--soft); margin-right: auto; }
-  .links a:hover { color: var(--ink); }
+  /* the rails: everything sits between two hairlines, 1200px apart */
+  .rails { max-width: 1200px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  .pad { padding-left: 40px; padding-right: 40px; }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 8px; font-weight: 500; font-size: 15px; transition: background .2s, border-color .2s, transform .2s var(--ease); }
-  .btn.sm { min-height: 36px; padding: 0 14px; font-size: 14px; }
-  .btn-light { background: var(--ink); color: #0b0b0c; }
-  .btn-light:hover { background: #fff; transform: translateY(-1px); }
-  .btn-ghost { border: 1px solid var(--line2); }
-  .btn-ghost:hover { border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .04); }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .nav { position: sticky; top: 0; z-index: 30; background: rgba(16, 17, 19, .8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav .rails { display: flex; align-items: center; gap: 28px; height: 56px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; font-size: 17px; }
+  .navlinks { display: flex; gap: 22px; font-size: 14px; color: var(--soft); margin-right: auto; }
+  .navlinks a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; justify-content: center; min-height: 36px; padding: 0 14px; border-radius: 8px; font: 500 14px var(--sans); transition: background .2s, border-color .2s; }
+  .btn-light { background: var(--ink); color: #0b0b0c; } .btn-light:hover { background: #fff; }
+  .btn-ghost { border: 1px solid var(--line2); color: var(--ink); } .btn-ghost:hover { background: rgba(255, 255, 255, .05); }
 
-  .chip { display: inline-flex; align-items: center; padding: 3px 12px; border-radius: 999px; font: 500 12px/1.5 var(--mono); }
-  .chip.live { border: 1px solid rgba(59, 211, 122, .35); color: var(--tint); background: rgba(59, 211, 122, .08); }
-  .chip.live::before { content: ""; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--accent); }
-  .chip.stale { border: 1px solid var(--line2); color: var(--soft); background: rgba(255, 255, 255, .04); }
-  .chip.stale::before { background: var(--dim); }
+  /* hero: the claim set left, the lead with a pointer, then the run itself sliding off the bottom of the screen */
+  .hero { position: relative; isolation: isolate; }
+  #field { position: absolute; z-index: -1; left: 0; right: 0; top: -56px; height: calc(100% + 56px); width: 100%; pointer-events: none;
+           -webkit-mask-image: linear-gradient(to bottom, transparent 40px, #000 220px, #000 55%, transparent 92%); mask-image: linear-gradient(to bottom, transparent 40px, #000 220px, #000 55%, transparent 92%); }
+  .hero-in { padding-top: clamp(4.5rem, 14vh, 8.5rem); }
+  .live { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 10px; border: 1px solid rgba(59, 211, 122, .3); border-radius: 999px; background: rgba(16, 17, 19, .6); font: 500 12px var(--mono); color: var(--tint); }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(59, 211, 122, .5); animation: ping 2.4s var(--ease) infinite; }
+  .live.stale { border-color: var(--line2); color: var(--soft); } .live.stale i { background: var(--dim); animation: none; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(59, 211, 122, .45); } 70%, 100% { box-shadow: 0 0 0 8px rgba(59, 211, 122, 0); } }
+  h1 { font-weight: 400; font-size: clamp(2.5rem, 1.2rem + 3.9vw, 4.25rem); letter-spacing: -.035em; line-height: 1.03; margin: 26px 0 0; max-width: 21ch; text-wrap: balance; }
+  h1 span { display: block; color: var(--dim); }
+  h1 em { font-style: normal; color: var(--bad); }
+  .hero-foot { margin-top: 32px; display: flex; gap: 20px 40px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+  .lead { max-width: 52ch; font-size: 17px; color: var(--soft); text-wrap: pretty; }
+  .pointer { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); }
+  .pointer b { font-weight: 500; color: var(--ink); }
+  .pointer:hover { color: var(--ink); }
+  .arrow { transition: transform .2s var(--ease); } a:hover .arrow { transform: translateX(3px); }
 
-  h1, h2 { font-weight: 500; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
-  h1 { font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.06; margin-top: 20px; max-width: 22ch; }
-  h1 span { display: block; color: var(--bad); }
-  h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; }
-  h2 span { display: block; color: var(--accent); }
-  .lead { font-size: 18px; color: var(--soft); max-width: 36rem; margin-top: 22px; text-wrap: pretty; }
-  .b-lead { font-size: 17px; color: var(--soft); margin-top: 18px; max-width: 34rem; text-wrap: pretty; }
-  .b-lead code { color: var(--ink); padding: 1px 6px; border: 1px solid var(--line2); border-radius: 5px; }
-  .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin-bottom: 18px; }
-  .stat { margin-top: 28px; padding-left: 14px; border-left: 2px solid var(--accent); font-size: 15px; color: var(--soft); max-width: 36rem; text-wrap: pretty; }
-  .stat b { color: var(--ink); font-weight: 500; }
+  .stage { position: relative; height: 32rem; margin-top: clamp(3rem, 8vh, 4.5rem); overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent); mask-image: linear-gradient(to bottom, #000 62%, transparent); }
+  .win { border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--shadow); overflow: hidden; }
+  .win-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 40px; padding: 0 16px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: rgba(244, 244, 245, .8); }
+  .win-bar .dots { display: inline-flex; gap: 6px; margin-right: 6px; } .win-bar .dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+  .term { margin: 0; padding: 18px 20px 40px; font: 400 12.5px/1.8 var(--mono); color: rgba(244, 244, 245, .85); white-space: pre-wrap; word-break: break-all; min-height: 30rem; }
+  .term .p { color: var(--accent); } .term .h { color: var(--ink); } .term .m { color: var(--faint); }
+  .term .ok { color: var(--accent); } .term .no { color: var(--bad); } .term .l { color: var(--key); }
+  .term .cur { display: inline-block; width: 7px; height: 1.1em; background: var(--ink); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
 
-  .hero { padding: 64px 0 0; }
-  .sec { padding: 112px 0 0; }
-  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+  /* the statement between hero and chapters */
+  .statement { border-top: 1px solid var(--line); padding-top: clamp(4rem, 10vh, 6.5rem); padding-bottom: clamp(4rem, 10vh, 6.5rem); }
+  .statement p { font-size: clamp(1.5rem, 1rem + 1.8vw, 2.25rem); line-height: 1.25; letter-spacing: -.025em; max-width: 30ch; color: var(--dim); text-wrap: balance; }
+  .statement p b { font-weight: 400; color: var(--ink); }
 
-  /* window panels: hairline title bar, label left, mono metadata right */
-  .win { margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
-  .win-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--soft); }
-  .win-bar .meta { font: 500 12px var(--mono); color: var(--dim); text-align: right; }
-  .cap { padding: 12px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
+  /* chapters: index + eyebrow + title left, claim + link right, a wide figure, a ruled row of sources */
+  .chap { border-top: 1px solid var(--line); }
+  .chap-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; padding-top: clamp(4rem, 11vh, 7rem); }
+  .eyebrow { display: flex; align-items: center; gap: 12px; font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  .eyebrow span { color: var(--faint); letter-spacing: .06em; }
+  h2 { font-weight: 400; font-size: clamp(2rem, 1.15rem + 2.6vw, 3rem); letter-spacing: -.03em; line-height: 1.04; margin: 20px 0 0; text-wrap: balance; }
+  .claim { padding-top: 40px; }
+  .claim p { max-width: 46ch; font-size: 17px; color: var(--soft); text-wrap: pretty; }
+  .claim p code { font-size: .88em; color: var(--ink); padding: 1px 6px; border: 1px solid var(--line2); border-radius: 5px; }
+  .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 26px; font-size: 14px; color: var(--soft); }
+  .more:hover { color: var(--ink); }
+  .figure { margin-top: clamp(2.5rem, 7vh, 4.5rem); padding: 0 24px; }
+  .sources { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 64px; margin-top: clamp(2.5rem, 7vh, 4.5rem); padding-top: 26px; padding-bottom: 26px; border-top: 1px solid var(--line); }
+  .sources > span { font-size: 13px; color: var(--dim); }
+  .sources ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; }
+  .sources a { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--soft); }
+  .sources a:hover { color: var(--ink); } .sources a svg { color: var(--faint); }
+
+  /* the grade matrix */
   .tabs { display: inline-flex; gap: 2px; }
-  .tabs button { font: 500 13px var(--sans); color: var(--dim); background: none; border: 1px solid transparent; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
-  .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--line2); background: var(--panel2); }
-
+  .tabs button { font: 500 12.5px var(--sans); color: var(--dim); background: none; border: 1px solid transparent; padding: 3px 10px; border-radius: 6px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--line2); background: var(--card2); }
   .scroll { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
-  th, td { padding: 13px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  thead th { font: 500 12px/1.3 var(--mono); color: var(--dim); }
+  table { border-collapse: collapse; width: 100%; min-width: 780px; font-size: 14px; }
+  th, td { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; color: var(--dim); }
   thead th.ours { color: var(--accent); }
-  tbody th { font-weight: 400; color: var(--soft); width: 30%; }
-  td.ours, th.ours { background: rgba(59, 211, 122, .05); }
-  tbody tr { transition: opacity .4s var(--ease); }
-  tbody tr.wait { opacity: 0; }
-  td .s { font-weight: 500; }
-  td.pass .s { color: var(--accent); } td.fail .s { color: var(--bad); } td.inconclusive .s { color: var(--soft); }
-  td .d { display: block; color: var(--dim); font: 500 12px/1.4 var(--mono); margin-top: 3px; }
-  tfoot th, tfoot td { border-bottom: 0; font: 500 13px var(--mono); color: var(--ink); }
-  tfoot td.ours { color: var(--accent); }
+  tbody th { font-weight: 400; color: var(--soft); width: 28%; }
+  .ours { background: rgba(59, 211, 122, .045); }
+  tbody tr { transition: opacity .45s var(--ease), transform .45s var(--ease); }
+  tbody tr.wait { opacity: 0; transform: translateY(6px); }
+  td .s { font-weight: 500; } td.pass .s { color: var(--accent); } td.fail .s { color: var(--bad); } td.inconclusive .s { color: var(--soft); }
+  td .d { display: block; margin-top: 3px; font: 500 11.5px/1.45 var(--mono); color: var(--dim); }
+  tfoot th, tfoot td { border-bottom: 0; font: 500 12.5px var(--mono); color: var(--ink); } tfoot td.ours { color: var(--accent); }
+  .cap { padding: 13px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
 
-  .steps { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: s; display: grid; gap: 4px; }
-  .steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; column-gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .steps li::before { content: counter(s); grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line2); display: grid; place-items: center; font: 500 12px var(--mono); color: var(--soft); }
-  .steps li:last-child::before { border-color: rgba(59, 211, 122, .5); color: var(--accent); }
-  .steps b { font-weight: 500; }
-  .steps span { color: var(--soft); font-size: 15px; }
+  /* the clock */
+  .clock { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .chart-wrap { padding: 44px 28px 18px; border-right: 1px solid var(--line); }
+  .chart { position: relative; height: 290px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; align-items: end; border-bottom: 1px solid var(--line2); }
+  .ceil { position: absolute; left: -28px; right: -28px; border-top: 1px dashed rgba(248, 113, 113, .45); }
+  .ceil span { position: absolute; left: 28px; top: -22px; font: 500 11px var(--mono); letter-spacing: .04em; color: var(--bad); }
+  .bar { position: relative; border: 1px solid var(--line2); border-bottom: 0; border-radius: 4px 4px 0 0; background: linear-gradient(to top, rgba(255, 255, 255, .02), rgba(255, 255, 255, .06)); transform-origin: bottom; transition: transform .7s var(--ease); }
+  .bar.now { border-color: rgba(59, 211, 122, .55); background: rgba(59, 211, 122, .14); }
+  .bar.over { border-color: rgba(248, 113, 113, .6); background: rgba(248, 113, 113, .14); }
+  .bar b { position: absolute; top: -22px; left: -10px; right: -10px; text-align: center; font: 500 11.5px var(--mono); color: var(--soft); }
+  .bar.now b { color: var(--tint); } .bar.over b { color: var(--bad); }
+  .chart.wait .bar { transform: scaleY(0); }
+  .axis { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; margin-top: 10px; font: 500 11px var(--mono); color: var(--dim); text-align: center; }
+  .steps { list-style: none; margin: 0; padding: 8px 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; padding: 14px 22px; border-bottom: 1px solid var(--line); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s, decimal-leading-zero); grid-row: span 2; font: 500 11px/1.9 var(--mono); color: var(--faint); }
+  .steps li:last-child::before { color: var(--accent); }
+  .steps b { font-weight: 500; font-size: 14.5px; } .steps span { color: var(--dim); font-size: 13.5px; }
 
-  /* the clock: hairline bars against the 50,000 ceiling */
-  .chart { position: relative; height: 280px; margin: 28px 20px 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; align-items: end; border-bottom: 1px solid var(--line2); }
-  .ceil { position: absolute; left: -20px; right: -20px; border-top: 1px dashed var(--line2); }
-  .ceil span { position: absolute; left: 20px; top: -22px; font: 500 12px var(--mono); color: var(--dim); }
-  .bar { position: relative; border: 1px solid var(--line2); border-bottom: 0; border-radius: 4px 4px 0 0; background: var(--panel2); }
-  .bar.now { border-color: rgba(59, 211, 122, .5); background: rgba(59, 211, 122, .12); }
-  .bar.over { border-color: rgba(248, 113, 113, .55); background: rgba(248, 113, 113, .12); }
-  .bar b { position: absolute; top: -22px; left: -8px; right: -8px; text-align: center; font: 500 12px var(--mono); color: var(--soft); }
-  .bar.over b { color: var(--bad); } .bar.now b { color: var(--tint); }
-  .axis { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin: 10px 20px 18px; font: 500 12px var(--mono); color: var(--dim); text-align: center; }
+  /* on chain */
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: grid; grid-template-columns: 220px 1fr auto; gap: 16px; align-items: baseline; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .rows li:last-child { border-bottom: 0; background: rgba(59, 211, 122, .045); }
+  .rows .k { color: var(--soft); font-size: 14px; }
+  .rows .v { font: 500 12.5px/1.7 var(--mono); color: var(--ink); display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .rows .v a { border-bottom: 1px solid var(--line2); } .rows .v a:hover { color: var(--tint); border-color: rgba(59, 211, 122, .5); }
+  .rows .t { font: 500 11px var(--mono); color: var(--dim); }
 
-  .rows { list-style: none; margin: 0; padding: 8px 0; }
-  .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
-  .rows li:last-child { border-bottom: 0; background: rgba(59, 211, 122, .05); }
-  .rows .k { color: var(--soft); font-size: 15px; }
-  .rows .v { font: 500 13px var(--mono); text-align: right; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
-  .rows a { border-bottom: 1px solid var(--line2); }
-  .rows a:hover { color: var(--tint); border-color: rgba(59, 211, 122, .5); }
-
-  .field { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border: 1px solid var(--line2); border-radius: 10px; background: var(--panel); margin-top: 28px; }
-  .field code { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--ink); user-select: all; font-size: 14px; }
-  .field button { flex: none; height: 34px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--line2); background: transparent; color: var(--ink); font: 500 13px var(--sans); cursor: pointer; }
+  /* code */
+  .code { margin: 0; padding: 18px 0; font: 400 12.5px/1.75 var(--mono); color: rgba(244, 244, 245, .85); overflow-x: auto; }
+  .code code { display: flex; min-height: 1.75em; white-space: pre; }
+  .code .n { display: inline-block; width: 44px; padding-right: 18px; text-align: right; color: rgba(244, 244, 245, .22); user-select: none; flex: none; }
+  .code .kw { color: var(--kw); } .code .key { color: var(--key); } .code .str { color: var(--str); } .code .mute { color: var(--faint); }
+  .two-fig { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .run { padding: 20px; display: grid; gap: 14px; }
+  .field { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border: 1px solid var(--line2); border-radius: 10px; background: var(--card2); }
+  .field code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 12.5px; user-select: all; }
+  .field button { flex: none; height: 30px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--line2); background: transparent; color: var(--ink); font: 500 12.5px var(--sans); cursor: pointer; }
   .field button:hover { background: rgba(255, 255, 255, .06); }
-  .note { font-size: 13px; color: var(--dim); margin-top: 12px; }
-  .note code { color: var(--soft); }
+  .exit { display: grid; gap: 8px; font-size: 13.5px; color: var(--soft); } .exit code { font-size: 12px; color: var(--ink); margin-right: 10px; }
 
-  .close { margin-top: 120px; padding: 112px 0 120px; border-top: 1px solid var(--line); text-align: center; }
-  .close h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); margin: 0 auto; max-width: 20ch; }
-  .close .ctas { justify-content: center; }
-  .foot { border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 13px; color: var(--dim); }
-  .foot .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+  .close { border-top: 1px solid var(--line); padding-top: clamp(5rem, 14vh, 9rem); padding-bottom: clamp(5rem, 14vh, 9rem); }
+  .close h2 { font-size: clamp(2.4rem, 1.3rem + 3.6vw, 4rem); max-width: 18ch; margin: 0; }
+  .close h2 span { display: block; color: var(--accent); }
+  .close .ctas { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; } .close .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
+  .foot { border-top: 1px solid var(--line); }
+  .foot .rails { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; padding-top: 22px; padding-bottom: 40px; font-size: 13px; color: var(--dim); }
   .foot a { color: var(--soft); } .foot a:hover { color: var(--ink); }
 
-  @media (max-width: 1020px) { .two { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+  @media (max-width: 1020px) {
+    .chap-head, .sources, .clock, .two-fig { grid-template-columns: minmax(0, 1fr); }
+    .claim { padding-top: 0; }
+    .chart-wrap { border-right: 0; border-bottom: 1px solid var(--line); }
+    .rows li { grid-template-columns: 1fr; gap: 6px; }
+  }
   @media (max-width: 760px) {
-    .wrap { padding: 0 20px; }
-    .links { display: none; }
-    .hero { padding-top: 32px; }
-    .sec { padding-top: 80px; }
-    .ctas .btn { width: 100%; }
-    .chart { margin: 28px 12px 0; gap: 6px; } .axis { margin: 10px 12px 18px; gap: 6px; font-size: 11px; }
-    .bar b { font-size: 11px; }
-    .close { margin-top: 88px; padding: 80px 0 88px; }
+    .pad { padding-left: 20px; padding-right: 20px; }
+    .navlinks { display: none; }
+    .figure { padding: 0 8px; }
+    .sources ul { grid-template-columns: 1fr; }
+    .stage { height: 26rem; }
+    .term { font-size: 11px; padding: 14px; }
+    .chart-wrap { padding: 40px 14px 16px; } .chart, .axis { gap: 6px; } .bar b, .axis { font-size: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
-    tbody tr.wait { opacity: 1; }
+    tbody tr.wait { opacity: 1; transform: none; } .chart.wait .bar { transform: none; }
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the results</a>
 <header class="nav">
-  <div class="wrap nav-in">
-    <a class="mark" href="#">
+  <div class="rails pad">
+    <a class="brand" href="#">
       <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="#f4f4f5" stroke-width="2.5"/><path d="M9.5 16.5l4.5 4.5 8.5-10" fill="none" stroke="#3BD37A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       agentgrade
     </a>
-    <nav class="links" aria-label="Sections">
-      <a href="#results">Results</a><a href="#clock">The clock</a><a href="#chain">On chain</a><a href="#run">Run it</a>
+    <nav class="navlinks" aria-label="Chapters">
+      <a href="#graded">Graded live</a><a href="#clock">The clock</a><a href="#chain">On chain</a><a href="#ci">In CI</a>
     </nav>
-    <a class="btn btn-ghost sm" href="https://github.com/GoreFigueroa/agentgrade">GitHub</a>
+    <a class="btn btn-ghost" href="https://github.com/GoreFigueroa/agentgrade">GitHub</a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero wrap">
-    <span class="chip live" id="live">Loading the latest testnet run</span>
-    <h1>Your agent's Stellar wallet passes every check today. <span>Leave it idle, and by day&nbsp;65 it can't pay.</span></h1>
-    <p class="lead">agentgrade signs as the agent on a live OpenZeppelin smart account and answers three questions: can the agent's key
-      drain it, will the unmodified x402 facilitator accept its payments, and how many idle days are left before rent pushes the fee past
-      x402's ceiling.</p>
-    <div class="ctas">
-      <a class="btn btn-light" href="#run">Run the demo</a>
-      <a class="btn btn-ghost" href="https://github.com/GoreFigueroa/agentgrade">Source and tests</a>
-    </div>
-    <p class="stat" id="stat">This page shows the latest full run on Stellar testnet. GitHub Actions repeats it every day.</p>
-  </section>
-
-  <section class="sec wrap" id="results">
-    <div class="eyebrow">Graded live</div>
-    <h2>Five ways to give an agent a token.<span>One passes all eight checks.</span></h2>
-    <p class="b-lead">The same agent key gets five rules on one fresh account. Every check is a simulation the agent signs, or the x402
-      facilitator's own verdict on the payment.</p>
-    <figure class="win" style="margin-top:40px">
-      <div class="win-bar">
-        <div class="tabs" role="tablist" aria-label="When the rules were graded">
-          <button role="tab" id="tab-after" aria-selected="true" aria-controls="matrix">After keep-alive</button>
-          <button role="tab" id="tab-new" aria-selected="false" aria-controls="matrix">Brand-new account</button>
+  <section class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="rails">
+      <div class="hero-in pad">
+        <span class="live" id="live"><i></i><span id="live-text">Loading the latest testnet run</span></span>
+        <h1>Your agent's Stellar wallet passes every check today. <span>Leave it idle, and <em>by day&nbsp;65 it can't pay.</em></span></h1>
+        <div class="hero-foot">
+          <p class="lead">agentgrade signs as the agent on a live OpenZeppelin smart account: can its key drain the account, will the
+            unmodified x402 facilitator take its payments, and how many idle days are left before rent pushes the fee past x402's ceiling.</p>
+          <a class="pointer" href="#ci"><b>npm run grade</b> fails your CI two weeks before <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-        <span class="meta" id="matrix-meta">npm run demo</span>
       </div>
-      <div class="scroll" id="matrix" role="tabpanel" aria-live="polite"><p class="cap">Loading…</p></div>
-      <figcaption class="cap" id="verdict"></figcaption>
-    </figure>
-  </section>
-
-  <section class="sec wrap" id="clock">
-    <div class="two">
-      <div>
-        <div class="eyebrow">Then it sits idle</div>
-        <h2>Rent is a clock.</h2>
-        <p class="b-lead">OpenZeppelin's account tops up its stored entries when a payment reads them, and the payer is charged the rent.
-          x402's facilitator refuses any payment whose fee is over 50,000 stroops.</p>
-        <ol class="steps">
-          <li><b>keep-alive pays rent 90 days ahead</b><span>The fee drops to the rent-free price.</span></li>
-          <li><b>60 idle days, no rent</b><span>The account only tops up an entry with under 29 days left.</span></li>
-          <li><b>Day 61: rent comes back</b><span>About 10,700 stroops, then about 8,100 more each idle day.</span></li>
-          <li><b>Day 64: the fee passes 50,000</b><span>x402 refuses the payment. Nothing in the agent's code changed.</span></li>
-          <li><b>agentgrade gives you the date</b><span><code>--min-runway 14</code> fails CI two weeks before; keep-alive resets it.</span></li>
-        </ol>
-      </div>
-      <figure class="win">
-        <div class="win-bar"><span>Fee of the same payment, no policy</span><span class="meta">stroops</span></div>
-        <div class="chart" id="chart" role="img" aria-label="The fee stays flat until day 60, then rises past the 50,000 stroop ceiling on day 64"></div>
-        <div class="axis" id="axis"></div>
-        <figcaption class="cap">Day 0 is this run's measured fee. Days 61–65 add rent modelled in
-          <a href="https://github.com/GoreFigueroa/agentgrade/blob/main/contracts/agent-account/src/test.rs"><u>the repo's tests</u></a> at the network's
-          rent price; the refusal day stays at 64–65 with rent 20% lower or 25% higher.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec wrap" id="chain">
-    <div class="two">
-      <div>
-        <div class="eyebrow">Nothing mocked</div>
-        <h2>Check every line on chain.</h2>
-        <p class="b-lead">The run deploys its own smart account, pays its rent ahead and settles a real payment through the unmodified x402
-          facilitator. Each one is a testnet transaction you can open.</p>
-      </div>
-      <figure class="win">
-        <div class="win-bar"><span>This run on stellar.expert</span><span class="meta" id="chain-meta">testnet</span></div>
-        <ul class="rows" id="rows"><li><span class="k">Loading…</span></li></ul>
-      </figure>
-    </div>
-  </section>
-
-  <section class="sec wrap" id="run">
-    <div class="two">
-      <div>
-        <div class="eyebrow">Three minutes, no keys</div>
-        <h2>Run it yourself.</h2>
-        <p class="b-lead">The demo creates throwaway testnet accounts and funds them with Friendbot. It exits 0 when every check behaves as
-          shown here, 1 when a check fails and 3 when testnet stops the run.</p>
-      </div>
-      <div>
-        <div class="field"><code id="cmd">git clone https://github.com/GoreFigueroa/agentgrade &amp;&amp; cd agentgrade &amp;&amp; npm ci &amp;&amp; npm run demo</code><button type="button" id="copy" hidden>Copy</button></div>
-        <p class="note">Grade your own agent's rule in CI: <code>npm run grade -- &lt;account&gt; --rule &lt;n&gt; --payee &lt;G…&gt; --min-runway 14</code></p>
+      <div class="stage pad" aria-label="The latest run of npm run demo, replayed">
+        <div class="win">
+          <div class="win-bar"><span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>npm run demo</span><span class="mono" id="term-meta">Stellar testnet</span></div>
+          <pre class="term" id="term"><span class="p">$</span> npm run demo<span class="cur"></span></pre>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="close wrap">
-    <h2>Safe today isn't payable on day 65. <span>Grade it every week.</span></h2>
-    <div class="ctas">
-      <a class="btn btn-light" href="https://github.com/GoreFigueroa/agentgrade">Read the README</a>
-      <a class="btn btn-ghost" href="latest.json">This run as JSON</a>
-    </div>
-  </section>
+  <div class="rails">
+    <section class="statement pad">
+      <p><b>An agent's payment is a contract call that pays rent.</b> Paid ahead, it is cheap. Left idle for two months, the same call costs
+        more than x402 will accept, and nothing in the agent's code has changed.</p>
+    </section>
+
+    <section class="chap" id="graded" aria-labelledby="graded-title">
+      <div class="chap-head pad">
+        <div><div class="eyebrow"><span>01</span>Graded live</div><h2 id="graded-title">Five ways to give an agent a token. One passes all eight checks.</h2></div>
+        <div class="claim"><p>The same agent key gets five rules on one fresh account. Every check is a simulation the agent signs, or the x402
+          facilitator's own verdict. No stock OpenZeppelin policy combination is both safe and payable.</p>
+          <a class="more" href="https://github.com/GoreFigueroa/agentgrade#what-it-checks">What each check does <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="figure">
+        <figure class="win" style="margin:0">
+          <div class="win-bar">
+            <div class="tabs" role="tablist" aria-label="When the rules were graded">
+              <button role="tab" id="tab-after" aria-selected="true" aria-controls="matrix">After keep-alive</button>
+              <button role="tab" id="tab-new" aria-selected="false" aria-controls="matrix">Brand-new account</button>
+            </div>
+            <span class="mono" id="matrix-meta">npm run demo</span>
+          </div>
+          <div class="scroll" id="matrix" role="tabpanel" aria-live="polite"><p class="cap">Loading…</p></div>
+          <figcaption class="cap" id="verdict"></figcaption>
+        </figure>
+      </div>
+      <div class="sources pad"><span>In the repo</span><ul>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/src/judge.ts">The eight checks, src/judge.ts <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/tree/main/contracts/payee-cap">The payee-cap policy <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/x402-foundation/x402/issues/3764">x402#3764, the refused event <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/OpenZeppelin/stellar-contracts/pull/1008">OpenZeppelin recipient_guard, #1008 <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+      </ul></div>
+    </section>
+
+    <section class="chap" id="clock" aria-labelledby="clock-title">
+      <div class="chap-head pad">
+        <div><div class="eyebrow"><span>02</span>Then it sits idle</div><h2 id="clock-title">Rent is a clock. agentgrade tells you the date.</h2></div>
+        <div class="claim"><p>OpenZeppelin's account tops up its entries when a payment reads them, and the payer is charged the rent. x402
+          refuses any payment whose fee is over 50,000 stroops by default. <code>keep-alive</code> pays rent 90 days ahead and resets the clock.</p>
+          <a class="more" href="https://github.com/GoreFigueroa/agentgrade#the-clock">How the rent is measured <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="figure">
+        <figure class="win clock" style="margin:0">
+          <div class="chart-wrap">
+            <div class="chart wait" id="chart" role="img" aria-label="The fee stays flat until day 60, then rises past the 50,000 stroop ceiling on day 64"></div>
+            <div class="axis" id="axis"></div>
+          </div>
+          <ol class="steps">
+            <li><b>keep-alive pays rent 90 days ahead</b><span>The fee drops to the rent-free price, measured in this run.</span></li>
+            <li><b>60 idle days, no rent</b><span>The account only tops up an entry with under 29 days left.</span></li>
+            <li><b>Day 61, rent comes back</b><span>About 10,700 stroops, then about 8,100 more each idle day.</span></li>
+            <li><b>Day 64, x402 refuses the payment</b><span>The fee passes 50,000. Days 61–65 are modelled in the repo's tests; the day stays 64–65 with rent 20% lower or 25% higher.</span></li>
+            <li><b>--min-runway 14 fails CI two weeks before</b><span>Then keep-alive resets it; anyone can pay for that.</span></li>
+          </ol>
+        </figure>
+      </div>
+      <div class="sources pad"><span>In the repo</span><ul>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/contracts/agent-account/src/test.rs">The rent model and its tests <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/docs/network-settings-2026-12-27.txt">Network fee settings, Dec 27 <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/src/chain.ts">keepAlive, src/chain.ts <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/tree/main/docs">Every logged testnet run <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+      </ul></div>
+    </section>
+
+    <section class="chap" id="chain" aria-labelledby="chain-title">
+      <div class="chap-head pad">
+        <div><div class="eyebrow"><span>03</span>Nothing mocked</div><h2 id="chain-title">Every line of this run is a transaction.</h2></div>
+        <div class="claim"><p>The run deploys its own smart account, pays its rent ahead and settles a real payment through the unmodified x402
+          facilitator. GitHub Actions repeats it every day; if testnet fails, this page keeps the last good run and says how old it is.</p>
+          <a class="more" href="latest.json">This run as JSON <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="figure">
+        <figure class="win" style="margin:0">
+          <div class="win-bar"><span>stellar.expert · testnet</span><span class="mono" id="chain-meta">testnet</span></div>
+          <ul class="rows" id="rows"><li><span class="k">Loading…</span></li></ul>
+        </figure>
+      </div>
+      <div class="sources pad"><span>Deployed contracts</span><ul>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/deployments.json">deployments.json, with wasm hashes <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/scripts/check-wasm.sh">Byte-for-byte rebuild check <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+      </ul></div>
+    </section>
+
+    <section class="chap" id="ci" aria-labelledby="ci-title">
+      <div class="chap-head pad">
+        <div><div class="eyebrow"><span>04</span>In your CI</div><h2 id="ci-title">Grade it every week, before your agent finds out.</h2></div>
+        <div class="claim"><p>Point <code>npm run grade</code> at your agent's rule. It fails on any failing check, and two weeks before rent starts
+          with <code>--min-runway 14</code>; <code>keep-alive</code> resets the clock. Exit 0 passes, 1 fails a check, 2 is bad input, 3 is not a grade.</p>
+          <a class="more" href="https://github.com/GoreFigueroa/agentgrade#how-to-run">How to run <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="figure two-fig">
+        <figure class="win" style="margin:0">
+          <div class="win-bar"><span>.github/workflows/agent-wallet.yml</span><span class="mono">weekly</span></div>
+          <pre class="code" id="yaml"></pre>
+        </figure>
+        <figure class="win" style="margin:0">
+          <div class="win-bar"><span>Or try it now</span><span class="mono">3 min · no keys</span></div>
+          <div class="run">
+            <div class="field"><code id="cmd">git clone https://github.com/GoreFigueroa/agentgrade &amp;&amp; cd agentgrade &amp;&amp; npm ci &amp;&amp; npm run demo</code><button type="button" id="copy" hidden>Copy</button></div>
+            <div class="exit"><div><code>0</code>every check passed</div><div><code>1</code>a check failed</div><div><code>2</code>bad input</div><div><code>3</code>testnet stopped the run, not a grade</div></div>
+          </div>
+        </figure>
+      </div>
+      <div class="sources pad"><span>In the repo</span><ul>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/AGENTS.md">AGENTS.md <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade#limits">Limits and what's mocked <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+      </ul></div>
+    </section>
+
+    <section class="close pad">
+      <h2>Safe today isn't payable on day 65. <span>Grade it every week.</span></h2>
+      <div class="ctas"><a class="btn btn-light" href="https://github.com/GoreFigueroa/agentgrade">Read the README</a><a class="btn btn-ghost" href="#ci">Add it to CI</a></div>
+    </section>
+  </div>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
+  <div class="rails pad">
     <span>agentgrade · Stellar testnet only · Apache-2.0</span>
     <span><a href="https://github.com/GoreFigueroa/agentgrade/actions/workflows/site.yml">Daily run</a> · <a href="https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml">CI</a> · <a href="https://github.com/OpenZeppelin/stellar-contracts">OpenZeppelin smart accounts</a></span>
   </div>
 </footer>
 
 <script>
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const RULES = [['payee-cap', 'payee-cap'], ['without a policy', 'No policy'], ['recipient_guard and spending_limit', 'OZ guard + limit'],
     ['recipient_guard', 'OZ recipient_guard'], ['spending_limit', 'OZ spending_limit']];
   const short = (t) => (RULES.find(([k]) => t.includes(k)) || [, t])[1];
@@ -274,7 +355,6 @@
   const n = (x) => Number(x).toLocaleString('en-US');
   const mark = { pass: '✓', fail: '✕', inconclusive: '?' };
   const said = { pass: 'passes', fail: 'fails', inconclusive: 'inconclusive' };
-  // A short reading of each detail; the full text stays in the cell's title.
   function brief(d) {
     let m;
     if ((m = /resource fee (\d+)/.exec(d))) return `${n(m[1])} stroops`;
@@ -286,6 +366,61 @@
     if (/only a transfer event/.test(d)) return 'a plain transfer';
     return d;
   }
+  // Reveal a chapter's figure once, when it scrolls in; never leave anything hidden.
+  function onView(el, fn) {
+    if (RM || !('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: .2 });
+    io.observe(el); setTimeout(() => { io.disconnect(); fn(); }, 4000);
+  }
+
+  /* the hero's ground: a field of mono glyphs lit by a slow arc of green, our one live effect */
+  (function field() {
+    const c = document.getElementById('field'), x = c.getContext('2d');
+    const glyphs = ' .·:-=+*#';
+    let w, h, dpr, cols, rows, cell = 16, t = 0, raf = 0, visible = true;
+    function size() {
+      dpr = Math.min(devicePixelRatio || 1, 2); w = c.clientWidth; h = c.clientHeight;
+      c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(w / cell); rows = Math.ceil(h / cell);
+      x.font = `500 ${cell * .72}px "Geist Mono", ui-monospace, monospace`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    }
+    function frame() {
+      x.clearRect(0, 0, w, h);
+      const cx = w * .86, cy = h * .95, R = h * .78;
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const px = i * cell + cell / 2, py = j * cell + cell / 2;
+        const d = Math.abs(Math.hypot(px - cx, py - cy) - R);
+        const wave = .5 + .5 * Math.sin(i * .21 + j * .13 + t * .6) * Math.sin(i * .07 - t * .35);
+        const side = Math.min(1, Math.max(0, (px / w - .6) / .18)); // keep the glyphs off the headline
+        let v = Math.max(0, 1 - d / (h * .3)) * (.35 + .65 * wave) * side;
+        if (v < .06) continue;
+        const g = glyphs[Math.min(glyphs.length - 1, Math.floor(v * glyphs.length))];
+        const hot = Math.max(0, 1 - d / (h * .05));
+        x.fillStyle = hot > .2 ? `rgba(143,240,182,${.35 + .5 * hot})` : `rgba(59,211,122,${.08 + .42 * v})`;
+        x.fillText(g, px, py);
+      }
+    }
+    function loop() { t += .016; frame(); raf = visible ? requestAnimationFrame(loop) : 0; }
+    size(); addEventListener('resize', () => { size(); if (RM) frame(); });
+    if (RM) { t = 3; frame(); return; }
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) loop(); }).observe(c);
+    loop();
+  })();
+
+  /* the CI workflow, tokenised by hand */
+  (function yaml() {
+    const L = [
+      [['on', 'key'], ':'], ['  ', ['schedule', 'key'], ': [{ ', ['cron', 'key'], ': ', ["'0 9 * * 1'", 'str'], ' }]'],
+      [['jobs', 'key'], ':'], ['  ', ['agent-wallet', 'key'], ':'], ['    ', ['runs-on', 'key'], ': ubuntu-latest'], ['    ', ['steps', 'key'], ':'],
+      ['      - ', ['uses', 'key'], ': actions/checkout@v4'], ['        ', ['with', 'key'], ': { ', ['repository', 'key'], ': GoreFigueroa/agentgrade }'],
+      ['      - ', ['uses', 'key'], ': actions/setup-node@v4'], ['      - ', ['run', 'key'], ': npm ci'],
+      ['      - ', ['run', 'key'], ': ', ['npm run grade', 'kw'], ' -- $ACCOUNT --rule $RULE --payee $PAYEE ', ['--min-runway 14', 'kw']],
+      ['        ', ['env', 'key'], ': { ', ['AGENT_SECRET', 'key'], ': ', ["'${{ secrets.AGENT_SECRET }}'", 'str'], ' }'],
+      ['      - ', ['if', 'key'], ': failure()', ['   # reset the clock', 'mute']],
+      ['        ', ['run', 'key'], ': ', ['npm run keep-alive', 'kw'], ' -- $ACCOUNT --rule $RULE --payee $PAYEE'],
+    ];
+    document.getElementById('yaml').innerHTML = L.map((line, i) => `<code><span class="n">${i + 1}</span><span>${line.map((t) => typeof t === 'string' ? esc(t) : `<span class="${t[1]}">${esc(t[0])}</span>`).join('')}</span></code>`).join('');
+  })();
 
   function matrix(r, phase) {
     const secs = r.sections.filter((s) => s.phase === phase);
@@ -299,66 +434,79 @@
     const totals = secs.map((s) => `<td class="${ours(s)}">${s.results.filter((x) => x.status === 'pass').length} / ${s.results.length}</td>`).join('');
     return `<table><thead><tr><th scope="col">Check</th>${head}</tr></thead><tbody>${rows}</tbody><tfoot><tr><th scope="row">Passed</th>${totals}</tr></tfoot></table>`;
   }
-
-  function reveal() {
-    const rows = [...document.querySelectorAll('#matrix tbody tr')];
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return rows.forEach((tr) => tr.classList.remove('wait'));
-    const io = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      rows.forEach((tr, i) => setTimeout(() => tr.classList.remove('wait'), 70 * i));
-      io.disconnect();
-    }, { threshold: .15 });
-    io.observe(document.getElementById('matrix'));
-    setTimeout(() => rows.forEach((tr) => tr.classList.remove('wait')), 2000); // never leave rows hidden
-  }
+  const revealRows = () => document.querySelectorAll('#matrix tbody tr').forEach((tr, i) => setTimeout(() => tr.classList.remove('wait'), RM ? 0 : 60 * i));
 
   function chart(r) {
     const bare = r.sections.find((s) => s.phase === 'after' && short(s.rule) === 'No policy');
     const m = bare && /resource fee (\d+)/.exec((bare.results.find((x) => x.id === 'pays') || bare.results[0]).detail);
     const base = m ? Number(m[1]) : 16066;
     const rent = { 0: 0, 60: 0, 61: 10653, 62: 18764, 63: 26875, 64: 34986, 65: 43097 }; // contracts/agent-account/src/test.rs
-    const days = Object.keys(rent).map(Number), top = base + rent[65], H = 250;
-    document.getElementById('chart').innerHTML = `<div class="ceil" style="bottom:${(50000 / top) * H}px"><span>x402 ceiling · 50,000</span></div>` + days.map((d) => {
+    const days = Object.keys(rent).map(Number), top = base + rent[65], H = 260;
+    const el = document.getElementById('chart');
+    el.innerHTML = `<div class="ceil" style="bottom:${(50000 / top) * H}px"><span>x402 ceiling · 50,000 stroops</span></div>` + days.map((d, i) => {
       const fee = base + rent[d];
-      return `<div class="bar ${fee > 50000 ? 'over' : d === 0 ? 'now' : ''}" style="height:${(fee / top) * H}px"><b>${n(fee)}</b></div>`;
+      return `<div class="bar ${fee > 50000 ? 'over' : d === 0 ? 'now' : ''}" style="height:${(fee / top) * H}px;transition-delay:${i * 70}ms"><b>${n(fee)}</b></div>`;
     }).join('');
     document.getElementById('axis').innerHTML = days.map((d) => `<span>day ${d}</span>`).join('');
+    onView(el, () => el.classList.remove('wait'));
   }
 
   function chain(r) {
     const a = (kind, id, text) => `<a href="${ex(kind, id)}">${esc(text)}</a>`;
     const items = [];
-    if (r.account) items.push(['Smart account', a('contract', r.account, `${r.account.slice(0, 8)}…${r.account.slice(-6)}`)]);
-    if (r.keepAlive.length) items.push([`keep-alive, ${r.keepAlive.length} transactions`, r.keepAlive.map((k) => a('tx', k.hash, `${k.hash.slice(0, 10)}… · ${k.entries} entries`)).join('')]);
-    if (r.payment) items.push(['x402 payment through payee-cap', a('tx', r.payment, `${r.payment.slice(0, 10)}…${r.payment.slice(-6)}`)]);
-    document.getElementById('rows').innerHTML = items.map(([k, v]) => `<li><span class="k">${esc(k)}</span><span class="v">${v}</span></li>`).join('');
+    if (r.account) items.push(['Smart account', a('contract', r.account, `${r.account.slice(0, 10)}…${r.account.slice(-6)}`), 'deployed by the run']);
+    if (r.keepAlive.length) items.push([`keep-alive × ${r.keepAlive.length}`, r.keepAlive.map((k) => a('tx', k.hash, `${k.hash.slice(0, 8)}… ${k.entries} entries`)).join(''), 'rent paid 90 days ahead']);
+    if (r.payment) items.push(['x402 payment', a('tx', r.payment, `${r.payment.slice(0, 12)}…${r.payment.slice(-6)}`), `0.1 ${r.symbol} through payee-cap`]);
+    document.getElementById('rows').innerHTML = items.map(([k, v, t]) => `<li><span class="k">${esc(k)}</span><span class="v">${v}</span><span class="t">${esc(t)}</span></li>`).join('');
+  }
+
+  /* the hero's terminal replays this run's own output */
+  function replay(r) {
+    const after = r.sections.filter((s) => s.phase === 'after');
+    const pick = (name) => after.find((s) => short(s.rule) === name);
+    const lines = [
+      ['m', `Creating a throwaway smart account on testnet, paying in ${r.symbol}...`],
+      ['l', `  account ${r.account || ''}`],
+      ['m', `keepAlive extended ${r.keepAlive.reduce((s, k) => s + k.entries, 0)} entries in ${r.keepAlive.length} transactions`], ['', ''],
+    ];
+    for (const name of ['OZ guard + limit', 'payee-cap']) {
+      const s = pick(name); if (!s) continue;
+      lines.push(['h', `After keepAlive: ${s.rule}`]);
+      for (const c of s.results) lines.push([c.status === 'pass' ? 'ok' : 'no', `  ${mark[c.status]} ${c.title.padEnd(40)} ${brief(c.detail)}`]);
+      lines.push(['', '']);
+    }
+    if (r.payment) lines.push(['ok', `Paid 0.1 ${r.symbol} through x402: ${r.payment}`]);
+    const term = document.getElementById('term');
+    const head = '<span class="p">$</span> npm run demo\n';
+    const render = (k) => head + lines.slice(0, k).map(([c, t]) => (c ? `<span class="${c}">${esc(t)}</span>` : esc(t))).join('\n') + (k < lines.length ? '\n<span class="cur"></span>' : '\n<span class="p">$</span> <span class="cur"></span>');
+    if (RM) { term.innerHTML = render(lines.length); return; }
+    let k = 0; const step = () => { term.innerHTML = render(++k); if (k < lines.length) setTimeout(step, lines[k - 1][1] ? 140 : 320); };
+    setTimeout(step, 700);
   }
 
   fetch('latest.json', { cache: 'no-store' }).then((res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); }).then((r) => {
     const when = new Date(r.ranAt), age = (Date.now() - when) / 864e5, stamp = when.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
-    const live = document.getElementById('live');
-    live.textContent = `Live on Stellar ${r.network} · ${stamp}${age > 3 ? ` · ${Math.floor(age)} days ago` : ''}`;
-    if (age > 3) live.classList.replace('live', 'stale');
+    document.getElementById('live-text').textContent = `Live on Stellar ${r.network} · ${stamp}${age > 3 ? ` · ${Math.floor(age)} days ago` : ''}`;
+    if (age > 3) document.getElementById('live').classList.add('stale');
+    document.getElementById('term-meta').textContent = `${r.symbol} · ${stamp}`;
     document.getElementById('matrix-meta').textContent = `${r.symbol} · ${stamp}`;
-    document.getElementById('chain-meta').textContent = r.run ? 'GitHub Actions' : 'run by hand';
+    document.getElementById('chain-meta').innerHTML = r.run ? `<a href="${esc(r.run)}">GitHub Actions run ↗</a>` : 'run by hand';
     const after = r.sections.filter((s) => s.phase === 'after');
     const all = after.filter((s) => s.results.every((x) => x.status === 'pass')).map((s) => short(s.rule));
     document.getElementById('verdict').textContent = all.length
-      ? `After keep-alive, ${all.length === 1 ? 'only ' : ''}${all.join(', ')} passes all eight. No stock OpenZeppelin combination is both safe and payable through x402.`
+      ? `After keep-alive, ${all.length === 1 ? 'only ' : ''}${all.join(', ')} passes all eight. Hover a cell for the full reason.`
       : 'No rule passed every check in this run.';
-    document.getElementById('stat').innerHTML = `<b>${all.length} of ${after.length} rules</b> pass every check after keep-alive in the latest run, `
-      + `${r.run ? `<a href="${esc(r.run)}"><u>started by GitHub Actions</u></a>` : 'run by hand'} on ${esc(stamp)}. The run repeats every day.`;
     const tabs = { after: document.getElementById('tab-after'), new: document.getElementById('tab-new') };
-    const show = (phase) => {
+    const show = (phase, animate) => {
       for (const [p, b] of Object.entries(tabs)) b.setAttribute('aria-selected', String(p === phase));
       document.getElementById('matrix').innerHTML = matrix(r, phase);
-      reveal();
+      if (animate) onView(document.getElementById('matrix'), revealRows); else revealRows();
     };
     tabs.after.onclick = () => show('after'); tabs.new.onclick = () => show('new');
-    show('after'); chart(r); chain(r);
+    show('after', true); chart(r); chain(r); replay(r);
   }).catch((e) => {
-    document.getElementById('live').textContent = `Couldn't load the latest run (${e.message})`;
-    document.getElementById('live').classList.replace('live', 'stale');
+    document.getElementById('live-text').textContent = `Couldn't load the latest run (${e.message})`;
+    document.getElementById('live').classList.add('stale');
   });
 
   const copy = document.getElementById('copy');

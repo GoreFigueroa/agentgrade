@@ -8,7 +8,7 @@
 
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)
 **Live results, re-run on testnet every day: [gorefigueroa.github.io/agentgrade](https://gorefigueroa.github.io/agentgrade/)**  
-70 tests (TypeScript + Rust) · all 5 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+76 tests (TypeScript + Rust) · all 5 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 _Day 0 and day 60 are measured on testnet; days 61–65 are modelled from the live fee settings, and a test checks that the
 refusal day stays at 64–65 with rent 20% lower or 25% higher. See [The clock](#the-clock)._
@@ -200,8 +200,9 @@ jobs:
 
 ### Tests and contracts
 
-- `npm test` and `npm run typecheck`: the grader's logic and argument parsing, and that `wasm/` matches the hashes
-  in `deployments.json`. Offline.
+- `npm test` and `npm run typecheck`: the grader's verdicts and argument parsing, the signature payload
+  OpenZeppelin's account verifies, the runway arithmetic, which entries keep-alive extends, the keyless grade's key
+  shapes and policy matching, and that `wasm/` matches the hashes in `deployments.json`. Offline.
 - `cargo test`: the contracts, including the rent measurements above. Needs Rust;
   `rust-toolchain.toml` pins Rust 1.100.1 with the `wasm32v1-none` target. If `cargo` isn't found after installing rustup, add
   `~/.cargo/bin` to your `PATH`.

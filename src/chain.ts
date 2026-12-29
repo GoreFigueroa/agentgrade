@@ -22,9 +22,11 @@ export async function simulate(source: string, op: xdr.Operation, data?: xdr.Sor
  * a transaction is dropped while testnet is in surge pricing. Graded fees are resource fees, which this doesn't touch.
  */
 async function inclusionFee() {
-  const { sorobanInclusionFee } = await server.getFeeStats();
-  return String(Math.min(Math.max(Number(sorobanInclusionFee.p90), Number(BASE_FEE)), 100_000));
+  return bid((await server.getFeeStats()).sorobanInclusionFee.p90);
 }
+
+/** The network's p90 contract-transaction fee, clamped to the 100-stroop minimum and 0.01 XLM. */
+export const bid = (p90: string) => String(Math.min(Math.max(Number(p90), Number(BASE_FEE)), 100_000));
 
 export async function submit(source: Keypair, op: xdr.Operation, data?: xdr.SorobanTransactionData) {
   const tx = await build(source.publicKey(), op, data, await inclusionFee());
@@ -71,9 +73,13 @@ export async function submitClassic(source: Keypair, ops: xdr.Operation[], ...co
 export async function keepAlive(payer: Keypair, sim: rpc.Api.SimulateTransactionSuccessResponse, days = 90) {
   const keys = [...sim.transactionData.getReadOnly(), ...sim.transactionData.getReadWrite()];
   const { entries, latestLedger } = await server.getLedgerEntries(...keys);
-  const due = entries.filter((e) => e.liveUntilLedgerSeq !== undefined && e.liveUntilLedgerSeq - latestLedger < days * DAY);
+  const due = dueForKeepAlive(entries, latestLedger, days);
   if (due.length === 0) return undefined;
   const data = new SorobanDataBuilder().setReadOnly(due.map((e) => e.key)).build();
   const { hash } = await submit(payer, Operation.extendFootprintTtl({ extendTo: days * DAY }), data);
   return { hash, entries: due.length };
 }
+
+/** The entries with less than `days` left, which keep-alive extends. */
+export const dueForKeepAlive = <E extends { liveUntilLedgerSeq?: number | undefined }>(entries: E[], latestLedger: number, days: number) =>
+  entries.filter((e) => e.liveUntilLedgerSeq !== undefined && e.liveUntilLedgerSeq - latestLedger < days * DAY);

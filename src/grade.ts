@@ -59,6 +59,11 @@ export const runway = (sim: rpc.Api.SimulateTransactionSuccessResponse) =>
 export async function runwayOf(keys: xdr.LedgerKey[]) {
   const unique = [...new Map(keys.map((k) => [k.toXDR('base64'), k])).values()]; // the RPC refuses a repeated key
   const { entries, latestLedger } = await server.getLedgerEntries(...unique);
+  return runwayFrom(entries, latestLedger);
+}
+
+/** Whole days before the shortest-lived entry falls under the top-up threshold; null when none has a lifetime. */
+export function runwayFrom(entries: { liveUntilLedgerSeq?: number | undefined }[], latestLedger: number) {
   const left = entries.flatMap((e) => (e.liveUntilLedgerSeq === undefined ? [] : [(e.liveUntilLedgerSeq - latestLedger) / DAY]));
   if (left.length === 0) return null;
   return Math.max(0, Math.floor(Math.min(...left) - TOP_UP_BELOW_DAYS));

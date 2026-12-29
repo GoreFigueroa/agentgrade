@@ -5,3 +5,6 @@ The contracts in wasm/ and contracts/agent-account, contracts/ed25519-verifier a
 compile OpenZeppelin stellar-accounts 0.8.0, and contracts/oz-recipient-guard compiles OpenZeppelin
 stellar-contracts commit 1f88887 (v0.9.0-rc.1) (https://github.com/OpenZeppelin/stellar-contracts),
 Copyright (c) OpenZeppelin, licensed under the MIT License.
+
+site/fonts/ holds the Geist and Geist Mono fonts (https://github.com/vercel/geist-font), Copyright 2026 The Geist
+Project Authors, licensed under the SIL Open Font License 1.1 (site/fonts/OFL.txt).

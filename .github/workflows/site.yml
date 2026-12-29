@@ -1,0 +1,53 @@
+# The live page: runs the full testnet demo every day and publishes its results with GitHub Pages.
+# If testnet or Friendbot fails, the page keeps the last good run (site/latest.json in git) and shows its date.
+name: site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', 'src/**', '.github/workflows/site.yml']
+  schedule:
+    - cron: '41 6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Live demo on testnet
+        id: demo
+        continue-on-error: true
+        run: npm run demo -- --report site/latest.json
+      - name: Note a failed run
+        if: steps.demo.outcome == 'failure'
+        run: echo "::warning::The testnet demo failed; publishing the last good run from git."
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

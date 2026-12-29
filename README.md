@@ -2,6 +2,10 @@
 
 **Your agent's Stellar wallet passes every check today. Leave it idle, and by day 65 it can't pay.**
 
+[![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)
+**Live results, re-run on testnet every day: [gorefigueroa.github.io/agentgrade](https://gorefigueroa.github.io/agentgrade/)**  
+64 tests (TypeScript + Rust) · all 5 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+
 _Day 0 and day 60 are measured on testnet; days 61–65 are modelled from the live fee settings, and a test checks that the
 refusal day stays at 64–65 with rent 20% lower or 25% higher. See [The clock](#the-clock)._
 
@@ -16,6 +20,8 @@ testnet account, signing as the agent:
 
 It is for developers who give an AI agent a key on an [OpenZeppelin smart account](https://github.com/OpenZeppelin/stellar-contracts),
 and want one command in CI that fails before their agent does.
+It isn't only agents: any OpenZeppelin smart account that pays through x402 after more than about two quiet months,
+a passkey wallet or a quarterly subscription, hits the same clock.
 
 ## Try it in three minutes
 
@@ -276,6 +282,8 @@ x402 payment through `payee-cap` [`a5c52549…`](https://stellar.expert/explorer
   (`scripts/check-wasm.sh`).
 - `src/`: the grader, the account signer, `keepAlive`, and the deploy-if-missing step.
 - `docs/`: the demo logs the numbers above come from.
+- `site/`: the live page. `.github/workflows/site.yml` runs `npm run demo -- --report site/latest.json` every day and
+  publishes it with GitHub Pages; if testnet fails, the page keeps the last good run and shows its date.
 
 ## What's mocked
 

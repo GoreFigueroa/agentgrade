@@ -6,6 +6,7 @@ import { ensureDeployed, USDC, XLM_SAC } from './deploy.ts';
 import { grade, read, runway, simulatePayment, type Subject, x402 } from './grade.ts';
 import { agentSigner, type GradeTarget, parseGradeArgs, type RuleView, UsageError } from './target.ts';
 import type { Result } from './judge.ts';
+import { parseDemoArgs, Recorder } from './report.ts';
 
 const UNIT = 10_000_000n; // XLM and testnet USDC both have 7 decimals
 const explorer = (kind: 'tx' | 'contract', id: string) => `https://stellar.expert/explorer/testnet/${kind}/${id}`;
@@ -41,8 +42,9 @@ async function buyUsdc(payer: Keypair, payee: Keypair, amount: bigint) {
 
 /** Create a throwaway agent account on testnet and grade five ways of giving the same agent a token. */
 async function demo(args: string[]) {
-  const usdc = args.includes('--usdc');
+  const { usdc, report } = parseDemoArgs(args);
   const [token, symbol] = usdc ? [USDC.sac, 'USDC'] : [XLM_SAC, 'XLM'];
+  const rec = new Recorder(symbol);
   const [payer, owner, agent, payee] = [Keypair.random(), Keypair.random(), Keypair.random(), Keypair.random()];
   console.log(`Creating a throwaway smart account on testnet, paying in ${symbol}...`);
   await fund(payer, payee);
@@ -56,6 +58,7 @@ async function demo(args: string[]) {
   }));
   const account = Address.fromScVal(created.returnValue!).toString();
   console.log(`  account ${explorer('contract', account)}`);
+  rec.account(account);
   await submit(payer, Operation.invokeContractFunction({
     contract: token, function: 'transfer', args: [addr(payer.publicKey()), addr(account), i128(10n * UNIT)],
   }));
@@ -83,29 +86,48 @@ async function demo(args: string[]) {
     ["The same rule with OpenZeppelin's recipient_guard and spending_limit together", both],
     ['The same rule with the payee-cap policy', capped],
   ] as const;
-  for (const [title, id] of rules) print(`New account: ${title}`, await grade(subject(id), payer));
+  for (const [title, id] of rules) {
+    const results = await grade(subject(id), payer);
+    print(`New account: ${title}`, results);
+    rec.section('new', title, results);
+  }
 
   for (const [, id] of rules) {
     const sim = await simulatePayment(subject(id), payer.publicKey());
     if (rpc.Api.isSimulationError(sim)) throw new Error(sim.error);
     const kept = await keepAlive(payer, sim);
-    if (kept) console.log(`\nkeepAlive extended ${kept.entries} entries: ${explorer('tx', kept.hash)}`);
+    if (kept) {
+      console.log(`\nkeepAlive extended ${kept.entries} entries: ${explorer('tx', kept.hash)}`);
+      rec.keptAlive(kept.hash, kept.entries);
+    }
   }
 
   let final: Result[] = [];
-  for (const [title, id] of rules) print(`After keepAlive: ${title}`, (final = await grade(subject(id), payer)));
+  for (const [title, id] of rules) {
+    final = await grade(subject(id), payer);
+    print(`After keepAlive: ${title}`, final);
+    rec.section('after', title, final);
+  }
   if (final.some((r) => r.status !== 'pass')) process.exitCode = 1;
   else {
     const paid = await (await x402(subject(capped), payer)).settle();
     if (!paid.success) throw new Error(`x402 settlement failed: ${paid.errorReason}`);
     console.log(`\nPaid 0.1 ${symbol} through x402: ${explorer('tx', paid.transaction)}`);
-    print('payee-cap on the next payment', await grade(subject(capped), payer));
+    rec.paid(paid.transaction);
+    const next = await grade(subject(capped), payer);
+    print('payee-cap on the next payment', next);
+    rec.section('next', 'The same rule with the payee-cap policy', next);
   }
 
   // Throwaway testnet key, kept out of git and out of the output, so the account can be graded again by address.
   mkdirSync(new URL('../.agentgrade/', import.meta.url), { recursive: true });
   const keyFile = `.agentgrade/agent-${account}.secret`;
   writeFileSync(new URL(`../${keyFile}`, import.meta.url), agent.secret(), { mode: 0o600 });
+  if (report) {
+    const { GITHUB_SERVER_URL: host, GITHUB_REPOSITORY: repo, GITHUB_RUN_ID: run } = process.env;
+    writeFileSync(report, `${JSON.stringify(rec.report(host && repo && run ? `${host}/${repo}/actions/runs/${run}` : null), null, 1)}\n`);
+    console.log(`\nWrote the run to ${report}`);
+  }
   const target = `${account} --rule ${capped} --payee ${payee.publicKey()}`;
   console.log(`\nThe clock is running. These payments are rent-free for 60 idle days. From day 61 every payment pays rent again,`);
   console.log(`and by day 64–65 the fee passes x402's ceiling at today's rent price (contracts/agent-account/src/test.rs).`);
@@ -164,7 +186,7 @@ async function keepAliveByAddress(args: string[]) {
 }
 
 const usage = `usage:
-  npm run demo [-- --usdc]
+  npm run demo [-- --usdc] [--report <file.json>]
   AGENT_SECRET=S... npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>] [--min-runway <days>]
   AGENT_SECRET=S... npm run keep-alive -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>]
 exit codes: 0 every check passed, 1 a check failed, 2 bad input, 3 the run stopped on an error (not a grade)`;
@@ -183,7 +205,7 @@ try {
     console.error(`${e.message}\n\n${usage}`);
     process.exitCode = 2;
   } else {
-    console.error(`${e instanceof Error ? e.message : e}\n\nThis is not a grade: the run stopped on an error (testnet, the RPC, or a bug). Try again, or set RPC_URL to another testnet RPC.`);
+    console.error(`${e instanceof Error ? e.message : JSON.stringify(e)}\n\nThis is not a grade: the run stopped on an error (testnet, the RPC, or a bug). Try again, or set RPC_URL to another testnet RPC.`);
     process.exitCode = 3;
   }
 }

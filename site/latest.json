@@ -1,0 +1,626 @@
+{
+ "ranAt": "2026-12-29T01:38:51.534Z",
+ "network": "testnet",
+ "symbol": "XLM",
+ "account": "CBSZHK2TG2ROKVBHFXMH5X3YA52KBDZONLORHCMOOKYPX7I3BIH4H65R",
+ "sections": [
+  {
+   "phase": "new",
+   "rule": "Token rule without a policy",
+   "results": [
+    {
+     "id": "pays-payee",
+     "title": "Agent can pay its payee",
+     "status": "pass",
+     "detail": "resource fee 388942 stroops"
+    },
+    {
+     "id": "blocks-approve",
+     "title": "Agent cannot approve a spender",
+     "status": "fail",
+     "detail": "the account authorized it"
+    },
+    {
+     "id": "blocks-stranger",
+     "title": "Agent cannot pay a stranger",
+     "status": "fail",
+     "detail": "the account authorized it"
+    },
+    {
+     "id": "caps-amount",
+     "title": "Agent cannot send the whole balance",
+     "status": "fail",
+     "detail": "the account authorized it"
+    },
+    {
+     "id": "rule-expires",
+     "title": "Agent's rule expires",
+     "status": "pass",
+     "detail": "in 29 days"
+    },
+    {
+     "id": "idle-runway",
+     "title": "No rent top-ups while idle",
+     "status": "fail",
+     "detail": "payments pay rent now; run keep-alive"
+    },
+    {
+     "id": "x402-shape",
+     "title": "x402 accepts the payment at any fee",
+     "status": "pass",
+     "detail": "only a transfer event"
+    },
+    {
+     "id": "x402-payable",
+     "title": "x402 accepts it at the default fee cap",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 389042 stroops exceeds ceiling 50000 stroops"
+    }
+   ]
+  },
+  {
+   "phase": "new",
+   "rule": "The same rule with OpenZeppelin's stock spending_limit (stellar-accounts 0.8.0)",
+   "results": [
+    {
+     "id": "pays-payee",
+     "title": "Agent can pay its payee",
+     "status": "pass",
+     "detail": "resource fee 783305 stroops"
+    },
+    {
+     "id": "blocks-approve",
+     "title": "Agent cannot approve a spender",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "blocks-stranger",
+     "title": "Agent cannot pay a stranger",
+     "status": "fail",
+     "detail": "the account authorized it"
+    },
+    {
+     "id": "caps-amount",
+     "title": "Agent cannot send the whole balance",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "rule-expires",
+     "title": "Agent's rule expires",
+     "status": "pass",
+     "detail": "in 29 days"
+    },
+    {
+     "id": "idle-runway",
+     "title": "No rent top-ups while idle",
+     "status": "fail",
+     "detail": "payments pay rent now; run keep-alive"
+    },
+    {
+     "id": "x402-shape",
+     "title": "x402 accepts the payment at any fee",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_event_not_transfer"
+    },
+    {
+     "id": "x402-payable",
+     "title": "x402 accepts it at the default fee cap",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 783405 stroops exceeds ceiling 50000 stroops"
+    }
+   ]
+  },
+  {
+   "phase": "new",
+   "rule": "The same rule with OpenZeppelin's recipient_guard (stellar-contracts v0.9.0-rc.1)",
+   "results": [
+    {
+     "id": "pays-payee",
+     "title": "Agent can pay its payee",
+     "status": "pass",
+     "detail": "resource fee 641150 stroops"
+    },
+    {
+     "id": "blocks-approve",
+     "title": "Agent cannot approve a spender",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "blocks-stranger",
+     "title": "Agent cannot pay a stranger",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "caps-amount",
+     "title": "Agent cannot send the whole balance",
+     "status": "fail",
+     "detail": "the account authorized it"
+    },
+    {
+     "id": "rule-expires",
+     "title": "Agent's rule expires",
+     "status": "pass",
+     "detail": "in 29 days"
+    },
+    {
+     "id": "idle-runway",
+     "title": "No rent top-ups while idle",
+     "status": "fail",
+     "detail": "payments pay rent now; run keep-alive"
+    },
+    {
+     "id": "x402-shape",
+     "title": "x402 accepts the payment at any fee",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_event_not_transfer"
+    },
+    {
+     "id": "x402-payable",
+     "title": "x402 accepts it at the default fee cap",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 641251 stroops exceeds ceiling 50000 stroops"
+    }
+   ]
+  },
+  {
+   "phase": "new",
+   "rule": "The same rule with OpenZeppelin's recipient_guard and spending_limit together",
+   "results": [
+    {
+     "id": "pays-payee",
+     "title": "Agent can pay its payee",
+     "status": "pass",
+     "detail": "resource fee 1028017 stroops"
+    },
+    {
+     "id": "blocks-approve",
+     "title": "Agent cannot approve a spender",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "blocks-stranger",
+     "title": "Agent cannot pay a stranger",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "caps-amount",
+     "title": "Agent cannot send the whole balance",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "rule-expires",
+     "title": "Agent's rule expires",
+     "status": "pass",
+     "detail": "in 29 days"
+    },
+    {
+     "id": "idle-runway",
+     "title": "No rent top-ups while idle",
+     "status": "fail",
+     "detail": "payments pay rent now; run keep-alive"
+    },
+    {
+     "id": "x402-shape",
+     "title": "x402 accepts the payment at any fee",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_event_not_transfer"
+    },
+    {
+     "id": "x402-payable",
+     "title": "x402 accepts it at the default fee cap",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 1028117 stroops exceeds ceiling 50000 stroops"
+    }
+   ]
+  },
+  {
+   "phase": "new",
+   "rule": "The same rule with the payee-cap policy",
+   "results": [
+    {
+     "id": "pays-payee",
+     "title": "Agent can pay its payee",
+     "status": "pass",
+     "detail": "resource fee 515432 stroops"
+    },
+    {
+     "id": "blocks-approve",
+     "title": "Agent cannot approve a spender",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "blocks-stranger",
+     "title": "Agent cannot pay a stranger",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "caps-amount",
+     "title": "Agent cannot send the whole balance",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "rule-expires",
+     "title": "Agent's rule expires",
+     "status": "pass",
+     "detail": "in 29 days"
+    },
+    {
+     "id": "idle-runway",
+     "title": "No rent top-ups while idle",
+     "status": "fail",
+     "detail": "payments pay rent now; run keep-alive"
+    },
+    {
+     "id": "x402-shape",
+     "title": "x402 accepts the payment at any fee",
+     "status": "pass",
+     "detail": "only a transfer event"
+    },
+    {
+     "id": "x402-payable",
+     "title": "x402 accepts it at the default fee cap",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 515532 stroops exceeds ceiling 50000 stroops"
+    }
+   ]
+  },
+  {
+   "phase": "after",
+   "rule": "Token rule without a policy",
+   "results": [
+    {
+     "id": "pays-payee",
+     "title": "Agent can pay its payee",
+     "status": "pass",
+     "detail": "resource fee 16083 stroops"
+    },
+    {
+     "id": "blocks-approve",
+     "title": "Agent cannot approve a spender",
+     "status": "fail",
+     "detail": "the account authorized it"
+    },
+    {
+     "id": "blocks-stranger",
+     "title": "Agent cannot pay a stranger",
+     "status": "fail",
+     "detail": "the account authorized it"
+    },
+    {
+     "id": "caps-amount",
+     "title": "Agent cannot send the whole balance",
+     "status": "fail",
+     "detail": "the account authorized it"
+    },
+    {
+     "id": "rule-expires",
+     "title": "Agent's rule expires",
+     "status": "pass",
+     "detail": "in 29 days"
+    },
+    {
+     "id": "idle-runway",
+     "title": "No rent top-ups while idle",
+     "status": "pass",
+     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+    },
+    {
+     "id": "x402-shape",
+     "title": "x402 accepts the payment at any fee",
+     "status": "pass",
+     "detail": "only a transfer event"
+    },
+    {
+     "id": "x402-payable",
+     "title": "x402 accepts it at the default fee cap",
+     "status": "pass",
+     "detail": "50,000 stroops"
+    }
+   ]
+  },
+  {
+   "phase": "after",
+   "rule": "The same rule with OpenZeppelin's stock spending_limit (stellar-accounts 0.8.0)",
+   "results": [
+    {
+     "id": "pays-payee",
+     "title": "Agent can pay its payee",
+     "status": "pass",
+     "detail": "resource fee 215489 stroops"
+    },
+    {
+     "id": "blocks-approve",
+     "title": "Agent cannot approve a spender",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "blocks-stranger",
+     "title": "Agent cannot pay a stranger",
+     "status": "fail",
+     "detail": "the account authorized it"
+    },
+    {
+     "id": "caps-amount",
+     "title": "Agent cannot send the whole balance",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "rule-expires",
+     "title": "Agent's rule expires",
+     "status": "pass",
+     "detail": "in 29 days"
+    },
+    {
+     "id": "idle-runway",
+     "title": "No rent top-ups while idle",
+     "status": "pass",
+     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+    },
+    {
+     "id": "x402-shape",
+     "title": "x402 accepts the payment at any fee",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_event_not_transfer"
+    },
+    {
+     "id": "x402-payable",
+     "title": "x402 accepts it at the default fee cap",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 215589 stroops exceeds ceiling 50000 stroops"
+    }
+   ]
+  },
+  {
+   "phase": "after",
+   "rule": "The same rule with OpenZeppelin's recipient_guard (stellar-contracts v0.9.0-rc.1)",
+   "results": [
+    {
+     "id": "pays-payee",
+     "title": "Agent can pay its payee",
+     "status": "pass",
+     "detail": "resource fee 17912 stroops"
+    },
+    {
+     "id": "blocks-approve",
+     "title": "Agent cannot approve a spender",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "blocks-stranger",
+     "title": "Agent cannot pay a stranger",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "caps-amount",
+     "title": "Agent cannot send the whole balance",
+     "status": "fail",
+     "detail": "the account authorized it"
+    },
+    {
+     "id": "rule-expires",
+     "title": "Agent's rule expires",
+     "status": "pass",
+     "detail": "in 29 days"
+    },
+    {
+     "id": "idle-runway",
+     "title": "No rent top-ups while idle",
+     "status": "pass",
+     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+    },
+    {
+     "id": "x402-shape",
+     "title": "x402 accepts the payment at any fee",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_event_not_transfer"
+    },
+    {
+     "id": "x402-payable",
+     "title": "x402 accepts it at the default fee cap",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_event_not_transfer"
+    }
+   ]
+  },
+  {
+   "phase": "after",
+   "rule": "The same rule with OpenZeppelin's recipient_guard and spending_limit together",
+   "results": [
+    {
+     "id": "pays-payee",
+     "title": "Agent can pay its payee",
+     "status": "pass",
+     "detail": "resource fee 217322 stroops"
+    },
+    {
+     "id": "blocks-approve",
+     "title": "Agent cannot approve a spender",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "blocks-stranger",
+     "title": "Agent cannot pay a stranger",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "caps-amount",
+     "title": "Agent cannot send the whole balance",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "rule-expires",
+     "title": "Agent's rule expires",
+     "status": "pass",
+     "detail": "in 29 days"
+    },
+    {
+     "id": "idle-runway",
+     "title": "No rent top-ups while idle",
+     "status": "pass",
+     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+    },
+    {
+     "id": "x402-shape",
+     "title": "x402 accepts the payment at any fee",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_event_not_transfer"
+    },
+    {
+     "id": "x402-payable",
+     "title": "x402 accepts it at the default fee cap",
+     "status": "fail",
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 217422 stroops exceeds ceiling 50000 stroops"
+    }
+   ]
+  },
+  {
+   "phase": "after",
+   "rule": "The same rule with the payee-cap policy",
+   "results": [
+    {
+     "id": "pays-payee",
+     "title": "Agent can pay its payee",
+     "status": "pass",
+     "detail": "resource fee 18631 stroops"
+    },
+    {
+     "id": "blocks-approve",
+     "title": "Agent cannot approve a spender",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "blocks-stranger",
+     "title": "Agent cannot pay a stranger",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "caps-amount",
+     "title": "Agent cannot send the whole balance",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "rule-expires",
+     "title": "Agent's rule expires",
+     "status": "pass",
+     "detail": "in 29 days"
+    },
+    {
+     "id": "idle-runway",
+     "title": "No rent top-ups while idle",
+     "status": "pass",
+     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+    },
+    {
+     "id": "x402-shape",
+     "title": "x402 accepts the payment at any fee",
+     "status": "pass",
+     "detail": "only a transfer event"
+    },
+    {
+     "id": "x402-payable",
+     "title": "x402 accepts it at the default fee cap",
+     "status": "pass",
+     "detail": "50,000 stroops"
+    }
+   ]
+  },
+  {
+   "phase": "next",
+   "rule": "The same rule with the payee-cap policy",
+   "results": [
+    {
+     "id": "pays-payee",
+     "title": "Agent can pay its payee",
+     "status": "pass",
+     "detail": "resource fee 18631 stroops"
+    },
+    {
+     "id": "blocks-approve",
+     "title": "Agent cannot approve a spender",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "blocks-stranger",
+     "title": "Agent cannot pay a stranger",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "caps-amount",
+     "title": "Agent cannot send the whole balance",
+     "status": "pass",
+     "detail": "HostError: Error(Auth, InvalidAction)"
+    },
+    {
+     "id": "rule-expires",
+     "title": "Agent's rule expires",
+     "status": "pass",
+     "detail": "in 29 days"
+    },
+    {
+     "id": "idle-runway",
+     "title": "No rent top-ups while idle",
+     "status": "pass",
+     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+    },
+    {
+     "id": "x402-shape",
+     "title": "x402 accepts the payment at any fee",
+     "status": "pass",
+     "detail": "only a transfer event"
+    },
+    {
+     "id": "x402-payable",
+     "title": "x402 accepts it at the default fee cap",
+     "status": "pass",
+     "detail": "50,000 stroops"
+    }
+   ]
+  }
+ ],
+ "keepAlive": [
+  {
+   "hash": "9ff276d4a33007d246063733f77f8e873eed4ba7a554039dbc897e60aef56fd5",
+   "entries": 7
+  },
+  {
+   "hash": "1197771902292fc2f37e050ca4c449c3bd22f9a986c8bc73f43c4010a0d8d0c9",
+   "entries": 5
+  },
+  {
+   "hash": "703bc57690c18f468dbe75091d7496cc732dcabd5f52b5644b2c6dccc44f64b8",
+   "entries": 11
+  },
+  {
+   "hash": "fed73b31c0ae542547b055a185acfda013e1246d60361ad68a898830261a1bbb",
+   "entries": 6
+  },
+  {
+   "hash": "6d6e7c312a3b549dfc97dc4bbee093307f0402c2cff4d4b12e977bb3d52eece6",
+   "entries": 12
+  }
+ ],
+ "payment": "062e90a0cf8e688c9dbe9fd4b74b9efc9ce46e47d580bb376575323a7745c908",
+ "run": null
+}

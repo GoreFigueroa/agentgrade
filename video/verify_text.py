@@ -26,8 +26,13 @@ for n in ["16066", "18616", "134857", "50000", "236470", "991d00f1", "15889c", "
     assert n in LOG.replace(",", "") or n in LOG, n
 # The hook's eight rows are the grade run's eight rows, all passing.
 h = comp("hook")
-for mark, check in block(next(l for l in LOG.splitlines() if l.startswith("Rule 2 of"))):
-    assert mark == "✔" and check in h, check
+import re as _re
+cards = _re.findall(r'<span class="m">✔</span><span>([^<]+)</span></div><div class="r">([^<]+)</div></div><div class="n">0(\d) / 08', h)
+rows = block(next(l for l in LOG.splitlines() if l.startswith("Rule 2 of")))
+assert len(cards) == 8 == len(rows), (len(cards), len(rows))
+for (mark, check), (title, detail, n), i in zip(rows, cards, range(1, 9)):
+    assert mark == "✔" and check == title and int(n) == i, (check, title, n)
+    assert detail.replace(",", "") in LOG.replace(",", ""), detail
 # The clock's fees: 16,066 measured; the rest add the rent the contract test models (day 64 is the first refused).
 c = comp("clock")
 assert "FEE = { 0: 16066, 60: 16066, 61: 26719, 62: 34830, 63: 42941, 64: 51052, 65: 59163 }" in c

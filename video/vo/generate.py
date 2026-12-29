@@ -1,9 +1,11 @@
-"""agentgrade demo VO (v5, Dec 26). One narrator (Eric), one file per scene; ElevenLabs text-to-speech, previous/next text for continuity.
+"""agentgrade demo VO (v5, Dec 26). One narrator (Isabel, from Dec 28; Eric before), one file per scene; ElevenLabs text-to-speech, previous/next text for continuity.
 Run from video/: zsh -ic 'python3 -I vo/generate.py [scene ...]' (reads ELEVENLABS_API_KEY; never prints it).
 Text mirrors ../script.md; "x402" and "agentgrade" are spelled the way they should be spoken."""
 import json, os, sys, urllib.request
 H = os.path.dirname(os.path.abspath(__file__))
-ERIC = "cjVigY5qzO86Huf0OWal"
+ERIC = "cjVigY5qzO86Huf0OWal"  # v4-v5 narrator
+ISABEL = "rixsIpPlTphvsJd2mI03"
+VOICE = ISABEL
 ORDER = [
     ("hook", "Your agent's Stellar wallet passes every check today. By day sixty-five, it can't pay."),
     ("drain", "With a token rule and no policy, the agent can approve a spender, pay a stranger, or send the whole balance."),
@@ -24,7 +26,7 @@ for i, (slot, text) in enumerate(ORDER):
             "previous_text": ORDER[i - 1][1] if i else None,
             "next_text": ORDER[i + 1][1] if i + 1 < len(ORDER) else None}
     req = urllib.request.Request(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{ERIC}?output_format=mp3_44100_128",
+        f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128",
         data=json.dumps(body).encode(), headers={"xi-api-key": key, "Content-Type": "application/json"})
     out = os.path.join(H, "..", "assets", "vo", f"{slot}.mp3")
     try:

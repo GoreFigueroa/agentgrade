@@ -74,40 +74,40 @@
     tl.fromTo("#clk-fee", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.9);
     tl.fromTo("#clk-ceil", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 2.0);
     tl.fromTo("#clk-ceil-l", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3 }, 2.5);
-    // "…rent-free for sixty idle days": the counter runs to 60 and the fee doesn't move.
-    go(60, FEE[60], 3.0, 3.0, "power1.inOut");
+    // Beats follow the Isabel VO (vo/words.json). "…rent-free for sixty idle days": the counter runs to 60 and the fee doesn't move.
+    go(60, FEE[60], 2.4, 2.4, "power1.inOut");
     // "On day sixty-one, rent comes back."
-    go(61, FEE[61], 7.1, 0.35, "power2.out");
-    tl.to("#clk-day", { color: "#f5b454", duration: 0.3 }, 7.1);
-    tl.to("#clk-bar", { backgroundColor: "#f5b454", duration: 0.3 }, 7.1);
+    go(61, FEE[61], 6.45, 0.35, "power2.out");
+    tl.to("#clk-day", { color: "#f5b454", duration: 0.3 }, 6.45);
+    tl.to("#clk-bar", { backgroundColor: "#f5b454", duration: 0.3 }, 6.45);
     // "…By day sixty-five": one idle day at a time, the fee climbs past the ceiling.
-    [62, 63, 64, 65].forEach((d, i) => go(d, FEE[d], 8.4 + i * 0.5, 0.3, "power2.out"));
-    tl.to("#clk-day", { color: "#f87171", duration: 0.3 }, 9.4);
-    tl.to("#clk-bar", { backgroundColor: "#f87171", duration: 0.3 }, 9.4);
-    tl.fromTo("#clk-x", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 12.4);
+    [62, 63, 64, 65].forEach((d, i) => go(d, FEE[d], 7.5 + i * 0.5, 0.3, "power2.out"));
+    tl.to("#clk-day", { color: "#f87171", duration: 0.3 }, 8.5);
+    tl.to("#clk-bar", { backgroundColor: "#f87171", duration: 0.3 }, 8.5);
+    tl.fromTo("#clk-x", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 11.5);
     // "agentgrade gives you the date, and keep alive resets it."
-    tl.fromTo("#clk-g", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 15.4);
-    tl.fromTo("#clk-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 17.2);
-    tl.to("#clk-x", { opacity: 0, duration: 0.25 }, 17.6);
+    tl.fromTo("#clk-g", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 14.3);
+    tl.fromTo("#clk-k", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 16.05);
+    tl.to("#clk-x", { opacity: 0, duration: 0.25 }, 16.45);
     // Hard cut back to day 0: counting down would show days like 59 with day-64 fees.
-    go(0, FEE[0], 17.6, 0.02, "none");
-    tl.to("#clk-day", { color: "#3BD37A", duration: 0.02 }, 17.6);
-    tl.to("#clk-bar", { backgroundColor: "#3BD37A", duration: 0.02 }, 17.6);
+    go(0, FEE[0], 16.45, 0.02, "none");
+    tl.to("#clk-day", { color: "#3BD37A", duration: 0.02 }, 16.45);
+    tl.to("#clk-bar", { backgroundColor: "#3BD37A", duration: 0.02 }, 16.45);
     tl.to(["#clk-eb", "#clk-title", "#clk-dl", "#clk-day", "#clk-st", "#clk-chart", "#clk-g", "#clk-k", "#clk-c"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 19.75);
     // Status line: one message at a time.
     tl.fromTo("#clk-s0", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.5);
-    tl.set("#clk-s0", { opacity: 0 }, 6.0);
-    tl.fromTo("#clk-s1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.0);
-    tl.set("#clk-s1", { opacity: 0 }, 7.2);
-    tl.fromTo("#clk-s2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 7.2);
-    tl.set("#clk-s2", { opacity: 0 }, 8.4);
-    tl.fromTo("#clk-s3", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 8.4);
-    tl.set("#clk-s3", { opacity: 0 }, 9.6);
-    tl.fromTo("#clk-s4", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 9.6);
-    tl.set("#clk-s4", { opacity: 0 }, 13.9);
-    tl.fromTo("#clk-s5", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 13.9);
-    tl.set("#clk-s5", { opacity: 0 }, 17.6);
-    tl.fromTo("#clk-s6", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 17.6);
+    tl.set("#clk-s0", { opacity: 0 }, 4.8);
+    tl.fromTo("#clk-s1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 4.8);
+    tl.set("#clk-s1", { opacity: 0 }, 6.55);
+    tl.fromTo("#clk-s2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 6.55);
+    tl.set("#clk-s2", { opacity: 0 }, 7.5);
+    tl.fromTo("#clk-s3", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 7.5);
+    tl.set("#clk-s3", { opacity: 0 }, 8.7);
+    tl.fromTo("#clk-s4", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 8.7);
+    tl.set("#clk-s4", { opacity: 0 }, 13.0);
+    tl.fromTo("#clk-s5", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 13.0);
+    tl.set("#clk-s5", { opacity: 0 }, 16.45);
+    tl.fromTo("#clk-s6", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 16.45);
     window.__timelines["clock"] = tl;
   </script>
 </template>

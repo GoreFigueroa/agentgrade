@@ -2,6 +2,8 @@
 
 **Your agent's Stellar wallet passes every check today. Leave it idle, and by day 65 it can't pay.**
 
+![agentgrade title card: "Passes every check. Can't pay by day 65." Real testnet run, Dec 25, 2026](video/stills/hero.jpg)
+
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)
 **Live results, re-run on testnet every day: [gorefigueroa.github.io/agentgrade](https://gorefigueroa.github.io/agentgrade/)**  
 64 tests (TypeScript + Rust) · all 5 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
@@ -63,6 +65,11 @@ Details and options are in [How to run](#how-to-run).
 OpenZeppelin's smart account extends the lifetime of its stored entries when a payment reads them, and the payer of
 that payment is charged the rent. x402's facilitator refuses any payment whose fee is over 50,000 stroops by default.
 So rent decides whether an agent can pay:
+
+<p>
+  <img src="video/stills/clock-refused.jpg" width="49%" alt="Idle day 65: the payment's fee is 59,163 stroops, over x402's 50,000 ceiling, and x402 refuses it (day 64: 51,052). Rent after day 60 is modelled in the repo's tests.">
+  <img src="video/stills/clock-reset.jpg" width="49%" alt="After keep-alive the clock is back at day 0: the fee is 16,066 stroops and payments are rent-free for 60 days.">
+</p>
 
 | The same payment, no policy | Fee (stroops) | x402 at its default ceiling |
 |---|---|---|
@@ -195,6 +202,8 @@ for its account.
 The same agent key, on three rules of one new account, after `keepAlive`. Fees are the payment's resource fee in
 stroops. Full output: [`docs/demo-run-2026-12-25.txt`](docs/demo-run-2026-12-25.txt).
 
+![One agent key, three rules, eight checks, after keepAlive on testnet, Dec 25, 2026. No policy: 5 of 8, fee 16,066 stroops, drainable. OpenZeppelin spending_limit: 5 of 8, fee 134,857, x402 refuses it. payee-cap: 8 of 8, fee 18,616.](video/stills/grade.jpg)
+
 | Rule | approve | stranger | whole balance | x402, any fee | x402, default cap | Fee |
 |---|---|---|---|---|---|---|
 | Token rule, no policy | authorized ✖ | authorized ✖ | authorized ✖ | accepted ✔ | accepted ✔ | 16,066 |
@@ -270,6 +279,8 @@ x402 payment through `payee-cap` [`a5c52549…`](https://stellar.expert/explorer
   state grows keeps its fee above the ceiling.
 
 ## What's here
+
+![Under the hood: the agent's Ed25519 key signs for an OpenZeppelin smart account, whose context rule runs payee-cap before a token transfer to the payee. agentgrade signs as the agent and simulates on testnet, and asks the x402 facilitator to check the payment.](video/stills/under-the-hood.jpg)
 
 - `contracts/payee-cap`: the reference policy. Transfers only, to listed payees, with a per-payment cap and a rolling
   per-window cap. It emits no event when paying and overwrites one fixed-size entry.

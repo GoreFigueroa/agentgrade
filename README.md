@@ -169,10 +169,10 @@ jobs:
       - if: failure()
         run: npm run keep-alive -- $ACCOUNT --rule $RULE --payee $PAYEE
         env: { AGENT_SECRET: '${{ secrets.AGENT_SECRET }}' }
-    env: { ACCOUNT: C..., RULE: '2', PAYEE: G... }
+    env: { ACCOUNT: '${{ vars.AGENT_ACCOUNT }}', RULE: '${{ vars.AGENT_RULE }}', PAYEE: '${{ vars.AGENT_PAYEE }}' }
 ```
 
-The job fails on any failing check, not only the runway, and stays red after a successful reset; the next week's run
+Set `AGENT_ACCOUNT`, `AGENT_RULE` and `AGENT_PAYEE` as repository variables and `AGENT_SECRET` as a secret. The job fails on any failing check, not only the runway, and stays red after a successful reset; the next week's run
 is green again. The demo saves its throwaway agent key under `.agentgrade/` (ignored by git) and prints both commands
 for its account.
 

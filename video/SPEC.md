@@ -7,7 +7,7 @@ Motion and picture first; the voice is recorded after the cut is approved, then 
 ```text
 GOAL:    a developer leaves knowing that a "safe" agent wallet can still be unable to pay, and that one command checks both.
 OUTPUT:  HyperFrames 0.10.55, 1920x1080, 30 fps
-TIME:    79 s x 30 = 2370 frames (placeholder timing until the VO exists)
+TIME:    79 s x 30 = 2370 frames (scenes are timed to the recorded voiceover)
 LOOK:    ground #141517 with a dotted perspective floor (dots rgba(255,255,255,.12) 1.6 px every 48 px, rotateX 62deg,
          masked to the lower 55%) and a 55% vignette; the ground never cuts between scenes.
          ink #f4f4f5, soft #b4b4bc, dim #9a9aa4, pass #3BD37A (only on passing checks and the one success per scene),

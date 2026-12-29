@@ -2,7 +2,9 @@
 
 **Your agent's Stellar wallet passes every check today. Leave it idle, and by day 65 it can't pay.**
 
-![agentgrade title card: "Passes every check. Can't pay by day 65." Real testnet run, Dec 25, 2026](video/stills/hero.jpg)
+[![agentgrade title card: "Passes every check. Can't pay by day 65." Real testnet run, Dec 25, 2026. Click to watch the demo video.](video/stills/hero.jpg)](https://youtu.be/2Z-QgGpOwgA)
+
+**▶ [Watch the 97-second demo video](https://youtu.be/2Z-QgGpOwgA)**
 
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)
 **Live results, re-run on testnet every day: [gorefigueroa.github.io/agentgrade](https://gorefigueroa.github.io/agentgrade/)**  

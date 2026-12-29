@@ -8,3 +8,6 @@ Copyright (c) OpenZeppelin, licensed under the MIT License.
 
 site/fonts/ holds the Geist and Geist Mono fonts (https://github.com/vercel/geist-font), Copyright 2026 The Geist
 Project Authors, licensed under the SIL Open Font License 1.1 (site/fonts/OFL.txt).
+
+site/vendor/stellar-sdk.min.js is the browser build of @stellar/stellar-sdk 17.5.0 (https://github.com/stellar/js-stellar-sdk),
+Copyright Stellar Development Foundation, licensed under the Apache License 2.0.

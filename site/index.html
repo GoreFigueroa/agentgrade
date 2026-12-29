@@ -161,6 +161,22 @@
   .field button:hover { background: rgba(255, 255, 255, .06); }
   .exit { display: grid; gap: 8px; font-size: 13.5px; color: var(--soft); } .exit code { font-size: 12px; color: var(--ink); margin-right: 10px; }
 
+
+  /* check any account */
+  .form { display: grid; grid-template-columns: 2fr .6fr 2fr auto; gap: 10px; padding: 18px 20px; border-bottom: 1px solid var(--line); align-items: end; }
+  .form label { display: grid; gap: 6px; font: 500 11px var(--mono); letter-spacing: .06em; color: var(--dim); text-transform: uppercase; }
+  .form input { height: 38px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line2); background: var(--card2); color: var(--ink); font: 400 13px var(--mono); min-width: 0; }
+  .form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .form .btn { height: 38px; min-height: 38px; }
+  .try { padding: 10px 20px 0; font-size: 13px; color: var(--dim); } .try button { background: none; border: 0; padding: 0; color: var(--soft); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .out { list-style: none; margin: 0; padding: 6px 0; min-height: 120px; }
+  .out li { display: grid; grid-template-columns: 22px 240px 1fr; gap: 12px; padding: 13px 20px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .out li:last-child { border-bottom: 0; }
+  .out .s { font-weight: 500; } .out .pass .s { color: var(--accent); } .out .fail .s { color: var(--bad); } .out .inconclusive .s { color: var(--soft); }
+  .out .t { color: var(--soft); } .out .d { font: 500 12px/1.5 var(--mono); color: var(--dim); }
+  .out .msg { display: block; padding: 18px 20px; color: var(--dim); font-size: 14px; }
+  .out .msg.err { color: var(--bad); }
+  @media (max-width: 1020px) { .form { grid-template-columns: 1fr 1fr; } .out li { grid-template-columns: 22px 1fr; } .out .d { grid-column: 2; } }
   .close { border-top: 1px solid var(--line); padding-top: clamp(5rem, 14vh, 9rem); padding-bottom: clamp(5rem, 14vh, 9rem); }
   .close h2 { font-size: clamp(2.4rem, 1.3rem + 3.6vw, 4rem); max-width: 18ch; margin: 0; }
   .close h2 span { display: block; color: var(--accent); }
@@ -200,7 +216,7 @@
       agentgrade
     </a>
     <nav class="navlinks" aria-label="Chapters">
-      <a href="#graded">Graded live</a><a href="#clock">The clock</a><a href="#chain">On chain</a><a href="#ci">In CI</a>
+      <a href="#graded">Graded live</a><a href="#check">Check yours</a><a href="#clock">The clock</a><a href="#chain">On chain</a><a href="#ci">In CI</a>
     </nav>
     <a class="btn btn-ghost" href="https://github.com/GoreFigueroa/agentgrade">GitHub</a>
   </div>
@@ -262,9 +278,37 @@
       </ul></div>
     </section>
 
+
+    <section class="chap" id="check" aria-labelledby="check-title">
+      <div class="chap-head pad">
+        <div><div class="eyebrow"><span>02</span>No key needed</div><h2 id="check-title">Check any agent's account, right here.</h2></div>
+        <div class="claim"><p>Paste an OpenZeppelin smart account on testnet and the agent's rule. Your browser reads the chain directly: when the
+          rule expires, the date its payments start paying rent, and its policies, recognised by their code. It's the same read as
+          <code>npm run grade -- --readonly</code>, which matched the full grade on 16 of 16 rules.</p>
+          <a class="more" href="https://github.com/GoreFigueroa/agentgrade#without-the-agents-key">How it reads without the key <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="figure">
+        <figure class="win" style="margin:0">
+          <div class="win-bar"><span>agentgrade, read-only</span><span class="mono" id="ck-meta">Stellar testnet · no key · nothing is sent</span></div>
+          <form class="form" id="ck" autocomplete="off">
+            <label>Smart account<input id="ck-account" required pattern="C[A-Z2-7]{55}" placeholder="C… (56 characters)" spellcheck="false"></label>
+            <label>Rule<input id="ck-rule" required inputmode="numeric" pattern="[0-9]+" value="2"></label>
+            <label>Payee (optional)<input id="ck-payee" pattern="[GC][A-Z2-7]{55}" placeholder="G… or C…" spellcheck="false"></label>
+            <button class="btn btn-light" type="submit" id="ck-go">Check</button>
+          </form>
+          <p class="try">No account handy? <button type="button" id="ck-demo">Use one this page's daily run created</button>.</p>
+          <ul class="out" id="ck-out" aria-live="polite"><li><span class="msg">Results appear here. The page reads testnet's public RPC; it never asks for a key.</span></li></ul>
+        </figure>
+      </div>
+      <div class="sources pad"><span>In the repo</span><ul>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/site/check.js">The page's reader, site/check.js <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/src/readonly.ts">The CLI's, src/readonly.ts <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+      </ul></div>
+    </section>
+
     <section class="chap" id="clock" aria-labelledby="clock-title">
       <div class="chap-head pad">
-        <div><div class="eyebrow"><span>02</span>Then it sits idle</div><h2 id="clock-title">Rent is a clock. agentgrade tells you the date.</h2></div>
+        <div><div class="eyebrow"><span>03</span>Then it sits idle</div><h2 id="clock-title">Rent is a clock. agentgrade tells you the date.</h2></div>
         <div class="claim"><p>OpenZeppelin's account tops up its entries when a payment reads them, and the payer is charged the rent. x402
           refuses any payment whose fee is over 50,000 stroops by default. <code>keep-alive</code> pays rent 90 days ahead and resets the clock.</p>
           <a class="more" href="https://github.com/GoreFigueroa/agentgrade#the-clock">How the rent is measured <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -294,7 +338,7 @@
 
     <section class="chap" id="chain" aria-labelledby="chain-title">
       <div class="chap-head pad">
-        <div><div class="eyebrow"><span>03</span>Nothing mocked</div><h2 id="chain-title">Every line of this run is a transaction.</h2></div>
+        <div><div class="eyebrow"><span>04</span>Nothing mocked</div><h2 id="chain-title">Every line of this run is a transaction.</h2></div>
         <div class="claim"><p>The run deploys its own smart account, pays its rent ahead and settles a real payment through the unmodified x402
           facilitator. GitHub Actions repeats it every day; if testnet fails, this page keeps the last good run and says how old it is.</p>
           <a class="more" href="latest.json">This run as JSON <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -313,7 +357,7 @@
 
     <section class="chap" id="ci" aria-labelledby="ci-title">
       <div class="chap-head pad">
-        <div><div class="eyebrow"><span>04</span>In your CI</div><h2 id="ci-title">Grade it every week, before your agent finds out.</h2></div>
+        <div><div class="eyebrow"><span>05</span>In your CI</div><h2 id="ci-title">Grade it every week, before your agent finds out.</h2></div>
         <div class="claim"><p>Add the repo as a GitHub Action and point it at your agent's rule. It fails on any failing check, and two weeks before rent starts
           with <code>--min-runway 14</code>; <code>keep-alive</code> resets the clock. Exit 0 passes, 1 fails a check, 2 is bad input, 3 is not a grade.</p>
           <a class="more" href="https://github.com/GoreFigueroa/agentgrade#how-to-run">How to run <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -496,6 +540,7 @@
     const when = new Date(r.ranAt), age = (Date.now() - when) / 864e5, stamp = when.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
     document.getElementById('live-text').textContent = `Live on Stellar ${r.network} · ${stamp}${age > 3 ? ` · ${Math.floor(age)} days ago` : ''}`;
     if (age > 3) document.getElementById('live').classList.add('stale');
+    window.__latest = r;
     document.getElementById('term-meta').textContent = `${r.symbol} · ${stamp}`;
     document.getElementById('matrix-meta').textContent = `${r.symbol} · ${stamp}`;
     document.getElementById('chain-meta').innerHTML = r.run ? `<a href="${esc(r.run)}">GitHub Actions run ↗</a>` : 'run by hand';
@@ -516,6 +561,36 @@
     document.getElementById('live-text').textContent = `Couldn't load the latest run (${e.message})`;
     document.getElementById('live').classList.add('stale');
   });
+
+
+  /* check any account: the keyless grade, in the browser */
+  (function check() {
+    const $ = (id) => document.getElementById(id);
+    const out = $('ck-out'), go = $('ck-go');
+    let sdk;
+    const loadSdk = () => sdk || (sdk = new Promise((ok, no) => {
+      const s = document.createElement('script'); s.src = 'vendor/stellar-sdk.min.js';
+      s.onload = () => ok(window.StellarSdk); s.onerror = () => no(new Error("couldn't load the Stellar SDK")); document.head.appendChild(s);
+    }));
+    $('ck-demo').onclick = () => {
+      if (!window.__latest?.account) return;
+      $('ck-account').value = window.__latest.account; $('ck-rule').value = '2'; $('ck-payee').value = '';
+      $('ck').requestSubmit();
+    };
+    $('ck').onsubmit = async (e) => {
+      e.preventDefault();
+      go.disabled = true; go.textContent = 'Reading…';
+      out.innerHTML = '<li><span class="msg">Reading the account, its rule and every contract the rule names…</span></li>';
+      try {
+        const [S, m] = await Promise.all([loadSdk(), import('./check.js')]);
+        const r = await m.gradeReadonly(S, 'https://soroban-testnet.stellar.org', { account: $('ck-account').value.trim(), rule: Number($('ck-rule').value), payee: $('ck-payee').value.trim() || null });
+        out.innerHTML = m.verdicts(r, 7).map((v) => `<li class="${v.status}"><span class="s" aria-label="${said[v.status]}">${mark[v.status]}</span><span class="t">${esc(v.title)}</span><span class="d">${esc(v.detail)}</span></li>`).join('');
+        $('ck-meta').textContent = `read ${r.entries} ledger entries at ledger ${r.latestLedger.toLocaleString('en-US')}`;
+      } catch (err) {
+        out.innerHTML = `<li><span class="msg err">${esc(err.message)}</span></li>`;
+      } finally { go.disabled = false; go.textContent = 'Check'; }
+    };
+  })();
 
   const copy = document.getElementById('copy');
   if (navigator.clipboard) {

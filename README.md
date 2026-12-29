@@ -8,7 +8,7 @@
 
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)
 **Live results, re-run on testnet every day: [gorefigueroa.github.io/agentgrade](https://gorefigueroa.github.io/agentgrade/)**  
-76 tests (TypeScript + Rust) · all 5 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+78 tests (TypeScript + Rust) · all 5 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 _Day 0 and day 60 are measured on testnet; days 61–65 are modelled from the live fee settings, and a test checks that the
 refusal day stays at 64–65 with rent 20% lower or 25% higher. See [The clock](#the-clock)._
@@ -145,7 +145,8 @@ npm run grade -- <account C...> --rule <id> --payee <address> --readonly [--min-
 ```
 
 For anyone who can see an account but doesn't hold its agent key: a wallet's support team, an auditor, the payee.
-It reads the chain only and reports four things:
+It reads the chain only, and the [live page](https://gorefigueroa.github.io/agentgrade/#check) runs the same read in your
+browser. It reports four things:
 
 - **When the rule expires.**
 - **The rent clock:** the date the payment starts paying rent again. It reads the lifetime of every entry a payment
@@ -318,7 +319,9 @@ x402 payment through `payee-cap` [`a5c52549…`](https://stellar.expert/explorer
   (`scripts/check-wasm.sh`).
 - `src/`: the grader, the account signer, `keepAlive`, and the deploy-if-missing step.
 - `docs/`: the demo logs the numbers above come from.
-- `site/`: the live page. `.github/workflows/site.yml` runs `npm run demo -- --report site/latest.json` every day and
+- `site/`: the live page, including a box that runs the keyless grade in the browser against testnet
+  (`site/check.js`, the same reads as `src/readonly.ts`; `test/site.test.ts` keeps their verdicts and policy hashes
+  equal). `.github/workflows/site.yml` runs `npm run demo -- --report site/latest.json` every day and
   publishes it with GitHub Pages; if testnet fails, the page keeps the last good run and shows its date.
 
 ## What's mocked

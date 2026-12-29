@@ -1,0 +1,64 @@
+name: agentgrade
+description: Grade an agent's rule on a Stellar smart account, and fail before rent stops its x402 payments.
+author: GoreFigueroa
+branding:
+  icon: clock
+  color: green
+
+inputs:
+  account:
+    description: The OpenZeppelin smart account (C… address).
+    required: true
+  rule:
+    description: The agent's context rule id.
+    required: true
+  payee:
+    description: An address the agent may pay.
+    required: true
+  min-runway:
+    description: The fewest rent-free idle days that pass.
+    default: '14'
+  agent-secret:
+    description: >-
+      The agent key's S… secret (testnet), from a repository secret. Leave it empty to grade without it: the rent clock,
+      the rule's expiry and its policies, but not the drain and x402 checks.
+    default: ''
+  keep-alive:
+    description: When the grade fails, pay the entries' rent 90 days ahead (needs agent-secret). The run still fails.
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: ${{ github.action_path }}/.nvmrc
+    - name: Install agentgrade
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --no-audit --no-fund
+    - name: Grade
+      id: grade
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        AGENT_SECRET: ${{ inputs.agent-secret }}
+        ACCOUNT: ${{ inputs.account }}
+        RULE: ${{ inputs.rule }}
+        PAYEE: ${{ inputs.payee }}
+        MIN_RUNWAY: ${{ inputs.min-runway }}
+      # Inputs reach the command as environment variables, never spliced into the script.
+      run: |
+        mode=()
+        if [ -z "$AGENT_SECRET" ]; then mode=(--readonly); unset AGENT_SECRET; fi
+        npm run --silent grade -- "$ACCOUNT" --rule "$RULE" --payee "$PAYEE" --min-runway "$MIN_RUNWAY" "${mode[@]}"
+    - name: Reset the clock
+      if: failure() && steps.grade.outcome == 'failure' && inputs.keep-alive == 'true' && inputs.agent-secret != ''
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        AGENT_SECRET: ${{ inputs.agent-secret }}
+        ACCOUNT: ${{ inputs.account }}
+        RULE: ${{ inputs.rule }}
+        PAYEE: ${{ inputs.payee }}
+      run: npm run --silent keep-alive -- "$ACCOUNT" --rule "$RULE" --payee "$PAYEE"

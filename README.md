@@ -171,7 +171,8 @@ learn which entries the payment touches.
 
 ### In CI
 
-A weekly job that fails two weeks before the agent's payments start paying rent, and resets the clock when it does:
+A weekly job that fails two weeks before the agent's payments start paying rent, and resets the clock when it does.
+The repo is a GitHub Action:
 
 ```yaml
 on:
@@ -180,22 +181,22 @@ jobs:
   agent-wallet:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with: { repository: GoreFigueroa/agentgrade }
-      - uses: actions/setup-node@v4
-        with: { node-version-file: .nvmrc }
-      - run: npm ci
-      - run: npm run grade -- $ACCOUNT --rule $RULE --payee $PAYEE --min-runway 14
-        env: { AGENT_SECRET: '${{ secrets.AGENT_SECRET }}' }
-      - if: failure()
-        run: npm run keep-alive -- $ACCOUNT --rule $RULE --payee $PAYEE
-        env: { AGENT_SECRET: '${{ secrets.AGENT_SECRET }}' }
-    env: { ACCOUNT: '${{ vars.AGENT_ACCOUNT }}', RULE: '${{ vars.AGENT_RULE }}', PAYEE: '${{ vars.AGENT_PAYEE }}' }
+      - uses: GoreFigueroa/agentgrade@main
+        with:
+          account: ${{ vars.AGENT_ACCOUNT }}
+          rule: ${{ vars.AGENT_RULE }}
+          payee: ${{ vars.AGENT_PAYEE }}
+          min-runway: '14'
+          agent-secret: ${{ secrets.AGENT_SECRET }}   # leave out to grade without the key
+          keep-alive: 'true'                          # on failure, pay the rent 90 days ahead
 ```
 
-Set `AGENT_ACCOUNT`, `AGENT_RULE` and `AGENT_PAYEE` as repository variables and `AGENT_SECRET` as a secret. The job fails on any failing check, not only the runway, and stays red after a successful reset; the next week's run
-is green again. The demo saves its throwaway agent key under `.agentgrade/` (ignored by git) and prints both commands
-for its account.
+- **Inputs:** set `AGENT_ACCOUNT`, `AGENT_RULE` and `AGENT_PAYEE` as repository variables and `AGENT_SECRET` as a secret.
+  The inputs reach the grader as environment variables, never spliced into a shell command.
+- **Without `agent-secret`:** the job runs `--readonly`: the rent clock, the rule's expiry and its policies.
+- **Failing:** the job fails on any failing check, not only the runway, and stays red after a successful reset; the
+  next week's run is green again. `.github/workflows/action-test.yml` runs the action on every push.
+- The demo saves its throwaway agent key under `.agentgrade/` (ignored by git) and prints both commands for its account.
 
 ### Tests and contracts
 

@@ -1,0 +1,26 @@
+# Runs the repo's own GitHub Action the way a user would, without a key, on an account the Dec 28 demo created on
+# testnet (its payments stay rent-free until Feb 27, 2027). A testnet reset removes the account; rerun the demo and
+# put its account here.
+name: action
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['action.yml', 'src/**', '.github/workflows/action-test.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  readonly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          account: CBSZHK2TG2ROKVBHFXMH5X3YA52KBDZONLORHCMOOKYPX7I3BIH4H65R
+          rule: '2'
+          payee: GCTQEC2BMABYGGO2LLGQJ25WIPH32YQJIFK5K55KTESEYCSSGXNXBTUZ
+          min-runway: '7'

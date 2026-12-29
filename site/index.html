@@ -314,7 +314,7 @@
     <section class="chap" id="ci" aria-labelledby="ci-title">
       <div class="chap-head pad">
         <div><div class="eyebrow"><span>04</span>In your CI</div><h2 id="ci-title">Grade it every week, before your agent finds out.</h2></div>
-        <div class="claim"><p>Point <code>npm run grade</code> at your agent's rule. It fails on any failing check, and two weeks before rent starts
+        <div class="claim"><p>Add the repo as a GitHub Action and point it at your agent's rule. It fails on any failing check, and two weeks before rent starts
           with <code>--min-runway 14</code>; <code>keep-alive</code> resets the clock. Exit 0 passes, 1 fails a check, 2 is bad input, 3 is not a grade.</p>
           <a class="more" href="https://github.com/GoreFigueroa/agentgrade#how-to-run">How to run <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
@@ -418,12 +418,14 @@
     const L = [
       [['on', 'key'], ':'], ['  ', ['schedule', 'key'], ': [{ ', ['cron', 'key'], ': ', ["'0 9 * * 1'", 'str'], ' }]'],
       [['jobs', 'key'], ':'], ['  ', ['agent-wallet', 'key'], ':'], ['    ', ['runs-on', 'key'], ': ubuntu-latest'], ['    ', ['steps', 'key'], ':'],
-      ['      - ', ['uses', 'key'], ': actions/checkout@v4'], ['        ', ['with', 'key'], ': { ', ['repository', 'key'], ': GoreFigueroa/agentgrade }'],
-      ['      - ', ['uses', 'key'], ': actions/setup-node@v4'], ['      - ', ['run', 'key'], ': npm ci'],
-      ['      - ', ['run', 'key'], ': ', ['npm run grade', 'kw'], ' -- $ACCOUNT --rule $RULE --payee $PAYEE ', ['--min-runway 14', 'kw']],
-      ['        ', ['env', 'key'], ': { ', ['AGENT_SECRET', 'key'], ': ', ["'${{ secrets.AGENT_SECRET }}'", 'str'], ' }'],
-      ['      - ', ['if', 'key'], ': failure()', ['   # reset the clock', 'mute']],
-      ['        ', ['run', 'key'], ': ', ['npm run keep-alive', 'kw'], ' -- $ACCOUNT --rule $RULE --payee $PAYEE'],
+      ['      - ', ['uses', 'key'], ': ', ['GoreFigueroa/agentgrade@main', 'kw']],
+      ['        ', ['with', 'key'], ':'],
+      ['          ', ['account', 'key'], ': ', ['${{ vars.AGENT_ACCOUNT }}', 'str']],
+      ['          ', ['rule', 'key'], ': ', ['${{ vars.AGENT_RULE }}', 'str']],
+      ['          ', ['payee', 'key'], ': ', ['${{ vars.AGENT_PAYEE }}', 'str']],
+      ['          ', ['min-runway', 'key'], ': ', ["'14'", 'str']],
+      ['          ', ['agent-secret', 'key'], ': ', ['${{ secrets.AGENT_SECRET }}', 'str'], ['  # optional', 'mute']],
+      ['          ', ['keep-alive', 'key'], ': ', ["'true'", 'str'], ['  # reset the clock on failure', 'mute']],
     ];
     document.getElementById('yaml').innerHTML = L.map((line, i) => `<code><span class="n">${i + 1}</span><span>${line.map((t) => typeof t === 'string' ? esc(t) : `<span class="${t[1]}">${esc(t[0])}</span>`).join('')}</span></code>`).join('');
   })();

@@ -15,7 +15,7 @@ test('parses an account, a rule and a payee, with the agent key from the environ
   assert.equal(t.account, account);
   assert.equal(t.rule, 3);
   assert.equal(t.payee, payee);
-  assert.equal(t.agent.publicKey(), agent.publicKey());
+  assert.equal(t.agent?.publicKey(), agent.publicKey());
   assert.equal(t.amount, 1_000_000n);
   assert.equal(t.token, undefined);
   assert.equal(t.minRunwayDays, 7);

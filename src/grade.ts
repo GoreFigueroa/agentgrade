@@ -52,9 +52,13 @@ const TOP_UP_BELOW_DAYS = 29;
  * Whole days before any entry the payment touches drops under OpenZeppelin's top-up threshold. Conservative: entries
  * the account doesn't top up only cost rent once they are archived, later than this.
  */
-export async function runway(sim: rpc.Api.SimulateTransactionSuccessResponse) {
-  const keys = [...sim.transactionData.getReadOnly(), ...sim.transactionData.getReadWrite()];
-  const { entries, latestLedger } = await server.getLedgerEntries(...keys);
+export const runway = (sim: rpc.Api.SimulateTransactionSuccessResponse) =>
+  runwayOf([...sim.transactionData.getReadOnly(), ...sim.transactionData.getReadWrite()]);
+
+/** The same, for a set of ledger keys found another way (entries that don't exist yet are skipped). */
+export async function runwayOf(keys: xdr.LedgerKey[]) {
+  const unique = [...new Map(keys.map((k) => [k.toXDR('base64'), k])).values()]; // the RPC refuses a repeated key
+  const { entries, latestLedger } = await server.getLedgerEntries(...unique);
   const left = entries.flatMap((e) => (e.liveUntilLedgerSeq === undefined ? [] : [(e.liveUntilLedgerSeq - latestLedger) / DAY]));
   if (left.length === 0) return null;
   return Math.max(0, Math.floor(Math.min(...left) - TOP_UP_BELOW_DAYS));

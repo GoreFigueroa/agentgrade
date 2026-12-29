@@ -9,7 +9,10 @@ export interface GradeTarget {
   token: string | undefined;
   /** A payment the agent should be allowed to make, in the token's smallest unit. */
   amount: bigint;
-  agent: Keypair;
+  /** The agent's key; absent with --readonly. */
+  agent: Keypair | undefined;
+  /** Grade without the agent's key: only what reading the chain can show. */
+  readonly: boolean;
   /** The fewest rent-free idle days that pass. */
   minRunwayDays: number;
 }
@@ -20,13 +23,16 @@ const U32_MAX = 4_294_967_295;
 
 const isAddress = (a: string) => StrKey.isValidEd25519PublicKey(a) || StrKey.isValidContract(a) || StrKey.isValidMed25519PublicKey(a);
 
-/** `<account> --rule N --payee ADDR [--token C…] [--amount N] [--min-runway DAYS]`; the agent's key comes only from AGENT_SECRET. */
+/**
+ * `<account> --rule N --payee ADDR [--token C…] [--amount N] [--min-runway DAYS] [--readonly]`; the agent's key comes only
+ * from AGENT_SECRET, and --readonly grades without it.
+ */
 export function parseGradeArgs(args: string[], env: Record<string, string | undefined>): GradeTarget {
   let parsed;
   try {
     parsed = parseArgs({
       args, allowPositionals: true, strict: true,
-      options: { rule: { type: 'string' }, payee: { type: 'string' }, token: { type: 'string' }, amount: { type: 'string' }, 'min-runway': { type: 'string' } },
+      options: { rule: { type: 'string' }, payee: { type: 'string' }, token: { type: 'string' }, amount: { type: 'string' }, 'min-runway': { type: 'string' }, readonly: { type: 'boolean' } },
     });
   } catch (e) {
     throw new UsageError((e as Error).message);
@@ -41,11 +47,13 @@ export function parseGradeArgs(args: string[], env: Record<string, string | unde
   if (values.amount !== undefined && !/^[1-9]\d*$/.test(values.amount)) fail('amount: give a positive whole number in the token\'s smallest unit');
   const minRunway = values['min-runway'] ?? '7';
   if (!/^\d+$/.test(minRunway)) fail('min-runway: give whole days (--min-runway 14)');
+  const readonly = values.readonly === true;
   const secret = env.AGENT_SECRET;
-  if (!secret || !StrKey.isValidEd25519SecretSeed(secret)) fail('AGENT_SECRET: set it to the agent key\'s S… secret (testnet only)');
+  if (!readonly && (!secret || !StrKey.isValidEd25519SecretSeed(secret))) fail('AGENT_SECRET: set it to the agent key\'s S… secret (testnet only), or grade without it with --readonly');
   return {
     account: account!, rule: Number(values.rule), payee: values.payee!, token: values.token,
-    amount: BigInt(values.amount ?? 1_000_000), agent: Keypair.fromSecret(secret!), minRunwayDays: Number(minRunway),
+    amount: BigInt(values.amount ?? 1_000_000), agent: readonly ? undefined : Keypair.fromSecret(secret!), readonly,
+    minRunwayDays: Number(minRunway),
   };
 }
 
@@ -53,6 +61,8 @@ export function parseGradeArgs(args: string[], env: Record<string, string | unde
 export interface RuleView {
   context_type: unknown[];
   signers: unknown[][];
+  /** The policy contracts every call through this rule must pass. */
+  policies?: string[];
   valid_until?: number | null;
 }
 

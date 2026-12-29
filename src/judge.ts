@@ -35,7 +35,7 @@ const firstLine = (s: string) => s.split('\n')[0] ?? '';
 const date = (from: Date, days: number) =>
   new Date(from.getTime() + days * 86_400_000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-function idleRunway(days: number | null, min: number, today: Date): Result {
+export function idleRunway(days: number | null, min: number, today: Date): Result {
   const r = { id: 'idle-runway', title: 'No rent top-ups while idle' };
   if (days === null) return { ...r, status: 'inconclusive', detail: 'not measured: the payment fails' };
   if (days === 0) return { ...r, status: 'fail', detail: 'payments pay rent now; run keep-alive' };

@@ -8,7 +8,7 @@
 
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)
 **Live results, re-run on testnet every day: [gorefigueroa.github.io/agentgrade](https://gorefigueroa.github.io/agentgrade/)**  
-64 tests (TypeScript + Rust) · all 5 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+70 tests (TypeScript + Rust) · all 5 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 _Day 0 and day 60 are measured on testnet; days 61–65 are modelled from the live fee settings, and a test checks that the
 refusal day stays at 64–65 with rent 20% lower or 25% higher. See [The clock](#the-clock)._
@@ -137,6 +137,27 @@ AGENT_SECRET=S... npm run grade -- <account C...> --rule <id> --payee <address> 
 - **Exit code:** 0 when every check passes, 1 when any check fails, 2 on bad input, 3 when the run stops on an error (testnet, the RPC or a bug), which is not a grade.
 - **The agent key:** the grader signs as the agent, so it needs the agent's secret key. It reads it only from
   `AGENT_SECRET`, never from a flag, which would end up in shell history.
+
+### Without the agent's key
+
+```sh
+npm run grade -- <account C...> --rule <id> --payee <address> --readonly [--min-runway <days>]
+```
+
+For anyone who can see an account but doesn't hold its agent key: a wallet's support team, an auditor, the payee.
+It reads the chain only and reports four things:
+
+- **When the rule expires.**
+- **The rent clock:** the date the payment starts paying rent again. It reads the lifetime of every entry a payment
+  through the rule touches: the token's entries, the rule, its signers, the account's, verifiers' and policies' code
+  and instances, and each policy's state for this rule. On 16 rules across 4 testnet accounts, new and kept alive, it
+  gave the same date as the full grade with the key.
+- **Its policies, identified by their code:** a policy byte-identical to OpenZeppelin's `spending_limit` or
+  `recipient_guard`, or to `payee-cap`, carries the verdict it got live in this repo. A rule with no policy fails:
+  the agent's key can empty the account. Any other policy is reported as not graded here.
+- **What it can't check:** the drain and x402 checks sign as the agent, so they need `AGENT_SECRET`.
+
+A policy that keeps its per-rule state under a key shape this repo hasn't seen isn't counted in the rent clock.
 
 ### Reset the clock
 
@@ -317,8 +338,8 @@ run the unmodified `@x402/stellar` facilitator in-process. What isn't live:
   spent budget comes back up to 1/8 of a window later than an exact rolling window would allow.
 - The x402 facilitator runs inside the grader, with its default settings. A hosted facilitator configured with a
   higher fee ceiling would accept payments this grades as refused at the default cap.
-- Grading by address needs the agent's secret key and supports only External Ed25519 signers. Grading without the
-  key (copying the account's state into a local test environment) isn't built.
+- The full eight-check grade needs the agent's secret key and supports only External Ed25519 signers. Without the
+  key, `--readonly` reads the rent clock, the expiry and the policies, but can't run the drain or x402 checks.
 - `recipient_guard` comes from a release candidate pinned by commit, not a crates.io release.
 - `payee-cap` doesn't extend its own entries' lifetime; `keep-alive` does, as it extends every entry a payment
   touches.

@@ -7,6 +7,7 @@ import { grade, read, runway, simulatePayment, type Subject, x402 } from './grad
 import { agentSigner, type GradeTarget, parseGradeArgs, type RuleView, UsageError } from './target.ts';
 import type { Result } from './judge.ts';
 import { parseDemoArgs, Recorder } from './report.ts';
+import { gradeReadonly } from './readonly.ts';
 
 const UNIT = 10_000_000n; // XLM and testnet USDC both have 7 decimals
 const explorer = (kind: 'tx' | 'contract', id: string) => `https://stellar.expert/explorer/testnet/${kind}/${id}`;
@@ -149,6 +150,7 @@ async function subjectOf(t: GradeTarget) {
     // 3000 is ContextRuleNotFound in OpenZeppelin's stellar-accounts.
     throw e.message.includes('Error(Contract, #3000)') ? new UsageError(`rule: ${t.account} has no context rule ${t.rule}`) : e;
   });
+  if (!t.agent) throw new UsageError('this needs the agent key: set AGENT_SECRET');
   const { verifier, token } = agentSigner(rule, t.agent, t.token);
   const subject: Subject = { agent: { account: t.account, rule: t.rule, verifier, key: t.agent }, token, payee: t.payee, amount: t.amount };
   return { subject, payer };
@@ -157,6 +159,14 @@ async function subjectOf(t: GradeTarget) {
 /** Grade one agent rule of any OpenZeppelin smart account on testnet, by simulation only. */
 async function gradeByAddress(args: string[]) {
   const t = parseGradeArgs(args, process.env);
+  if (t.readonly) {
+    const payer = Keypair.random();
+    await fund(payer); // the simulations' source; it pays nothing
+    const results = await gradeReadonly(t, payer.publicKey());
+    print(`Rule ${t.rule} of ${t.account}, read without the agent's key`, results);
+    if (results.some((r) => r.status === 'fail')) process.exitCode = 1;
+    return;
+  }
   const { subject, payer } = await subjectOf(t); // the payer pays nothing here: it is only the simulation's source
   const results = await grade(subject, payer, t.minRunwayDays);
   print(`Rule ${t.rule} of ${t.account}, paying ${t.payee} with ${subject.token}`, results);
@@ -188,6 +198,7 @@ async function keepAliveByAddress(args: string[]) {
 const usage = `usage:
   npm run demo [-- --usdc] [--report <file.json>]
   AGENT_SECRET=S... npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>] [--min-runway <days>]
+  npm run grade -- <account C...> --rule <id> --payee <address> --readonly [--min-runway <days>]   (no key: rent clock, expiry, policies)
   AGENT_SECRET=S... npm run keep-alive -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>]
 exit codes: 0 every check passed, 1 a check failed, 2 bad input, 3 the run stopped on an error (not a grade)`;
 

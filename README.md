@@ -106,9 +106,10 @@ report: [`report/STATE_OF_AGENT_WALLETS.md`](report/STATE_OF_AGENT_WALLETS.md). 
 - **[18,022 live accounts](report/census.json) have a rule besides their first.** Of those [24,341 extra rules](report/census-rules.csv),
   78.3% never expire, 18.7% have no policy and 4,062 have neither.
 - **Graded on the fork with one throwaway key, on a seeded random sample (not every account):** of
-  [121 sampled rules scoped to one token](report/census.json), 50 (41.3%, 95% CI 32.9–50.2%) let it pay an address no rule
-  names and 14 (11.6%, 95% CI 7.0–18.5%) let it send the whole balance. 44 of the 50 that paid emitted a policy event, so
-  x402 would refuse them. Some full-power keys may be second devices or recovery keys rather than agents.
+  [1,062 sampled rules scoped to one token](report/census.json), 453 (42.7%, 95% CI 39.7–45.7%) let it pay an address no
+  rule names and 123 (11.6%, 95% CI 9.8–13.6%) let it send the whole balance. 388 of the 453 that paid emitted a policy
+  event, so x402 would refuse them. (A first sample of 121 such rules gave 41.3% and 11.6%; it is
+  [kept as history](report/STATE_OF_AGENT_WALLETS.md#graded-on-a-fork-without-keys), not pooled.) Some full-power keys may be second devices or recovery keys rather than agents.
 - **The rent clock:** on [94.6% of rules](report/census.json) the next payment pays a rent top-up or must restore an
   archived entry first.
 

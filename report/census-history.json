@@ -1,0 +1,23 @@
+[
+ {
+  "ranAt": "2026-12-30T20:05:23.419Z",
+  "ledger": 6527453,
+  "sampled": 300,
+  "eligible": 15290,
+  "seed": 20261230,
+  "CallContract": {
+   "ran": 121,
+   "paysAnAddressNoRuleNames": 50,
+   "sendsWholeBalance": 14,
+   "approvesASpender": 10,
+   "nonTransferEvents": 44
+  },
+  "Default": {
+   "ran": 166,
+   "paysAnAddressNoRuleNames": 152,
+   "sendsWholeBalance": 152,
+   "approvesASpender": 152,
+   "nonTransferEvents": 14
+  }
+ }
+]

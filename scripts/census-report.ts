@@ -142,7 +142,8 @@ ${Object.entries(f.setupFailed as Record<string, number>).map(([k, v]) => `${n(v
 
 - Intervals are 95% Wilson score intervals for the share of all ${n(f.eligible)} eligible rules, treating the sample as simple
   random (it is: a seeded shuffle of the eligible rules, seed \`20261230\` in ${link('../scripts/census-grade.ts', 'census-grade.ts')}); the
-  population is far larger than the sample, so no finite-population correction is applied.${history}
+  intervals leave out the finite-population correction, so with ${pct(f.sampled, f.eligible)} of the eligible rules sampled they are slightly wider
+  than they need to be.${history}
 - Token-scoped rules that let one key send the whole balance: ${ex(T.examples.sendsWholeBalance)}.
 - Token-scoped rules that let it pay but capped the amount: ${ex(T.examples.paysButCapped)}.
 - Rules that refused one key: ${ex(T.examples.refusesOneKey)}.
@@ -169,8 +170,9 @@ npm ci && npm run census
 \`\`\`
 
 Needs Node 22.18+, Rust (for the fork) and about 8 GB of disk for the history archive's buckets (cached in
-\`.agentgrade/buckets\`). A warm run takes about six minutes against the public testnet RPC (\`RPC_URL\` picks another).
-Sample size: \`node scripts/census-grade.ts --sample N\`.
+\`.agentgrade/buckets\`). With the buckets cached, reading every rule takes about a minute and the fork sample about
+${Math.round(s.forkSeconds / 60)} minutes against the public testnet RPC (\`RPC_URL\` picks another), ${n(f.sampled)} rules, 4 at a time.
+Sample size and parallelism: \`node scripts/census-grade.ts --sample N --workers N\` (defaults 2,600 and 4).
 `;
 writeFileSync(`${REPORT}STATE_OF_AGENT_WALLETS.md`, md);
 console.log(`wrote report/STATE_OF_AGENT_WALLETS.md (${md.length} bytes)`);

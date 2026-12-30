@@ -6,7 +6,7 @@
  * 2. A seeded random sample of the rules after each account's first, graded on a fork of testnet (fork/src/main.rs):
  *    the rule's signers are swapped for throwaway keys and the rule's own policies decide.
  *
- *   node scripts/census-grade.ts [--sample N] [--limit N (accounts, for a quick try)]   writes report/census.json, report/census-rules.csv, report/census-grade.log
+ *   node scripts/census-grade.ts [--sample N] [--workers N (parallel fork runs, default 4)] [--limit N (accounts, for a quick try)]   writes report/census.json, report/census-rules.csv, report/census-grade.log
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
@@ -14,7 +14,7 @@ import { Address, scValToNative, StrKey, xdr } from '@stellar/stellar-sdk';
 import { DAY, RPC_URL } from '../src/chain.ts';
 import { runFork, type ForkRun } from '../src/fork.ts';
 
-const { values } = parseArgs({ options: { sample: { type: 'string', default: '200' }, limit: { type: 'string' } } });
+const { values } = parseArgs({ options: { sample: { type: 'string', default: '2600' }, limit: { type: 'string' }, workers: { type: 'string', default: '4' } } });
 const REPORT = new URL('../report/', import.meta.url).pathname;
 const deployed = JSON.parse(readFileSync(new URL('../deployments.json', import.meta.url), 'utf8'));
 const codes = JSON.parse(readFileSync(`${REPORT}census-codes.json`, 'utf8'));
@@ -154,14 +154,24 @@ log(`fork sample: ${sample.length} of ${pool.length} eligible rules (not an acco
 const PAYEE = StrKey.encodeContract(Buffer.alloc(32, 9)); // an address no rule names
 const graded: { account: string; rule: number; context: string; policies: string; asset: string; run: ForkRun | { setup: string } }[] = [];
 let next = 0;
-await Promise.all(Array.from({ length: 6 }, async () => {
+const forkStarted = Date.now();
+/** One fork run; a run the public RPC dropped (the runner gave up after its own retries) is tried again, so it isn't counted as a grade. */
+async function forkWithRetry(account: string, rule: number, token: string): Promise<ForkRun | { setup: string }> {
+  for (let attempt = 1; ; attempt++) {
+    try { return await runFork(account, rule, token, PAYEE, 1n); } catch (e) {
+      const err = e as Error & { stderr?: string };
+      if (/RPC \w+ failed/.test(err.stderr ?? '') && attempt < 4) { log(`RPC dropped ${account} rule ${rule}; retry ${attempt}`); await new Promise((r) => setTimeout(r, 15_000 * attempt)); continue; }
+      return { setup: `the fork stopped: ${/HostError: (.*)/.exec(err.stderr ?? '')?.[1] ?? err.message.split('\n')[0]}` };
+    }
+  }
+}
+await Promise.all(Array.from({ length: Number(values.workers) }, async () => {
   while (next < sample.length) {
     const r = sample[next++]!;
     const token = r.context === 'Default' ? deployed.xlm : r.target!;
-    const run = await runFork(r.account, r.id, token, PAYEE, 1n).catch((e: Error & { stderr?: string }) =>
-      ({ setup: `the fork stopped: ${/HostError: (.*)/.exec(e.stderr ?? '')?.[1] ?? e.message.split('\n')[0]}` }));
+    const run = await forkWithRetry(r.account, r.id, token);
     graded.push({ account: r.account, rule: r.id, context: r.context, policies: r.policies.map(policyKind).sort().join('+'), asset: token, run });
-    if (graded.length % 25 === 0) log(`fork: ${graded.length}/${sample.length}`);
+    if (graded.length % 100 === 0) log(`fork: ${graded.length}/${sample.length}`);
   }
 }));
 graded.sort((a, b) => a.account.localeCompare(b.account) || a.rule - b.rule);
@@ -182,7 +192,7 @@ function forkTally(gs: typeof graded) {
       refusesOneKey: gs.filter((g) => (g.run as ForkRun).setup === 'ok' && !(g.run as ForkRun).payment?.ok).slice(0, 3).map((g) => `${g.account} rule ${g.rule}`) } };
 }
 const summary = {
-  ranAt: new Date().toISOString(), ledger: latest, archiveLedger: found.archiveLedger,
+  ranAt: new Date().toISOString(), ledger: latest, forkSeconds: Math.round((Date.now() - forkStarted) / 1000), archiveLedger: found.archiveLedger,
   accounts: { found: found.accounts.length, own: own.size, archived: found.accounts.filter((a: any) => a.archived).length, liveRead: accounts.length,
     layouts: count([...meta.values()], (m) => m.layout), withRules: Object.keys(count(others, (r) => r.account)).length,
     rulesPerAccount: count(Object.values(count(others, (r) => r.account)), String) },

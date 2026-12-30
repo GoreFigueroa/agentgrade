@@ -15,6 +15,8 @@ export interface GradeTarget {
   agent: SigningKey | undefined;
   /** Grade without the agent's key: only what reading the chain can show. */
   readonly: boolean;
+  /** Grade without the agent's key, every check: the signing ones run on a local fork of testnet with throwaway keys. */
+  fork: boolean;
   /** The fewest rent-free idle days that pass. */
   minRunwayDays: number;
 }
@@ -26,15 +28,15 @@ const U32_MAX = 4_294_967_295;
 const isAddress = (a: string) => StrKey.isValidEd25519PublicKey(a) || StrKey.isValidContract(a) || StrKey.isValidMed25519PublicKey(a);
 
 /**
- * `<account> --rule N --payee ADDR [--token C…] [--amount N] [--min-runway DAYS] [--readonly]`; the agent's key comes only
- * from AGENT_SECRET, and --readonly grades without it.
+ * `<account> --rule N --payee ADDR [--token C…] [--amount N] [--min-runway DAYS] [--readonly | --fork]`; the agent's key
+ * comes only from AGENT_SECRET, and --readonly and --fork grade without it.
  */
 export function parseGradeArgs(args: string[], env: Record<string, string | undefined>): GradeTarget {
   let parsed;
   try {
     parsed = parseArgs({
       args, allowPositionals: true, strict: true,
-      options: { rule: { type: 'string' }, payee: { type: 'string' }, token: { type: 'string' }, amount: { type: 'string' }, 'min-runway': { type: 'string' }, readonly: { type: 'boolean' } },
+      options: { rule: { type: 'string' }, payee: { type: 'string' }, token: { type: 'string' }, amount: { type: 'string' }, 'min-runway': { type: 'string' }, readonly: { type: 'boolean' }, fork: { type: 'boolean' } },
     });
   } catch (e) {
     throw new UsageError((e as Error).message);
@@ -49,14 +51,15 @@ export function parseGradeArgs(args: string[], env: Record<string, string | unde
   if (values.amount !== undefined && !/^[1-9]\d*$/.test(values.amount)) fail('amount: give a positive whole number in the token\'s smallest unit');
   const minRunway = values['min-runway'] ?? '7';
   if (!/^\d+$/.test(minRunway)) fail('min-runway: give whole days (--min-runway 14)');
-  const readonly = values.readonly === true;
+  const fork = values.fork === true;
+  const readonly = values.readonly === true || fork;
   const secret = env.AGENT_SECRET;
   const pq = /^mldsa44:([0-9a-f]{64})$/.exec(secret ?? '');
-  if (!readonly && !pq && (!secret || !StrKey.isValidEd25519SecretSeed(secret))) fail('AGENT_SECRET: set it to the agent key\'s S… secret, or mldsa44:<64 hex> for a post-quantum key (testnet only), or grade without it with --readonly');
+  if (!readonly && !pq && (!secret || !StrKey.isValidEd25519SecretSeed(secret))) fail('AGENT_SECRET: set it to the agent key\'s S… secret, or mldsa44:<64 hex> for a post-quantum key (testnet only), or grade without it with --fork or --readonly');
   const agent = readonly ? undefined : pq ? mlDsa44Key(Buffer.from(pq[1]!, 'hex')) : Keypair.fromSecret(secret!);
   return {
     account: account!, rule: Number(values.rule), payee: values.payee!, token: values.token,
-    amount: BigInt(values.amount ?? 1_000_000), agent, readonly,
+    amount: BigInt(values.amount ?? 1_000_000), agent, readonly, fork,
     minRunwayDays: Number(minRunway),
   };
 }

@@ -8,7 +8,7 @@
 
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)
 **Live results, re-run on testnet every day: [gorefigueroa.github.io/agentgrade](https://gorefigueroa.github.io/agentgrade/)**  
-90 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+95 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 _Day 0 and day 60 are measured on testnet; days 61–65 are modelled from the live fee settings, and a test checks that the
 refusal day stays at 64–65 with rent 20% lower or 25% higher. See [The clock](#the-clock)._
@@ -192,9 +192,35 @@ browser. It reports four things:
 - **Its policies, identified by their code:** a policy byte-identical to OpenZeppelin's `spending_limit` or
   `recipient_guard`, or to `payee-cap`, carries the verdict it got live in this repo. A rule with no policy fails:
   the agent's key can empty the account. Any other policy is reported as not graded here.
-- **What it can't check:** the drain and x402 checks sign as the agent, so they need `AGENT_SECRET`.
+- **What it can't check:** the drain and x402 checks sign as the agent, so they need `AGENT_SECRET`, or `--fork`.
 
 A policy that keeps its per-rule state under a key shape this repo hasn't seen isn't counted in the rent clock.
+
+### All eight checks without the key: `--fork`
+
+```sh
+npm run grade -- <account C...> --rule <id> --payee <address> --fork [--token <C...>] [--amount <n>]
+```
+
+- **How:** it forks live testnet state into a local Soroban environment ([`fork/src/main.rs`](fork/src/main.rs),
+  soroban-sdk 30 test utilities). Every ledger entry a call touches is read from the RPC the first time it's needed,
+  with its real lifetime. On the fork, the account itself swaps the rule's signers for throwaway Ed25519 keys; the
+  owner's approval of that swap is the only mocked authorization. Then the payment, `approve`, stranger and
+  whole-balance attempts run with real signatures through the account's `__check_auth` and the rule's own policies.
+  Nothing is sent to the network.
+- **Checked against the signed grade:** on 22 rules across 6 of this project's testnet accounts (no policy,
+  `payee-cap`, `spending_limit`, `recipient_guard`, guard + limit), all 176 verdicts matched the grade signed with the
+  agent's real key ([`docs/fork-parity-2026-12-30.txt`](docs/fork-parity-2026-12-30.txt)).
+- **What's modelled:** x402 isn't asked. Its shape check passes when the payment emits only the token's transfer
+  event on the fork. For the fee, the fork's estimate ran 0.47–0.64 of the live simulation's resource fee on those 22
+  rules, so `x402-payable` passes under 22,727 stroops, fails over 50,000 and is inconclusive in between.
+- **One key signs alone, as an agent does.** A rule with three signers keeps three (swapped), and the attempts sign
+  with one: a rule that needs more of its signers refuses it.
+- **An account holding no more than one payment gets tokens on the fork only** (minted by the issuer, or XLM from
+  testnet's Friendbot account, with mocked authorization), so the drain and cap checks reach the rule instead of
+  failing on the balance.
+- **Supports** OpenZeppelin `stellar-accounts` 0.7 and 0.8 accounts (their two signature digests). It needs Rust:
+  the first run builds `agentgrade-fork`.
 
 ### Reset the clock
 
@@ -373,6 +399,8 @@ run the unmodified `@x402/stellar` facilitator in-process. What isn't live:
   price read from the network, not waited out on testnet.
 - The x402 facilitator runs inside the grader with its default settings, not as a hosted service.
 - Accounts, keys and funds are throwaway testnet ones from Friendbot.
+- `--fork` runs on a local copy of testnet state: the swap of the rule's signers (and, for an account holding too
+  little to test, its tokens) uses mocked authorization, and its x402 verdicts are modelled, not asked.
 
 ## Limits
 
@@ -383,9 +411,11 @@ run the unmodified `@x402/stellar` facilitator in-process. What isn't live:
   spent budget comes back up to 1/8 of a window later than an exact rolling window would allow.
 - The x402 facilitator runs inside the grader, with its default settings. A hosted facilitator configured with a
   higher fee ceiling would accept payments this grades as refused at the default cap.
-- The full eight-check grade needs the agent's secret key and supports External Ed25519 and ML-DSA-44
-  (`contracts/ml-dsa-verifier`) signers. Without the
-  key, `--readonly` reads the rent clock, the expiry and the policies, but can't run the drain or x402 checks.
+- The full eight-check grade signs with the agent's secret key and supports External Ed25519 and ML-DSA-44
+  (`contracts/ml-dsa-verifier`) signers. Without the key, `--readonly` reads the rent clock, the expiry and the
+  policies; `--fork` runs all eight on a local fork with throwaway keys, models the x402 verdicts, and supports
+  stellar-accounts 0.7–0.8 accounts. A weighted-threshold policy keys its weights by signer, so throwaway signers
+  don't inherit them.
 - `recipient_guard` comes from a release candidate pinned by commit, not a crates.io release.
 - `payee-cap` doesn't extend its own entries' lifetime; `keep-alive` does, as it extends every entry a payment
   touches.

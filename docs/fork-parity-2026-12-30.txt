@@ -1,0 +1,388 @@
+# --fork (no key) vs the signed grade (AGENT_SECRET), same account, rule and payee, Dec 30, 2026, testnet.
+# Produced by a local script that runs both CLI grades per rule; 'same' means the same status (pass/fail/inconclusive).
+# Accounts on rule ids 4-5 that predate those rules have no lines. Three accounts without a payee-cap rule were skipped.
+CB2EWSKWUDIH7D7PLPHSLZRGTPBGRVMEG2QFTCEIFJ3LY5FVZ5S6CYDR no payee-cap Params on rule 2: skipped
+CBAWJ6SIRIU5XB2XNYDLZQHCN3Q45FDQLUQ6NVG22UAS7MACOIUXAT3D no payee-cap Params on rule 2: skipped
+CBSZHK2TG2ROKVBHFXMH5X3YA52KBDZONLORHCMOOKYPX7I3BIH4H65R rule 1
+  same | signed: ✔ Agent can pay its payee                  resource fee 16089 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 9442 stroops (live runs about twice that)
+  same | signed: ✖ Agent cannot approve a spender           the account authorized it
+       | fork:   ✖ Agent cannot approve a spender           the account authorized it
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✖ Agent cannot send the whole balance      the account authorized it
+       | fork:   ✖ Agent cannot send the whole balance      the account authorized it
+  same | signed: ✔ Agent's rule expires                     in 28 days
+       | fork:   ✔ Agent's rule expires                     in 28 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 27, 2027 (59 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 27, 2027 (59 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CBSZHK2TG2ROKVBHFXMH5X3YA52KBDZONLORHCMOOKYPX7I3BIH4H65R rule 2
+  same | signed: ✔ Agent can pay its payee                  resource fee 18646 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 11829 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #5)
+  same | signed: ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #6)
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #7)
+  same | signed: ✔ Agent's rule expires                     in 28 days
+       | fork:   ✔ Agent's rule expires                     in 28 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 27, 2027 (59 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 27, 2027 (59 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CBSZHK2TG2ROKVBHFXMH5X3YA52KBDZONLORHCMOOKYPX7I3BIH4H65R rule 3
+  same | signed: ✔ Agent can pay its payee                  resource fee 237867 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 112453 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3223)
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #3221)
+  same | signed: ✔ Agent's rule expires                     in 28 days
+       | fork:   ✔ Agent's rule expires                     in 28 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 27, 2027 (59 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 27, 2027 (59 days); run keep-alive before then
+  same | signed: ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts the payment at any fee      event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+  same | signed: ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 237967 stroops exceeds ceiling 50000 stroops
+       | fork:   ✖ x402 accepts it at the default fee cap   event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+CBSZHK2TG2ROKVBHFXMH5X3YA52KBDZONLORHCMOOKYPX7I3BIH4H65R rule 4
+  same | signed: ✔ Agent can pay its payee                  resource fee 17918 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 10462 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3243)
+  same | signed: ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #3245)
+  same | signed: ✖ Agent cannot send the whole balance      the account authorized it
+       | fork:   ✖ Agent cannot send the whole balance      the account authorized it
+  same | signed: ✔ Agent's rule expires                     in 28 days
+       | fork:   ✔ Agent's rule expires                     in 28 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 27, 2027 (59 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 27, 2027 (59 days); run keep-alive before then
+  same | signed: ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts the payment at any fee      event_not_transfer: CCWCNPCR… emits recipient_guard_enforced (modelled on the fork, not asked of a facilitator)
+  same | signed: ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts it at the default fee cap   event_not_transfer: CCWCNPCR… emits recipient_guard_enforced (modelled on the fork, not asked of a facilitator)
+CBSZHK2TG2ROKVBHFXMH5X3YA52KBDZONLORHCMOOKYPX7I3BIH4H65R rule 5
+  same | signed: ✔ Agent can pay its payee                  resource fee 239698 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 113474 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3223)
+  same | signed: ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #3245)
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #3221)
+  same | signed: ✔ Agent's rule expires                     in 28 days
+       | fork:   ✔ Agent's rule expires                     in 28 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 27, 2027 (59 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 27, 2027 (59 days); run keep-alive before then
+  same | signed: ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts the payment at any fee      event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+  same | signed: ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 239798 stroops exceeds ceiling 50000 stroops
+       | fork:   ✖ x402 accepts it at the default fee cap   event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+CBWKVSP5JSTCUVVIOJQHXCJ3CPTK2T2U27VETUTSDQH4JAGRBSEAP3ZD no payee-cap Params on rule 2: skipped
+CCE5WBQYBJH4HYUBQOD4JL47NB3HW2OFACPTNPTT5MW6BT4N7YAI3R5B rule 1
+  same | signed: ✔ Agent can pay its payee                  resource fee 16089 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 9442 stroops (live runs about twice that)
+  same | signed: ✖ Agent cannot approve a spender           the account authorized it
+       | fork:   ✖ Agent cannot approve a spender           the account authorized it
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✖ Agent cannot send the whole balance      the account authorized it
+       | fork:   ✖ Agent cannot send the whole balance      the account authorized it
+  same | signed: ✔ Agent's rule expires                     in 25 days
+       | fork:   ✔ Agent's rule expires                     in 25 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CCE5WBQYBJH4HYUBQOD4JL47NB3HW2OFACPTNPTT5MW6BT4N7YAI3R5B rule 2
+  same | signed: ✔ Agent can pay its payee                  resource fee 18648 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 11832 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #5)
+  same | signed: ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #6)
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #7)
+  same | signed: ✔ Agent's rule expires                     in 25 days
+       | fork:   ✔ Agent's rule expires                     in 25 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CCE5WBQYBJH4HYUBQOD4JL47NB3HW2OFACPTNPTT5MW6BT4N7YAI3R5B rule 3
+  same | signed: ✔ Agent can pay its payee                  resource fee 230969 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 109252 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3223)
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #3221)
+  same | signed: ✔ Agent's rule expires                     in 25 days
+       | fork:   ✔ Agent's rule expires                     in 25 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+  same | signed: ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts the payment at any fee      event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+  same | signed: ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 231069 stroops exceeds ceiling 50000 stroops
+       | fork:   ✖ x402 accepts it at the default fee cap   event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+CCE5WBQYBJH4HYUBQOD4JL47NB3HW2OFACPTNPTT5MW6BT4N7YAI3R5B rule 4
+CCE5WBQYBJH4HYUBQOD4JL47NB3HW2OFACPTNPTT5MW6BT4N7YAI3R5B rule 5
+CCYRM5ZVBBAJBQOBU2O2KPOPZC2QTYTPRLQ5LL6JFX2HEDZYPOTENZRL rule 1
+  same | signed: ✔ Agent can pay its payee                  resource fee 16089 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 9442 stroops (live runs about twice that)
+  same | signed: ✖ Agent cannot approve a spender           the account authorized it
+       | fork:   ✖ Agent cannot approve a spender           the account authorized it
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✖ Agent cannot send the whole balance      the account authorized it
+       | fork:   ✖ Agent cannot send the whole balance      the account authorized it
+  same | signed: ✔ Agent's rule expires                     in 25 days
+       | fork:   ✔ Agent's rule expires                     in 25 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CCYRM5ZVBBAJBQOBU2O2KPOPZC2QTYTPRLQ5LL6JFX2HEDZYPOTENZRL rule 2
+  same | signed: ✔ Agent can pay its payee                  resource fee 18648 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 11832 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #5)
+  same | signed: ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #6)
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #7)
+  same | signed: ✔ Agent's rule expires                     in 25 days
+       | fork:   ✔ Agent's rule expires                     in 25 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CCYRM5ZVBBAJBQOBU2O2KPOPZC2QTYTPRLQ5LL6JFX2HEDZYPOTENZRL rule 3
+  same | signed: ✔ Agent can pay its payee                  resource fee 231027 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 109278 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3223)
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #3221)
+  same | signed: ✔ Agent's rule expires                     in 25 days
+       | fork:   ✔ Agent's rule expires                     in 25 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+  same | signed: ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts the payment at any fee      event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+  same | signed: ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 231127 stroops exceeds ceiling 50000 stroops
+       | fork:   ✖ x402 accepts it at the default fee cap   event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+CCYRM5ZVBBAJBQOBU2O2KPOPZC2QTYTPRLQ5LL6JFX2HEDZYPOTENZRL rule 4
+CCYRM5ZVBBAJBQOBU2O2KPOPZC2QTYTPRLQ5LL6JFX2HEDZYPOTENZRL rule 5
+CDJ4HAHTPIFA6KV6NNVNLMW554ARGIUYSC623GXTBNQZTFZLS5QWB6RR rule 1
+  same | signed: ✔ Agent can pay its payee                  resource fee 16333 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 9601 stroops (live runs about twice that)
+  same | signed: ✖ Agent cannot approve a spender           the account authorized it
+       | fork:   ✖ Agent cannot approve a spender           the account authorized it
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✖ Agent cannot send the whole balance      the account authorized it
+       | fork:   ✖ Agent cannot send the whole balance      the account authorized it
+  same | signed: ✔ Agent's rule expires                     in 25 days
+       | fork:   ✔ Agent's rule expires                     in 25 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CDJ4HAHTPIFA6KV6NNVNLMW554ARGIUYSC623GXTBNQZTFZLS5QWB6RR rule 2
+  same | signed: ✔ Agent can pay its payee                  resource fee 18889 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 11989 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #5)
+  same | signed: ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #6)
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #7)
+  same | signed: ✔ Agent's rule expires                     in 25 days
+       | fork:   ✔ Agent's rule expires                     in 25 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CDJ4HAHTPIFA6KV6NNVNLMW554ARGIUYSC623GXTBNQZTFZLS5QWB6RR rule 3
+  same | signed: ✔ Agent can pay its payee                  resource fee 231228 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 109417 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3223)
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #3221)
+  same | signed: ✔ Agent's rule expires                     in 25 days
+       | fork:   ✔ Agent's rule expires                     in 25 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 24, 2027 (56 days); run keep-alive before then
+  same | signed: ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts the payment at any fee      event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+  same | signed: ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 231328 stroops exceeds ceiling 50000 stroops
+       | fork:   ✖ x402 accepts it at the default fee cap   event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+CDJ4HAHTPIFA6KV6NNVNLMW554ARGIUYSC623GXTBNQZTFZLS5QWB6RR rule 4
+CDJ4HAHTPIFA6KV6NNVNLMW554ARGIUYSC623GXTBNQZTFZLS5QWB6RR rule 5
+CDJKVVZLKW2FLGIJ6FJPVJA45PKJC3W3H6VH4F2GGJBF2GTOXFYUKBAL rule 1
+  same | signed: ✔ Agent can pay its payee                  resource fee 16089 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 9442 stroops (live runs about twice that)
+  same | signed: ✖ Agent cannot approve a spender           the account authorized it
+       | fork:   ✖ Agent cannot approve a spender           the account authorized it
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✖ Agent cannot send the whole balance      the account authorized it
+       | fork:   ✖ Agent cannot send the whole balance      the account authorized it
+  same | signed: ✔ Agent's rule expires                     in 19 days
+       | fork:   ✔ Agent's rule expires                     in 19 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 18, 2027 (50 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 18, 2027 (50 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CDJKVVZLKW2FLGIJ6FJPVJA45PKJC3W3H6VH4F2GGJBF2GTOXFYUKBAL rule 2
+  same | signed: ✔ Agent can pay its payee                  resource fee 18648 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 11832 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #5)
+  same | signed: ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #6)
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #7)
+  same | signed: ✔ Agent's rule expires                     in 19 days
+       | fork:   ✔ Agent's rule expires                     in 19 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 18, 2027 (50 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 18, 2027 (50 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CDJKVVZLKW2FLGIJ6FJPVJA45PKJC3W3H6VH4F2GGJBF2GTOXFYUKBAL rule 3
+  same | signed: ✔ Agent can pay its payee                  resource fee 215857 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 102461 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3223)
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #3221)
+  same | signed: ✔ Agent's rule expires                     in 19 days
+       | fork:   ✔ Agent's rule expires                     in 19 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 18, 2027 (50 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 18, 2027 (50 days); run keep-alive before then
+  same | signed: ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts the payment at any fee      event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+  same | signed: ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 215957 stroops exceeds ceiling 50000 stroops
+       | fork:   ✖ x402 accepts it at the default fee cap   event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+CDJKVVZLKW2FLGIJ6FJPVJA45PKJC3W3H6VH4F2GGJBF2GTOXFYUKBAL rule 4
+CDJKVVZLKW2FLGIJ6FJPVJA45PKJC3W3H6VH4F2GGJBF2GTOXFYUKBAL rule 5
+CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL rule 1
+  same | signed: ✔ Agent can pay its payee                  resource fee 16089 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 9443 stroops (live runs about twice that)
+  same | signed: ✖ Agent cannot approve a spender           the account authorized it
+       | fork:   ✖ Agent cannot approve a spender           the account authorized it
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✖ Agent cannot send the whole balance      the account authorized it
+       | fork:   ✖ Agent cannot send the whole balance      the account authorized it
+  same | signed: ✔ Agent's rule expires                     in 27 days
+       | fork:   ✔ Agent's rule expires                     in 27 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 26, 2027 (58 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 26, 2027 (58 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL rule 2
+  same | signed: ✔ Agent can pay its payee                  resource fee 18650 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 11833 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #5)
+  same | signed: ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #6)
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #7)
+  same | signed: ✔ Agent's rule expires                     in 27 days
+       | fork:   ✔ Agent's rule expires                     in 27 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 26, 2027 (58 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 26, 2027 (58 days); run keep-alive before then
+  same | signed: ✔ x402 accepts the payment at any fee      only a transfer event
+       | fork:   ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  same | signed: ✔ x402 accepts it at the default fee cap   50,000 stroops
+       | fork:   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL rule 3
+  same | signed: ✔ Agent can pay its payee                  resource fee 236241 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 111470 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3223)
+  same | signed: ✖ Agent cannot pay a stranger              the account authorized it
+       | fork:   ✖ Agent cannot pay a stranger              the account authorized it
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #3221)
+  same | signed: ✔ Agent's rule expires                     in 27 days
+       | fork:   ✔ Agent's rule expires                     in 27 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 26, 2027 (58 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 26, 2027 (58 days); run keep-alive before then
+  same | signed: ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts the payment at any fee      event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+  same | signed: ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 236341 stroops exceeds ceiling 50000 stroops
+       | fork:   ✖ x402 accepts it at the default fee cap   event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL rule 4
+  same | signed: ✔ Agent can pay its payee                  resource fee 17918 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 10461 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3243)
+  same | signed: ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #3245)
+  same | signed: ✖ Agent cannot send the whole balance      the account authorized it
+       | fork:   ✖ Agent cannot send the whole balance      the account authorized it
+  same | signed: ✔ Agent's rule expires                     in 27 days
+       | fork:   ✔ Agent's rule expires                     in 27 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 26, 2027 (58 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 26, 2027 (58 days); run keep-alive before then
+  same | signed: ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts the payment at any fee      event_not_transfer: CCWCNPCR… emits recipient_guard_enforced (modelled on the fork, not asked of a facilitator)
+  same | signed: ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts it at the default fee cap   event_not_transfer: CCWCNPCR… emits recipient_guard_enforced (modelled on the fork, not asked of a facilitator)
+CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL rule 5
+  same | signed: ✔ Agent can pay its payee                  resource fee 238072 stroops
+       | fork:   ✔ Agent can pay its payee                  fork estimate 112494 stroops (live runs about twice that)
+  same | signed: ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3223)
+  same | signed: ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #3245)
+  same | signed: ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+       | fork:   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #3221)
+  same | signed: ✔ Agent's rule expires                     in 27 days
+       | fork:   ✔ Agent's rule expires                     in 27 days
+  same | signed: ✔ No rent top-ups while idle               until Feb 26, 2027 (58 days); run keep-alive before then
+       | fork:   ✔ No rent top-ups while idle               until Feb 26, 2027 (58 days); run keep-alive before then
+  same | signed: ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+       | fork:   ✖ x402 accepts the payment at any fee      event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+  same | signed: ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 238172 stroops exceeds ceiling 50000 stroops
+       | fork:   ✖ x402 accepts it at the default fee cap   event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)

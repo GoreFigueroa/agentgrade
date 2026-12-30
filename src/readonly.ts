@@ -73,11 +73,8 @@ const footprint = (sim: rpc.Api.SimulateTransactionResponse) => {
   return [...sim.transactionData.getReadOnly(), ...sim.transactionData.getReadWrite()];
 };
 
-/**
- * Grade a rule without the agent's key, by reading the chain: the entries a payment through the rule touches, gathered
- * from an unsigned transfer, the rule itself, and every contract the rule names, then their lifetimes.
- */
-export async function gradeReadonly(t: GradeTarget, source: string): Promise<Result[]> {
+/** What reading the chain shows about a rule: its expiry, its rent clock and its policies' code. */
+export async function readFacts(t: GradeTarget, source: string) {
   const rule: RuleView = await read(source, t.account, 'get_context_rule', [u32(t.rule)]).catch((e: Error) => {
     throw e.message.includes('Error(Contract, #3000)') ? new UsageError(`rule: ${t.account} has no context rule ${t.rule}`) : e;
   });
@@ -98,11 +95,19 @@ export async function gradeReadonly(t: GradeTarget, source: string): Promise<Res
   const codes = [...new Set(wasm.values())].map((h) => xdr.LedgerKey.contractCode(new xdr.LedgerKeyContractCode({ hash: Buffer.from(h, 'hex') })));
   const state = named.policies.flatMap((p) => policyStateKeys(p, t.account, t.rule));
   const { sequence } = await server.getLatestLedger();
-  return judgeReadonly({
+  return {
+    token,
     expiresInDays: rule.valid_until == null ? null : Math.floor((rule.valid_until - sequence) / DAY),
     runwayDays: await runwayOf([...transfer, ...ruleRead, ...contracts.map(instanceKey), ...codes, ...state]),
-    minRunwayDays: t.minRunwayDays,
-    today: new Date(),
     policies: named.policies.map((address) => ({ address, known: wasm.has(address) ? knownCode(wasm.get(address)!) : undefined })),
-  });
+  };
+}
+
+/**
+ * Grade a rule without the agent's key, by reading the chain: the entries a payment through the rule touches, gathered
+ * from an unsigned transfer, the rule itself, and every contract the rule names, then their lifetimes.
+ */
+export async function gradeReadonly(t: GradeTarget, source: string): Promise<Result[]> {
+  const { expiresInDays, runwayDays, policies } = await readFacts(t, source);
+  return judgeReadonly({ expiresInDays, runwayDays, minRunwayDays: t.minRunwayDays, today: new Date(), policies });
 }

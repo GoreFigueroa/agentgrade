@@ -8,6 +8,7 @@ import { agentSigner, type GradeTarget, parseGradeArgs, type RuleView, UsageErro
 import type { Result } from './judge.ts';
 import { parseDemoArgs, Recorder } from './report.ts';
 import { gradeReadonly } from './readonly.ts';
+import { gradeFork } from './fork.ts';
 import { mlDsa44Key } from './pq.ts';
 import { randomBytes } from 'node:crypto';
 
@@ -227,8 +228,8 @@ async function gradeByAddress(args: string[]) {
   if (t.readonly) {
     const payer = Keypair.random();
     await fund(payer); // the simulations' source; it pays nothing
-    const results = await gradeReadonly(t, payer.publicKey());
-    print(`Rule ${t.rule} of ${t.account}, read without the agent's key`, results);
+    const results = t.fork ? await gradeFork(t, payer.publicKey()) : await gradeReadonly(t, payer.publicKey());
+    print(`Rule ${t.rule} of ${t.account}, ${t.fork ? 'on a fork of testnet with throwaway keys' : "read without the agent's key"}`, results);
     if (results.some((r) => r.status === 'fail')) process.exitCode = 1;
     return;
   }
@@ -264,6 +265,7 @@ const usage = `usage:
   npm run demo [-- --usdc] [--report <file.json>]
   npm run pq   (an Ed25519 agent and a post-quantum ML-DSA-44 agent, graded side by side)
   AGENT_SECRET=S...|mldsa44:<seed hex> npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>] [--min-runway <days>]
+  npm run grade -- <account C...> --rule <id> --payee <address> --fork [--token <C...>] [--amount <n>] [--min-runway <days>]   (no key, all eight checks; needs Rust)
   npm run grade -- <account C...> --rule <id> --payee <address> --readonly [--min-runway <days>]   (no key: rent clock, expiry, policies)
   AGENT_SECRET=S... npm run keep-alive -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>]
 exit codes: 0 every check passed, 1 a check failed, 2 bad input, 3 the run stopped on an error (not a grade)`;

@@ -13,6 +13,7 @@
     "grade": "node src/cli.ts grade",
     "pq": "node src/cli.ts pq",
     "keep-alive": "node src/cli.ts keep-alive",
+    "census": "node scripts/census-discover.ts && node scripts/census-grade.ts && node scripts/census-report.ts",
     "test": "node --test 'test/*.test.ts'",
     "typecheck": "tsc"
   },

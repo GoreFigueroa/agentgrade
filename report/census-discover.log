@@ -1,0 +1,44 @@
+[0s] archive checkpoint ledger 6527231: 21 live buckets, 18 hot-archive buckets
+[1s] live bucket a23c69e4: 13 instances, 0 codes so far
+[1s] live bucket 43e19a4a: 23 instances, 0 codes so far
+[1s] live bucket 73d2b7ea: 56 instances, 1 codes so far
+[1s] live bucket 7d9564c0: 79 instances, 2 codes so far
+[1s] live bucket 884a83ca: 184 instances, 4 codes so far
+[2s] live bucket 45f3441c: 244 instances, 5 codes so far
+[2s] live bucket 71f8a8d8: 511 instances, 16 codes so far
+[2s] live bucket d2e1e75a: 669 instances, 21 codes so far
+[3s] live bucket babbccfb: 922 instances, 31 codes so far
+[3s] live bucket 6e52cc56: 1568 instances, 52 codes so far
+[3s] live bucket 235e8954: 2017 instances, 73 codes so far
+[3s] live bucket 3aaaab28: 4344 instances, 149 codes so far
+[10s] live bucket df91f852: 19185 instances, 430 codes so far
+[10s] live bucket 46e9e24d: 34097 instances, 848 codes so far
+[10s] live bucket e243dff6: 50992 instances, 1324 codes so far
+[10s] live bucket f7c75a33: 108857 instances, 2957 codes so far
+[11s] live bucket 61dad6dc: 240548 instances, 10206 codes so far
+[11s] live bucket 2ecb994a: 275558 instances, 14498 codes so far
+[11s] live bucket f366b826: 309636 instances, 16993 codes so far
+[12s] live bucket d130a868: 355292 instances, 20432 codes so far
+[13s] live bucket 8e9fa24f: 369696 instances, 27584 codes so far
+[13s] hot-archive bucket 56317309: 0 instance keys seen, 27584 codes so far
+[13s] hot-archive bucket 0f8efbde: 0 instance keys seen, 27584 codes so far
+[14s] hot-archive bucket 033c0c58: 1 instance keys seen, 27584 codes so far
+[14s] hot-archive bucket 4fec001b: 1 instance keys seen, 27584 codes so far
+[14s] hot-archive bucket 819eced2: 2 instance keys seen, 27584 codes so far
+[15s] hot-archive bucket 80542069: 2 instance keys seen, 27584 codes so far
+[15s] hot-archive bucket 0a1fada0: 3 instance keys seen, 27584 codes so far
+[15s] hot-archive bucket cd003981: 3 instance keys seen, 27584 codes so far
+[15s] hot-archive bucket 7365cf2f: 621 instance keys seen, 27584 codes so far
+[17s] hot-archive bucket dbab4944: 7444 instance keys seen, 27584 codes so far
+[17s] hot-archive bucket f9c4bbf9: 14689 instance keys seen, 27584 codes so far
+[17s] hot-archive bucket e50a5683: 19445 instance keys seen, 27584 codes so far
+[18s] hot-archive bucket 3977e4a1: 28928 instance keys seen, 27584 codes so far
+[18s] hot-archive bucket 1abfb931: 62678 instance keys seen, 27714 codes so far
+[18s] hot-archive bucket c82e8361: 80342 instance keys seen, 27789 codes so far
+[18s] hot-archive bucket 3fb5ec43: 106131 instance keys seen, 28753 codes so far
+[18s] hot-archive bucket 02b31131: 172415 instance keys seen, 31321 codes so far
+[20s] hot-archive bucket 89253548: 882227 instance keys seen, 75826 codes so far
+[21s] archive: 548 account codes of 75826; 97343 accounts of 1122483 instances; 12236 external-ref instances, 0 of them with no executable tag found
+[35s] events: 47873 context_rule_added from ledger 6406300 to 6527259, 26110 contracts
+[35s] events: 26 emitters not in the archive scan, 26 added; 0 not an account code by the wasm test
+[35s] wrote report/census-accounts.csv and census-codes.json: 97369 accounts (45 own, 46483 archived) on 508 codes

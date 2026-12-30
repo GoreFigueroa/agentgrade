@@ -341,7 +341,12 @@ fn swap(
         args,
     ) {
         Ok(Ok(_)) => Ok(()),
-        _ => Err(format!("the account refused {f}: {}", errors(&e))),
+        _ => Err(match errors(&e) {
+            missing if missing.contains("Error(WasmVm, MissingValue)") => {
+                format!("the account's code has no {f}: the fork can't swap its signers")
+            }
+            other => format!("the account refused {f}: {other}"),
+        }),
     };
     for (_, s) in &added {
         call(

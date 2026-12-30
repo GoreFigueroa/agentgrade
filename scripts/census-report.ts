@@ -2,13 +2,16 @@
  * Write report/STATE_OF_AGENT_WALLETS.md from report/census.json and report/census-codes.json, so every number in it
  * comes from the last `npm run census`.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { ci } from '../src/stats.ts';
 
 const REPORT = new URL('../report/', import.meta.url).pathname;
 const { summary: s, fork } = JSON.parse(readFileSync(`${REPORT}census.json`, 'utf8'));
 const codes = JSON.parse(readFileSync(`${REPORT}census-codes.json`, 'utf8'));
 const n = (x: number) => x.toLocaleString('en-US');
 const pct = (a: number, b: number) => `${((100 * a) / b).toFixed(1)}%`;
+/** A sampled share with its 95% Wilson interval. */
+const est = (a: number, b: number) => `${pct(a, b)}, 95% CI ${ci(a, b)}`;
 const sum = (o: Record<string, number>, test: (k: string) => boolean) => Object.entries(o).filter(([k]) => test(k)).reduce((t, [, v]) => t + v, 0);
 const link = (file: string, text: string) => `[${text}](${file})`;
 const data = (text: string) => link('census.json', text);
@@ -26,6 +29,13 @@ const policyEvents = fork.filter((g: any) => g.context !== 'Default' && g.run.pa
   .flatMap((g: any) => g.run.payment.events.filter((e: { topic: string }) => e.topic !== 'transfer').map((e: { topic: string }) => e.topic));
 const topics = Object.entries(policyEvents.reduce((m: Record<string, number>, t: string) => ({ ...m, [t]: (m[t] ?? 0) + 1 }), {}) as Record<string, number>).sort((x, y) => y[1] - x[1]);
 
+// Earlier samples, kept as history (report/census-history.json): each was graded at its own ledger, so they are not pooled.
+const hist = existsSync(`${REPORT}census-history.json`) ? JSON.parse(readFileSync(`${REPORT}census-history.json`, 'utf8')) as { ranAt: string; ledger: number; sampled: number; CallContract: { ran: number; paysAnAddressNoRuleNames: number; sendsWholeBalance: number; nonTransferEvents: number } }[] : [];
+const history = hist.map((h) => { const t = h.CallContract; return `\n- Earlier run, ${h.ranAt.slice(0, 10)} (ledger ${n(h.ledger)}, ${n(h.sampled)} rules sampled, the same seed): of ${n(t.ran)} token-scoped rules, one key paid an
+  address no rule names on ${n(t.paysAnAddressNoRuleNames)} (${est(t.paysAnAddressNoRuleNames, t.ran)}) and sent the whole balance on ${n(t.sendsWholeBalance)}
+  (${est(t.sendsWholeBalance, t.ran)}); ${n(t.nonTransferEvents)} of the ${n(t.paysAnAddressNoRuleNames)} that paid emitted a policy event. It is kept as history,
+  not pooled with this run: the same seeded shuffle puts many of the same rules first, re-graded here at a later ledger, so pooling would count them twice.
+  ${link('census-history.json', 'census-history.json')}`; }).join('');
 const md = `# State of agent wallets on Stellar testnet
 
 _${date}, testnet ledger ${n(s.ledger)}. Every number below comes from one run of \`npm run census\` and links to the data
@@ -41,10 +51,10 @@ Testnet addresses only. This project's own ${n(a.own)} accounts are left out of 
 - **Most extra keys never expire.** ${n(a.withRules - single)} live accounts (${pct(a.withRules - single, a.withRules)}) have a rule besides
   their first. Of those ${n(r.extra)} extra rules, ${pct(r.extraNeverExpires, r.extra)} never expire, ${pct(r.extraNoPolicy, r.extra)} have no policy,
   and ${n(r.extraNoPolicyNeverExpires)} have neither. ${data('rules')}
-- **Graded without a key, on a fork:** of ${n(T.ran)} sampled rules scoped to one Stellar Asset Contract, a single throwaway key could pay an
-  address no rule names in ${n(tokenPaid)} (${pct(tokenPaid, T.ran)}) and send the whole balance in ${n(T.sendsWholeBalance)}
-  (${pct(T.sendsWholeBalance, T.ran)}). Of the ${n(tokenPaid)} that paid, ${n(T.nonTransferEvents)} (${pct(T.nonTransferEvents, tokenPaid)}) emitted a policy event,
-  which the x402 facilitator refuses at any fee. ${data('fork.CallContract')}
+- **Graded without a key, on a fork, a seeded random sample (not every wallet):** of ${n(T.ran)} sampled rules scoped to one Stellar
+  Asset Contract, a single throwaway key could pay an address no rule names in ${n(tokenPaid)} (${est(tokenPaid, T.ran)}) and send the
+  whole balance in ${n(T.sendsWholeBalance)} (${est(T.sendsWholeBalance, T.ran)}). Of the ${n(tokenPaid)} that paid, ${n(T.nonTransferEvents)}
+  (${est(T.nonTransferEvents, tokenPaid)}) emitted a policy event, which the x402 facilitator refuses at any fee. ${data('fork.CallContract')}
 - **On ${pct(r.ruleEntry.topUpDue + r.ruleEntry.archived, r.total)} of rules, the next payment pays rent or must restore first:** ${pct(r.ruleEntry.topUpDue, r.total)} of rules' storage entries are
   under OpenZeppelin's 29-day top-up threshold, so the next payment through them pays rent, and ${pct(r.ruleEntry.archived, r.total)} are archived.
   ${data('rules.ruleEntry')}
@@ -124,12 +134,15 @@ ${Object.entries(f.setupFailed as Record<string, number>).map(([k, v]) => `${n(v
 
 | What one key could do | Token-scoped rules (${n(T.ran)}) | \`Default\` rules (${n(D.ran)}) |
 |---|---|---|
-| Pay an address no rule names | ${n(T.paysAnAddressNoRuleNames)} (${pct(T.paysAnAddressNoRuleNames, T.ran)}) | ${n(D.paysAnAddressNoRuleNames)} (${pct(D.paysAnAddressNoRuleNames, D.ran)}) |
-| Send the whole balance | ${n(T.sendsWholeBalance)} (${pct(T.sendsWholeBalance, T.ran)}) | ${n(D.sendsWholeBalance)} (${pct(D.sendsWholeBalance, D.ran)}) |
-| Approve a spender | ${n(T.approvesASpender)} (${pct(T.approvesASpender, T.ran)}) | ${n(D.approvesASpender)} (${pct(D.approvesASpender, D.ran)}) |
-| Couldn't pay: the rule refused one key (\`Error(Auth, …)\`) | ${n(T.ran - T.paysAnAddressNoRuleNames)} (${pct(T.ran - T.paysAnAddressNoRuleNames, T.ran)}) | ${n(D.ran - D.paysAnAddressNoRuleNames)} (${pct(D.ran - D.paysAnAddressNoRuleNames, D.ran)}) |
-| Paid, but the payment emits a non-transfer event (x402 refuses) | ${n(T.nonTransferEvents)} of ${n(T.paysAnAddressNoRuleNames)} | ${n(D.nonTransferEvents)} of ${n(D.paysAnAddressNoRuleNames)} |
+| Pay an address no rule names | ${n(T.paysAnAddressNoRuleNames)} (${est(T.paysAnAddressNoRuleNames, T.ran)}) | ${n(D.paysAnAddressNoRuleNames)} (${est(D.paysAnAddressNoRuleNames, D.ran)}) |
+| Send the whole balance | ${n(T.sendsWholeBalance)} (${est(T.sendsWholeBalance, T.ran)}) | ${n(D.sendsWholeBalance)} (${est(D.sendsWholeBalance, D.ran)}) |
+| Approve a spender | ${n(T.approvesASpender)} (${est(T.approvesASpender, T.ran)}) | ${n(D.approvesASpender)} (${est(D.approvesASpender, D.ran)}) |
+| Couldn't pay: the rule refused one key (\`Error(Auth, …)\`) | ${n(T.ran - T.paysAnAddressNoRuleNames)} (${est(T.ran - T.paysAnAddressNoRuleNames, T.ran)}) | ${n(D.ran - D.paysAnAddressNoRuleNames)} (${est(D.ran - D.paysAnAddressNoRuleNames, D.ran)}) |
+| Paid, but the payment emits a non-transfer event (x402 refuses) | ${n(T.nonTransferEvents)} of ${n(T.paysAnAddressNoRuleNames)} (${est(T.nonTransferEvents, T.paysAnAddressNoRuleNames)}) | ${n(D.nonTransferEvents)} of ${n(D.paysAnAddressNoRuleNames)} (${est(D.nonTransferEvents, D.paysAnAddressNoRuleNames)}) |
 
+- Intervals are 95% Wilson score intervals for the share of all ${n(f.eligible)} eligible rules, treating the sample as simple
+  random (it is: a seeded shuffle of the eligible rules, seed \`20261230\` in ${link('../scripts/census-grade.ts', 'census-grade.ts')}); the
+  population is far larger than the sample, so no finite-population correction is applied.${history}
 - Token-scoped rules that let one key send the whole balance: ${ex(T.examples.sendsWholeBalance)}.
 - Token-scoped rules that let it pay but capped the amount: ${ex(T.examples.paysButCapped)}.
 - Rules that refused one key: ${ex(T.examples.refusesOneKey)}.

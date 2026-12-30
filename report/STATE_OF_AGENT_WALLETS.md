@@ -13,10 +13,10 @@ Testnet addresses only. This project's own 45 accounts are left out of every cou
 - **Most extra keys never expire.** 18,022 live accounts (36.5%) have a rule besides
   their first. Of those 24,341 extra rules, 78.3% never expire, 18.7% have no policy,
   and 4,062 have neither. [rules](census.json)
-- **Graded without a key, on a fork:** of 121 sampled rules scoped to one Stellar Asset Contract, a single throwaway key could pay an
-  address no rule names in 50 (41.3%) and send the whole balance in 14
-  (11.6%). Of the 50 that paid, 44 (88.0%) emitted a policy event,
-  which the x402 facilitator refuses at any fee. [fork.CallContract](census.json)
+- **Graded without a key, on a fork, a seeded random sample (not every wallet):** of 121 sampled rules scoped to one Stellar
+  Asset Contract, a single throwaway key could pay an address no rule names in 50 (41.3%, 95% CI 32.9–50.2%) and send the
+  whole balance in 14 (11.6%, 95% CI 7.0–18.5%). Of the 50 that paid, 44
+  (88.0%, 95% CI 76.2–94.4%) emitted a policy event, which the x402 facilitator refuses at any fee. [fork.CallContract](census.json)
 - **On 94.6% of rules, the next payment pays rent or must restore first:** 72.0% of rules' storage entries are
   under OpenZeppelin's 29-day top-up threshold, so the next payment through them pays rent, and 22.6% are archived.
   [rules.ruleEntry](census.json)
@@ -96,12 +96,15 @@ held no more than 1 unit and were given tokens on the fork only. 13 could not be
 
 | What one key could do | Token-scoped rules (121) | `Default` rules (166) |
 |---|---|---|
-| Pay an address no rule names | 50 (41.3%) | 152 (91.6%) |
-| Send the whole balance | 14 (11.6%) | 152 (91.6%) |
-| Approve a spender | 10 (8.3%) | 152 (91.6%) |
-| Couldn't pay: the rule refused one key (`Error(Auth, …)`) | 71 (58.7%) | 14 (8.4%) |
-| Paid, but the payment emits a non-transfer event (x402 refuses) | 44 of 50 | 14 of 152 |
+| Pay an address no rule names | 50 (41.3%, 95% CI 32.9–50.2%) | 152 (91.6%, 95% CI 86.3–94.9%) |
+| Send the whole balance | 14 (11.6%, 95% CI 7.0–18.5%) | 152 (91.6%, 95% CI 86.3–94.9%) |
+| Approve a spender | 10 (8.3%, 95% CI 4.6–14.5%) | 152 (91.6%, 95% CI 86.3–94.9%) |
+| Couldn't pay: the rule refused one key (`Error(Auth, …)`) | 71 (58.7%, 95% CI 49.8–67.1%) | 14 (8.4%, 95% CI 5.1–13.7%) |
+| Paid, but the payment emits a non-transfer event (x402 refuses) | 44 of 50 (88.0%, 95% CI 76.2–94.4%) | 14 of 152 (9.2%, 95% CI 5.6–14.9%) |
 
+- Intervals are 95% Wilson score intervals for the share of all 15,290 eligible rules, treating the sample as simple
+  random (it is: a seeded shuffle of the eligible rules, seed `20261230` in [census-grade.ts](../scripts/census-grade.ts)); the
+  population is far larger than the sample, so no finite-population correction is applied.
 - Token-scoped rules that let one key send the whole balance: [`CA6LDNPE…` rule 1](https://stellar.expert/explorer/testnet/contract/CA6LDNPESBJU4UGO7FASSMXBLWRLFLJE4JCHYJQBRGRST2SBMGSAWO5J), [`CAIL2VOR…` rule 2](https://stellar.expert/explorer/testnet/contract/CAIL2VOREM6PEZPIZYESCRZ53AM2XELAXQTO3SQHARGRLJGNW4LI7A4D), [`CAQNUOHV…` rule 1](https://stellar.expert/explorer/testnet/contract/CAQNUOHVRO6O26YKGCISHDKRJW5VFTKS72HO5ZSZF2ZAXBETFKEMY6LF).
 - Token-scoped rules that let it pay but capped the amount: [`CA5J3E3H…` rule 1](https://stellar.expert/explorer/testnet/contract/CA5J3E3HQ3KOII647TZ64SILH47BCWFIH7Q4PUUVISRRLZMA7TNLIL2G), [`CA5NCQTV…` rule 1](https://stellar.expert/explorer/testnet/contract/CA5NCQTVCD4HGJD2KJIOTY6SECGZNO5O44RKDRF63UGPR2D4ZZ7K3CMB), [`CAIMKV4B…` rule 1](https://stellar.expert/explorer/testnet/contract/CAIMKV4BF4LMGNXK6Y3MOFBCIA2FFP4LDLXQUM5GOHBIM72KGCHSPTZN).
 - Rules that refused one key: [`CA6D5STI…` rule 2](https://stellar.expert/explorer/testnet/contract/CA6D5STITFZEPO77XQQBVJRKEPS6QU4UEJ624DSOMD4QVKI7P66PVXMM), [`CABD7CKT…` rule 2](https://stellar.expert/explorer/testnet/contract/CABD7CKT225RB3WKZXBZZ6ECJIIWDDR5PQEXQKATXGXGGI74DRCHZM7O), [`CADEJ7O4…` rule 2](https://stellar.expert/explorer/testnet/contract/CADEJ7O473XBLN2CRMDRCJ6F3FH4RECI4URMP5MTK5QMX2B4LL7LNAYX).

@@ -8,7 +8,7 @@
 
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)
 **Live results, re-run on testnet every day: [gorefigueroa.github.io/agentgrade](https://gorefigueroa.github.io/agentgrade/)**  
-97 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+98 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 _Day 0 and day 60 are measured on testnet; days 61–65 are modelled from the live fee settings, and a test checks that the
 refusal day stays at 64–65 with rent 20% lower or 25% higher. See [The clock](#the-clock)._
@@ -97,9 +97,10 @@ report: [`report/STATE_OF_AGENT_WALLETS.md`](report/STATE_OF_AGENT_WALLETS.md). 
   testnet history archive; [46,483 (47.7%) are archived](report/census.json). This project's own 45 are left out below.
 - **[18,022 live accounts](report/census.json) have a rule besides their first.** Of those [24,341 extra rules](report/census-rules.csv),
   78.3% never expire, 18.7% have no policy and 4,062 have neither.
-- **Graded on the fork with one throwaway key:** of [121 sampled rules scoped to one token](report/census.json), 50 (41.3%)
-  let it pay an address no rule names and 14 (11.6%) let it send the whole balance. 44 of the 50 that paid emitted a
-  policy event, so x402 would refuse them.
+- **Graded on the fork with one throwaway key, on a seeded random sample (not every account):** of
+  [121 sampled rules scoped to one token](report/census.json), 50 (41.3%, 95% CI 32.9–50.2%) let it pay an address no rule
+  names and 14 (11.6%, 95% CI 7.0–18.5%) let it send the whole balance. 44 of the 50 that paid emitted a policy event, so
+  x402 would refuse them. Some full-power keys may be second devices or recovery keys rather than agents.
 - **The rent clock:** on [94.6% of rules](report/census.json) the next payment pays a rent top-up or must restore an
   archived entry first.
 

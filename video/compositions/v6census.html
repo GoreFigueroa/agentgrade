@@ -8,7 +8,7 @@
     .blk .num { font: 500 240px/1 "Inter", sans-serif; letter-spacing: -.05em; margin-top: 30px; white-space: nowrap; }
     .blk .cap { font: 500 46px/1.2 "Inter", sans-serif; letter-spacing: -.02em; margin-top: 26px; white-space: nowrap; }
     .blk .cap2 { font: 500 34px/1.3 "Inter", sans-serif; color: #b4b4bc; margin-top: 10px; white-space: nowrap; }
-    #cs-a { left: 110px; } #cs-b { left: 1150px; }
+    #cs-a { left: 110px; } #cs-b { left: 1130px; }
     #cs-b .num { color: #3BD37A; }
     #cs-arrow { position: absolute; left: 0; top: 0; overflow: visible; }
     #cs-arrow path { fill: none; stroke: rgba(244,244,245,.6); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -35,18 +35,18 @@
     <div id="cs-p1">
       <div class="blk" id="cs-a"><div class="lab">found in the history archive</div><div class="num"><span id="cs-n1" data-target="97369">97,369</span></div><div class="cap">OpenZeppelin smart accounts</div></div>
       <svg id="cs-arrow" width="1920" height="1080" viewBox="0 0 1920 1080"><path pathLength="1" d="M990 345 H1110 M1090 327 L1110 345 L1090 363" /></svg>
-      <div class="blk" id="cs-b"><div class="lab">graded on the fork</div><div class="num">121</div><div class="cap">token-scoped rules</div><div class="cap2">a seeded random sample</div></div>
+      <div class="blk" id="cs-b"><div class="lab">graded on the fork</div><div class="num">1,062</div><div class="cap">token-scoped rules</div><div class="cap2">a seeded random sample</div></div>
     </div>
     <div id="cs-p2">
-      <div id="cs-h">One throwaway key, on <span>121</span> sampled token rules:</div>
-      <div class="cr red" id="cs-r1" style="top:230px"><div class="l">Paid an address no rule names</div><div class="track"><div class="b" id="cs-b1" style="width:430px"><div id="cs-sub" style="width:378px"></div></div><div class="v" id="cs-v1" style="left:430px">50 · 41.3%</div></div></div>
-      <div id="cs-subl"><b>44</b> of those <b>50</b> emit a policy event: x402 refuses them</div>
-      <div class="cr red" id="cs-r2" style="top:430px"><div class="l">Sent the whole balance</div><div class="track"><div class="b" id="cs-b2" style="width:121px"></div><div class="v" style="left:121px">14 · 11.6%</div></div></div>
-      <div class="cr red" id="cs-r3" style="top:576px"><div class="l">Approved a spender</div><div class="track"><div class="b" id="cs-b3" style="width:86px"></div><div class="v" style="left:86px">10 · 8.3%</div></div></div>
-      <div class="cr grn" id="cs-r4" style="top:722px"><div class="l">Refused the one key</div><div class="track"><div class="b" id="cs-b4" style="width:610px"></div><div class="v" style="left:610px">71 · 58.7%</div></div></div>
-      <div id="cs-foot">Rules scoped to one Stellar Asset Contract, not an account's first rule. Some keys may be second devices or recovery keys, not agents: the census measures what one key can do, not who holds it.</div>
+      <div id="cs-h">One throwaway key, on <span>1,062</span> sampled token rules:</div>
+      <div class="cr red" id="cs-r1" style="top:230px"><div class="l">Paid an address no rule names</div><div class="track"><div class="b" id="cs-b1" style="width:444px"><div id="cs-sub" style="width:380px"></div></div><div class="v" id="cs-v1" style="left:444px">453 · 42.7%</div></div></div>
+      <div id="cs-subl"><b>388</b> of those <b>453</b> emit a policy event: x402 refuses them</div>
+      <div class="cr red" id="cs-r2" style="top:430px"><div class="l">Sent the whole balance</div><div class="track"><div class="b" id="cs-b2" style="width:120px"></div><div class="v" style="left:120px">123 · 11.6%</div></div></div>
+      <div class="cr red" id="cs-r3" style="top:576px"><div class="l">Approved a spender</div><div class="track"><div class="b" id="cs-b3" style="width:70px"></div><div class="v" style="left:70px">71 · 6.7%</div></div></div>
+      <div class="cr grn" id="cs-r4" style="top:722px"><div class="l">Refused the one key</div><div class="track"><div class="b" id="cs-b4" style="width:596px"></div><div class="v" style="left:596px">609 · 57.3%</div></div></div>
+      <div id="cs-foot">Rules scoped to one Stellar Asset Contract, not an account's first rule; 95% CI for 42.7%: 39.7–45.7%. Some keys may be second devices or recovery keys, not agents: the census measures what one key can do, not who holds it.</div>
     </div>
-    <div id="cs-chip"><i></i>Real data · report/census.json · ledger 6,527,453 · read and simulated only, nothing sent</div>
+    <div id="cs-chip"><i></i>Real data · report/census.json · ledger 6,527,891 · read and simulated only, nothing sent</div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -68,14 +68,14 @@
     tl.set(["#cs-v1", "#cs-r2 .v", "#cs-r3 .v", "#cs-r4 .v"], { opacity: 0 }, 0);
     tl.set(["#cs-b1", "#cs-b2", "#cs-b3", "#cs-b4"], { scaleX: 0 }, 0);
     // Bars grow on the voice: "Fifty" 10.4, "Fourteen" 14.0, then approve and refused.
-    [["1", 10.4], ["2", 14.0], ["3", 14.9], ["4", 15.6]].forEach(([k, t]) => {
+    [["1", 10.1], ["2", 14.2], ["3", 15.0], ["4", 15.7]].forEach(([k, t]) => {
       tl.to("#cs-r" + k, { opacity: 1, duration: 0.2 }, t);
       tl.to("#cs-b" + k, { scaleX: 1, duration: 0.8, ease: "power2.out" }, t);
       tl.to(k === "1" ? "#cs-v1" : "#cs-r" + k + " .v", { opacity: 1, duration: 0.3 }, t + 0.6);
     });
     // "forty-four of those fifty" (16.7): the hatched 44 inside the 50, then its note.
-    tl.fromTo("#cs-sub", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 16.7);
-    tl.fromTo("#cs-subl", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 17.0);
+    tl.fromTo("#cs-sub", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 17.1);
+    tl.fromTo("#cs-subl", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 17.4);
     tl.fromTo("#cs-subl b", { color: "#f87171" }, { color: "#ffffff", duration: 0.25, yoyo: true, repeat: 1 }, 18.8);
     tl.fromTo("#cs-sub", { opacity: 1 }, { opacity: 0.55, duration: 0.3, yoyo: true, repeat: 1 }, 18.8);
     tl.fromTo("#cs-foot", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 11.0);

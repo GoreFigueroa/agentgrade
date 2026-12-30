@@ -23,7 +23,7 @@ for scene, t0 in sorted(starts.items(), key=lambda kv: float(kv[1])):
 fmt = lambda t: f"{int(t // 3600):02}:{int(t % 3600 // 60):02}:{int(t % 60):02},{int(round(t % 1 * 1000)) % 1000:03}"
 # Speech-to-text spells a few things its own way; the script (../script.md) is the reference.
 TEXT = [(r"\bKeep ?Alive\b|\bkeep alive\b", "keep-alive"), (r"\bAgent [Gg]rade\b", "agentgrade"), (r"\bPayee cap\b", "payee-cap"),
-        (r"^So, I built", "So I built"), (r"^No policy,", "No policy:"), (r"^The stock policy,", "The stock policy:"), (r"^Under the hood,", "Under the hood:"), (r"^Four in 10\b", "4 in 10"), (r"ML-DSA44", "ML-DSA-44"), (r"^Drained, one", "Drained: one"), (r"\bX402", "x402")]
+        (r"^So, I built", "So I built"), (r"^No policy,", "No policy:"), (r"^The stock policy,", "The stock policy:"), (r"^Under the hood,", "Under the hood:"), (r"\bFour in 10\b", "4 in 10"), (r"ML-DSA44", "ML-DSA-44"), (r"^Drained, one", "Drained: one"), (r"\bX402", "x402")]
 prev = "."
 for n, (a, b, t) in enumerate(cues, 1):
     if prev.endswith((".", "?", ":")):

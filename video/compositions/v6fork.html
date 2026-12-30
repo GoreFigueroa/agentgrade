@@ -56,8 +56,8 @@
     tl.set("#fk-hd", { opacity: 1 }, 2.0);
     // "swaps the signers for throwaway keys" (4.4): underline the header's fork clause.
     tl.fromTo("#fk-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 4.4);
-    // "runs all eight checks" (6.8): the eight rows print.
-    ["#fk-l1", "#fk-l2", "#fk-l3", "#fk-l4", "#fk-l5", "#fk-l6", "#fk-l7", "#fk-l8"].forEach((s, i) => tl.set(s, { opacity: 1 }, 6.3 + i * 0.16));
+    // The eight rows print one by one from 2.4 s (the real run took 8 s), done by "runs all eight checks" (6.8).
+    ["#fk-l1", "#fk-l2", "#fk-l3", "#fk-l4", "#fk-l5", "#fk-l6", "#fk-l7", "#fk-l8"].forEach((s, i) => tl.set(s, { opacity: 1 }, 2.4 + i * 0.55));
     // "This rule fails three" (8.7): the red rows light.
     tl.fromTo(["#fk-h2", "#fk-h3", "#fk-h4"], { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", stagger: 0.12 }, 8.7);
     // "176" (14.1): the parity badge.

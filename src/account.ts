@@ -6,20 +6,26 @@ export const u32 = (n: number) => xdr.ScVal.scvU32(n);
 export const i128 = (n: bigint) => nativeToScVal(n, { type: 'i128' });
 export const vec = (v: xdr.ScVal[]) => xdr.ScVal.scvVec(v);
 export const addr = (a: string) => new Address(a).toScVal();
-const bytes = (b: Uint8Array) => xdr.ScVal.scvBytes(b);
+const bytes = (b: Uint8Array) => xdr.ScVal.scvBytes(Buffer.from(b));
 /** A Soroban struct: a map with its field names in order. */
 export const struct = (o: Record<string, xdr.ScVal>) =>
   xdr.ScVal.scvMap(Object.keys(o).sort().map((k) => new xdr.ScMapEntry({ key: sym(k), val: o[k]! })));
+
+/** A signing key as OpenZeppelin's account sees it: raw public key bytes and a signature over the digest. A Keypair is one. */
+export interface SigningKey {
+  rawPublicKey(): Uint8Array;
+  sign(digest: Buffer | Uint8Array): Uint8Array;
+}
 
 /** One key that can act for an OpenZeppelin smart account through one of its context rules. */
 export interface RuleSigner {
   account: string;
   rule: number;
   verifier: string;
-  key: Keypair;
+  key: SigningKey;
 }
 
-export const externalSigner = (verifier: string, key: Keypair) => vec([sym('External'), addr(verifier), bytes(key.rawPublicKey())]);
+export const externalSigner = (verifier: string, key: SigningKey) => vec([sym('External'), addr(verifier), bytes(key.rawPublicKey())]);
 
 /** Sign an authorization entry the way OpenZeppelin's account expects: over the payload bound to account and rule. */
 export async function signEntry(s: RuleSigner, entry: xdr.SorobanAuthorizationEntry, validUntil: number) {
@@ -53,7 +59,7 @@ export async function invokeAs(s: RuleSigner, source: Keypair, contract: string,
 export interface Rule {
   name: string;
   token: string;
-  agent: Keypair;
+  agent: SigningKey;
   verifier: string;
   validDays: number;
   policies: [address: string, params: xdr.ScVal][];

@@ -4,7 +4,7 @@ import { server, submit } from './chain.ts';
 
 interface Code { wasm: string; hash: string; id?: string }
 const deployed = JSON.parse(readFileSync(new URL('../deployments.json', import.meta.url), 'utf8'));
-const contracts: Record<'account' | 'verifier' | 'payeeCap' | 'ozSpendingLimit' | 'ozRecipientGuard', Code> = deployed.contracts;
+const contracts: Record<'account' | 'verifier' | 'mlDsaVerifier' | 'payeeCap' | 'ozSpendingLimit' | 'ozRecipientGuard', Code> = deployed.contracts;
 export const XLM_SAC: string = deployed.xlm;
 /** Circle's testnet USDC: the classic asset and its Stellar Asset Contract, the x402 package's testnet default. */
 export const USDC: { sac: string; code: string; issuer: string } = deployed.usdc;
@@ -32,5 +32,5 @@ export async function ensureDeployed(payer: Keypair) {
     console.log(`  deployed ${c.wasm} as ${fresh}${c.id ? `: testnet no longer has ${c.id}` : ''}`);
     return fresh;
   };
-  return { accountWasmHash: contracts.account.hash, verifier: await id(contracts.verifier), payeeCap: await id(contracts.payeeCap), ozSpendingLimit: await id(contracts.ozSpendingLimit), ozRecipientGuard: await id(contracts.ozRecipientGuard) };
+  return { accountWasmHash: contracts.account.hash, verifier: await id(contracts.verifier), mlDsaVerifier: await id(contracts.mlDsaVerifier), payeeCap: await id(contracts.payeeCap), ozSpendingLimit: await id(contracts.ozSpendingLimit), ozRecipientGuard: await id(contracts.ozRecipientGuard) };
 }

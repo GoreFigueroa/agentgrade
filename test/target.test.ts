@@ -15,7 +15,7 @@ test('parses an account, a rule and a payee, with the agent key from the environ
   assert.equal(t.account, account);
   assert.equal(t.rule, 3);
   assert.equal(t.payee, payee);
-  assert.equal(t.agent?.publicKey(), agent.publicKey());
+  assert.deepEqual(t.agent?.rawPublicKey(), agent.rawPublicKey());
   assert.equal(t.amount, 1_000_000n);
   assert.equal(t.token, undefined);
   assert.equal(t.minRunwayDays, 7);
@@ -73,4 +73,11 @@ test('refuses a rule that is not scoped to one contract, unless a token is given
   const any = { ...rule([external(agent)]), context_type: ['Default'] };
   assert.throws(() => agentSigner(any, agent), /--token/);
   assert.deepEqual(agentSigner(any, agent, token), { verifier, token });
+});
+
+test('takes a post-quantum ML-DSA-44 key as mldsa44:<seed hex>', () => {
+  const seed = 'ab'.repeat(32);
+  const t = parseGradeArgs([account, '--rule', '3', '--payee', payee], { AGENT_SECRET: `mldsa44:${seed}` });
+  assert.equal(t.agent?.rawPublicKey().length, 32); // the commitment the account stores, not the 1,312-byte key
+  assert.throws(() => parseGradeArgs([account, '--rule', '3', '--payee', payee], { AGENT_SECRET: 'mldsa44:abcd' }), UsageError);
 });

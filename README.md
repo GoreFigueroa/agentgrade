@@ -8,7 +8,7 @@
 
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)
 **Live results, re-run on testnet every day: [gorefigueroa.github.io/agentgrade](https://gorefigueroa.github.io/agentgrade/)**  
-78 tests (TypeScript + Rust) · all 5 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+90 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 _Day 0 and day 60 are measured on testnet; days 61–65 are modelled from the live fee settings, and a test checks that the
 refusal day stays at 64–65 with rent 20% lower or 25% higher. See [The clock](#the-clock)._
@@ -50,9 +50,43 @@ After keepAlive: The same rule with the payee-cap policy
 Paid 0.1 XLM through x402: https://stellar.expert/explorer/testnet/tx/a5c52549b8035017e40ee397bb396f009dff5062de04e061787f3167038e5911
 ```
 
-**Deployed on testnet** (IDs in [`deployments.json`](deployments.json), wasm rebuilt byte for byte in CI): `payee-cap` [`CCB76BGP…`](https://stellar.expert/explorer/testnet/contract/CCB76BGP2HLAIGJQFKRGQ3FKQFFHAOMY4YAEWXWRIQHR6LNY3IDKAQZY), OpenZeppelin `spending_limit` [`CAMFMIHZ…`](https://stellar.expert/explorer/testnet/contract/CAMFMIHZGBG6WYPX53ARET3ZN3FZJW3VYG7T3K5LYNLK6QQACICJNH3C), OpenZeppelin `recipient_guard` [`CCWCNPCR…`](https://stellar.expert/explorer/testnet/contract/CCWCNPCR2ZU667WY4N3PVRCDVPFDUBYGEMPWD6WXLHCXRVPAKJLGPFGM), the Ed25519 verifier [`CAZ7NS6U…`](https://stellar.expert/explorer/testnet/contract/CAZ7NS6UOK3EFMJVHR4HIHOUZWOJGPGUUBOUSLIRP45GJUBT4CMRUM2D). Each demo run deploys its own smart account.
+**Deployed on testnet** (IDs in [`deployments.json`](deployments.json), wasm rebuilt byte for byte in CI): `payee-cap` [`CCB76BGP…`](https://stellar.expert/explorer/testnet/contract/CCB76BGP2HLAIGJQFKRGQ3FKQFFHAOMY4YAEWXWRIQHR6LNY3IDKAQZY), OpenZeppelin `spending_limit` [`CAMFMIHZ…`](https://stellar.expert/explorer/testnet/contract/CAMFMIHZGBG6WYPX53ARET3ZN3FZJW3VYG7T3K5LYNLK6QQACICJNH3C), OpenZeppelin `recipient_guard` [`CCWCNPCR…`](https://stellar.expert/explorer/testnet/contract/CCWCNPCR2ZU667WY4N3PVRCDVPFDUBYGEMPWD6WXLHCXRVPAKJLGPFGM), the Ed25519 verifier [`CAZ7NS6U…`](https://stellar.expert/explorer/testnet/contract/CAZ7NS6UOK3EFMJVHR4HIHOUZWOJGPGUUBOUSLIRP45GJUBT4CMRUM2D), the ML-DSA-44 verifier [`CBORUGBS…`](https://stellar.expert/explorer/testnet/contract/CBORUGBSGBUEIRUJLQ4EWHCHP2N3LSLSTPXRDKTO26IR3AGIB4R4BEAY). Each demo run deploys its own smart account.
 
 Details and options are in [How to run](#how-to-run).
+
+## Post-quantum agents (new in protocol 30)
+
+Protocol 30 (November 2026) let Soroban contracts verify ML-DSA signatures (NIST FIPS 204, [CAP-87](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md)).
+Can an agent sign its payments with a post-quantum key today, and still pay through x402?
+
+```sh
+npm run pq
+```
+
+It gives one account two agents with the same `payee-cap` rule, one signing with Ed25519 and one with ML-DSA-44,
+grades both, resets the clock and pays through x402 with the post-quantum key ([full log](docs/demo-run-2026-12-30-pq.txt)):
+
+| After `keepAlive`, testnet, Dec 30, 2026 | Ed25519 agent | ML-DSA-44 agent |
+|---|---|---|
+| Resource fee per payment | 18,638 stroops | 27,453 stroops (+47%) |
+| Eight checks (drain, expiry, rent clock, x402) | 8/8 | 8/8 |
+| First idle day x402 refuses it (modelled) | 64 | 63 |
+
+Post-quantum payment through the unmodified x402 facilitator: [`5b9cf4c9…`](https://stellar.expert/explorer/testnet/tx/5b9cf4c9f1a23a89137e38a5d70a3bdc7eed2302512b3e1614b3269267874eb7).
+
+- **OpenZeppelin's account can't store an ML-DSA key.** It caps a signer's key data at 256 bytes
+  (`MAX_EXTERNAL_KEY_SIZE`, in stellar-accounts 0.8.0 and v0.9.0-rc.1); an ML-DSA-44 key is 1,312 bytes, so
+  `add_context_rule` fails with `KeyDataTooLarge` (#3013). [`contracts/ml-dsa-verifier`](contracts/ml-dsa-verifier/src/lib.rs)
+  works within the cap: the account stores the key's SHA-256 (32 bytes), and each signature carries the key and the
+  2,420-byte signature, which the verifier checks against the commitment, then with the protocol 30 host function.
+- **So the cost moves from rent to bandwidth.** The account stores 32 bytes either way, so both agents pay the same
+  rent; the 3,732 bytes the post-quantum signature adds cost about 8,800 stroops on every payment. That still fits
+  under x402's 50,000-stroop ceiling, with less room for rent: the rent cliff comes at most a day earlier
+  (`a_post_quantum_agent_is_refused_at_most_a_day_earlier` in `contracts/agent-account/src/test.rs`).
+- Grade a post-quantum rule by address with `AGENT_SECRET=mldsa44:<seed hex>`; `npm run pq` saves the seed under
+  `.agentgrade/` and prints the command. The keyless `--readonly` grade works on it unchanged.
+- The owner key in the demo is still Ed25519, and transaction signatures on Stellar stay Ed25519: this makes the
+  agent's authorization post-quantum, not the network.
 
 ## Who hits this, and why now
 
@@ -205,7 +239,7 @@ jobs:
 
 - `npm test` and `npm run typecheck`: the grader's verdicts and argument parsing, the signature payload
   OpenZeppelin's account verifies, the runway arithmetic, which entries keep-alive extends, the keyless grade's key
-  shapes and policy matching, and that `wasm/` matches the hashes in `deployments.json`. Offline.
+  shapes and policy matching, the ML-DSA-44 key and signature layout, and that `wasm/` matches the hashes in `deployments.json`. Offline.
 - `cargo test`: the contracts, including the rent measurements above. Needs Rust;
   `rust-toolchain.toml` pins Rust 1.100.1 with the `wasm32v1-none` target. If `cargo` isn't found after installing rustup, add
   `~/.cargo/bin` to your `PATH`.
@@ -303,8 +337,9 @@ x402 payment through `payee-cap` [`a5c52549…`](https://stellar.expert/explorer
   that a rule can pass all eight checks, not as a replacement.
 - New here, as far as we found: grading "can't be drained" and "can pay" together on a live account, signing as the
   agent; the rent clock (rent-free for 60 idle days after `keepAlive`, refused by x402 from day 64–65); x402 refusing
-  `recipient_guard`, so no stock OpenZeppelin policy combination is both safe and payable; and why a policy whose
-  state grows keeps its fee above the ceiling.
+  `recipient_guard`, so no stock OpenZeppelin policy combination is both safe and payable; why a policy whose
+  state grows keeps its fee above the ceiling; that OpenZeppelin's account can't hold an ML-DSA key as is (256-byte
+  key cap); and a post-quantum agent that passes all eight checks and pays through x402, with what it costs.
 
 ## What's here
 
@@ -315,6 +350,9 @@ x402 payment through `payee-cap` [`a5c52549…`](https://stellar.expert/explorer
 - `contracts/oz-spending-limit`: OpenZeppelin's stock `spending_limit` policy, unchanged, wrapped to deploy.
 - `contracts/oz-recipient-guard`: OpenZeppelin's `recipient_guard`, unchanged, wrapped to deploy. It pins
   stellar-contracts commit `1f88887` (v0.9.0-rc.1, the last one on `soroban-sdk` 28) as a git dependency.
+- `contracts/ml-dsa-verifier`: a post-quantum signer for OpenZeppelin's account (ML-DSA-44 behind a SHA-256 key
+  commitment). It uses the protocol 30 host function, so it alone builds on `soroban-sdk` 30; the account calls it
+  across contracts, so the versions don't mix.
 - `contracts/agent-account`, `contracts/ed25519-verifier`: OpenZeppelin `stellar-accounts` 0.8.0, wrapped to deploy,
   plus the rent measurements. That release requires `soroban-sdk` 28, so the contracts use 28 rather than 30.
 - `wasm/`: the built contracts, as deployed. CI rebuilds them and checks they match byte for byte
@@ -345,12 +383,15 @@ run the unmodified `@x402/stellar` facilitator in-process. What isn't live:
   spent budget comes back up to 1/8 of a window later than an exact rolling window would allow.
 - The x402 facilitator runs inside the grader, with its default settings. A hosted facilitator configured with a
   higher fee ceiling would accept payments this grades as refused at the default cap.
-- The full eight-check grade needs the agent's secret key and supports only External Ed25519 signers. Without the
+- The full eight-check grade needs the agent's secret key and supports External Ed25519 and ML-DSA-44
+  (`contracts/ml-dsa-verifier`) signers. Without the
   key, `--readonly` reads the rent clock, the expiry and the policies, but can't run the drain or x402 checks.
 - `recipient_guard` comes from a release candidate pinned by commit, not a crates.io release.
 - `payee-cap` doesn't extend its own entries' lifetime; `keep-alive` does, as it extends every entry a payment
   touches.
-- Not built yet: grading OpenZeppelin's threshold policies, and a post-quantum owner key.
+- The ML-DSA verifier is unaudited and uses an empty FIPS 204 context. Its SHA-256 key commitment is as strong as
+  SHA-256's second-preimage resistance, which a quantum computer only weakens to about 128 bits.
+- Not built yet: grading OpenZeppelin's threshold policies, a post-quantum owner key, and ML-DSA-65/87.
 
 ## License
 

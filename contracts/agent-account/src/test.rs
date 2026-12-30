@@ -206,19 +206,44 @@ fn the_accounts_other_rules_dont_change_the_rent() {
     }
 }
 
+/// The first idle day x402 refuses a payment whose rent-free fee is `fee`, with rent scaled by `scale`.
+fn first_refused_day(fee: i64, scale: f64) -> u32 {
+    (60..=89)
+        .find(|&days| fee + (rent_after_idle(days) as f64 * scale) as i64 > X402_MAX_FEE)
+        .expect("refused before day 90")
+}
+
+/// Rent-free fees measured on testnet after keepAlive, payee-cap rule, same account, Dec 30, 2026: an Ed25519 agent
+/// and an ML-DSA-44 agent (contracts/ml-dsa-verifier), whose signature carries its 1,312-byte key and 2,420 bytes of
+/// signature (docs/demo-run-2026-12-30-pq.txt).
+const ED25519_CAPPED_FEE: i64 = 18_638;
+const ML_DSA_44_CAPPED_FEE: i64 = 27_453;
+
+#[test]
+fn a_post_quantum_agent_is_refused_at_most_a_day_earlier() {
+    // Both signers store a 32-byte key (the ML-DSA verifier stores a SHA-256 commitment), so they pay the same rent;
+    // only the post-quantum signature's size raises the fee, which leaves less room under x402's ceiling. With rent 18%
+    // or more above this model the two fall on the same day: each idle day's rent outweighs the signature.
+    assert_eq!(first_refused_day(ED25519_CAPPED_FEE, 1.0), 64);
+    assert_eq!(first_refused_day(ML_DSA_44_CAPPED_FEE, 1.0), 63);
+    for scale in [0.80, 0.90, 1.18, 1.25] {
+        let (ed, pq) = (
+            first_refused_day(ED25519_CAPPED_FEE, scale),
+            first_refused_day(ML_DSA_44_CAPPED_FEE, scale),
+        );
+        assert!(
+            pq <= ed && ed - pq <= 1,
+            "rent x{scale}: ed25519 day {ed}, ML-DSA-44 day {pq}"
+        );
+    }
+}
+
 #[test]
 fn x402_refuses_an_idle_agents_payment_by_day_65() {
     // Day 61 adds ~10,700 stroops of rent and each further idle day ~8,100, until the fee passes x402's ceiling:
     // day 64 as priced here. The model is within -10%..+15% of testnet's measurements; with rent anywhere from 20%
     // lower to 25% higher the first refused day is still 64 or 65.
-    let first_refused = |scale: f64| {
-        (60..=89)
-            .find(|&days| {
-                PAYMENT_FEE_WITHOUT_RENT + (rent_after_idle(days) as f64 * scale) as i64
-                    > X402_MAX_FEE
-            })
-            .expect("refused before day 90")
-    };
+    let first_refused = |scale: f64| first_refused_day(PAYMENT_FEE_WITHOUT_RENT, scale);
     assert_eq!(first_refused(1.0), 64);
     for scale in [0.80, 0.90, 1.18, 1.25] {
         assert!((64..=65).contains(&first_refused(scale)), "rent x{scale}");

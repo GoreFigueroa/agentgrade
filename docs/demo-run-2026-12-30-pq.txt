@@ -1,0 +1,46 @@
+$ npm run pq
+Creating a throwaway smart account on testnet with an Ed25519 agent and a post-quantum (ML-DSA-44) agent...
+  account https://stellar.expert/explorer/testnet/contract/CDOPDLLROVUHPLZWV6P7JPQYDBQJ6TFSFGQQT2Q2UYC5SGBR77GCR2BV
+  ML-DSA-44 verifier https://stellar.expert/explorer/testnet/contract/CBORUGBSGBUEIRUJLQ4EWHCHP2N3LSLSTPXRDKTO26IR3AGIB4R4BEAY
+New account: Ed25519 agent, payee-cap
+  ✔ Agent can pay its payee                  resource fee 554407 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✖ No rent top-ups while idle               payments pay rent now; run keep-alive
+  ✔ x402 accepts the payment at any fee      only a transfer event
+  ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 554507 stroops exceeds ceiling 50000 stroops
+New account: ML-DSA-44 agent (post-quantum), payee-cap
+  ✔ Agent can pay its payee                  resource fee 565934 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✖ No rent top-ups while idle               payments pay rent now; run keep-alive
+  ✔ x402 accepts the payment at any fee      only a transfer event
+  ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 566034 stroops exceeds ceiling 50000 stroops
+keepAlive extended 12 entries: https://stellar.expert/explorer/testnet/tx/4a1e8db3758253b30e3d1e1cccb384b5e25a528ed6e9ddf4599486403e365c26
+keepAlive extended 6 entries: https://stellar.expert/explorer/testnet/tx/a85f6f433e0b234e322d951615423684438dc2f2f606114b35180c1a8e9ee4ad
+After keepAlive: Ed25519 agent, payee-cap
+  ✔ Agent can pay its payee                  resource fee 18638 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✔ No rent top-ups while idle               until Feb 28, 2027 (60 days); run keep-alive before then
+  ✔ x402 accepts the payment at any fee      only a transfer event
+  ✔ x402 accepts it at the default fee cap   50,000 stroops
+After keepAlive: ML-DSA-44 agent (post-quantum), payee-cap
+  ✔ Agent can pay its payee                  resource fee 27453 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✔ No rent top-ups while idle               until Feb 28, 2027 (60 days); run keep-alive before then
+  ✔ x402 accepts the payment at any fee      only a transfer event
+  ✔ x402 accepts it at the default fee cap   50,000 stroops
+The post-quantum signature (1,312-byte key + 2,420-byte signature) costs 8815 stroops more per payment: 18638 → 27453 (+47%), of x402's 50,000.
+Paid 0.1 XLM through x402, signed with the ML-DSA-44 key: https://stellar.expert/explorer/testnet/tx/5b9cf4c9f1a23a89137e38a5d70a3bdc7eed2302512b3e1614b3269267874eb7
+Grade the post-quantum rule again by address:
+  AGENT_SECRET=$(cat .agentgrade/agent-CDOPDLLROVUHPLZWV6P7JPQYDBQJ6TFSFGQQT2Q2UYC5SGBR77GCR2BV.mldsa44) npm run grade -- CDOPDLLROVUHPLZWV6P7JPQYDBQJ6TFSFGQQT2Q2UYC5SGBR77GCR2BV --rule 2 --payee GDM7MGNDTX3MTF36A57XVW4KIZPLXDFJN3FLUWA2YA63EELMQDIMQ4T2

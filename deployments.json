@@ -25,6 +25,11 @@
       "wasm": "oz_recipient_guard.wasm",
       "hash": "fd7628b3a5cf001facb8c7de1b7c3fa9fc82e9bdeedfb7e36edae717bad90f0d",
       "id": "CCWCNPCR2ZU667WY4N3PVRCDVPFDUBYGEMPWD6WXLHCXRVPAKJLGPFGM"
+    },
+    "mlDsaVerifier": {
+      "wasm": "ml_dsa_verifier.wasm",
+      "hash": "cbff69e2974aa0b9f7c9b722e2749f79f446634cc5e29580836144e746afd191",
+      "id": "CBORUGBSGBUEIRUJLQ4EWHCHP2N3LSLSTPXRDKTO26IR3AGIB4R4BEAY"
     }
   },
   "usdc": {

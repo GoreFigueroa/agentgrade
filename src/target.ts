@@ -1,5 +1,7 @@
 import { parseArgs } from 'node:util';
 import { Keypair, StrKey } from '@stellar/stellar-sdk';
+import type { SigningKey } from './account.ts';
+import { mlDsa44Key } from './pq.ts';
 
 export interface GradeTarget {
   account: string;
@@ -9,8 +11,8 @@ export interface GradeTarget {
   token: string | undefined;
   /** A payment the agent should be allowed to make, in the token's smallest unit. */
   amount: bigint;
-  /** The agent's key; absent with --readonly. */
-  agent: Keypair | undefined;
+  /** The agent's key, Ed25519 or ML-DSA-44; absent with --readonly. */
+  agent: SigningKey | undefined;
   /** Grade without the agent's key: only what reading the chain can show. */
   readonly: boolean;
   /** The fewest rent-free idle days that pass. */
@@ -49,10 +51,12 @@ export function parseGradeArgs(args: string[], env: Record<string, string | unde
   if (!/^\d+$/.test(minRunway)) fail('min-runway: give whole days (--min-runway 14)');
   const readonly = values.readonly === true;
   const secret = env.AGENT_SECRET;
-  if (!readonly && (!secret || !StrKey.isValidEd25519SecretSeed(secret))) fail('AGENT_SECRET: set it to the agent key\'s S… secret (testnet only), or grade without it with --readonly');
+  const pq = /^mldsa44:([0-9a-f]{64})$/.exec(secret ?? '');
+  if (!readonly && !pq && (!secret || !StrKey.isValidEd25519SecretSeed(secret))) fail('AGENT_SECRET: set it to the agent key\'s S… secret, or mldsa44:<64 hex> for a post-quantum key (testnet only), or grade without it with --readonly');
+  const agent = readonly ? undefined : pq ? mlDsa44Key(Buffer.from(pq[1]!, 'hex')) : Keypair.fromSecret(secret!);
   return {
     account: account!, rule: Number(values.rule), payee: values.payee!, token: values.token,
-    amount: BigInt(values.amount ?? 1_000_000), agent: readonly ? undefined : Keypair.fromSecret(secret!), readonly,
+    amount: BigInt(values.amount ?? 1_000_000), agent, readonly,
     minRunwayDays: Number(minRunway),
   };
 }
@@ -67,9 +71,9 @@ export interface RuleView {
 }
 
 /** The verifier of the agent's External signer on this rule, and the token the rule is scoped to. */
-export function agentSigner(rule: RuleView, agent: Keypair, token?: string) {
+export function agentSigner(rule: RuleView, agent: SigningKey, token?: string) {
   const mine = rule.signers.find(([kind, , key]) => kind === 'External' && key instanceof Uint8Array && Buffer.from(key).equals(agent.rawPublicKey()));
-  if (!mine) throw new UsageError(`the agent key ${agent.publicKey()} is not a signer on this rule as an External Ed25519 signer`);
+  if (!mine) throw new UsageError('the agent key is not a signer on this rule (as an External signer)');
   const [kind, scoped] = rule.context_type;
   const resolved = token ?? (kind === 'CallContract' ? scoped as string : undefined);
   if (!resolved) throw new UsageError(`this rule is ${String(kind)}, not scoped to one contract: name the token with --token`);

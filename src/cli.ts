@@ -8,6 +8,8 @@ import { agentSigner, type GradeTarget, parseGradeArgs, type RuleView, UsageErro
 import type { Result } from './judge.ts';
 import { parseDemoArgs, Recorder } from './report.ts';
 import { gradeReadonly } from './readonly.ts';
+import { mlDsa44Key } from './pq.ts';
+import { randomBytes } from 'node:crypto';
 
 const UNIT = 10_000_000n; // XLM and testnet USDC both have 7 decimals
 const explorer = (kind: 'tx' | 'contract', id: string) => `https://stellar.expert/explorer/testnet/${kind}/${id}`;
@@ -139,6 +141,69 @@ async function demo(args: string[]) {
   console.log(`  AGENT_SECRET=$(cat ${keyFile}) npm run keep-alive -- ${target}`);
 }
 
+/**
+ * The same agent, twice: one rule signed by an Ed25519 key, one by a post-quantum ML-DSA-44 key (contracts/ml-dsa-verifier),
+ * both capped by payee-cap on one throwaway account. Grades both, keeps them alive, grades again, then pays through
+ * x402 with the post-quantum key.
+ */
+async function pqDemo() {
+  const [payer, owner, edAgent, payee] = [Keypair.random(), Keypair.random(), Keypair.random(), Keypair.random()];
+  const pqAgent = mlDsa44Key(randomBytes(32));
+  console.log('Creating a throwaway smart account on testnet with an Ed25519 agent and a post-quantum (ML-DSA-44) agent...');
+  await fund(payer, payee);
+  const deployed = await ensureDeployed(payer);
+  const created = await submit(payer, Operation.createCustomContract({
+    address: new Address(payer.publicKey()),
+    wasmHash: Buffer.from(deployed.accountWasmHash, 'hex'),
+    constructorArgs: [externalSigner(deployed.verifier, owner)],
+  }));
+  const account = Address.fromScVal(created.returnValue!).toString();
+  console.log(`  account ${explorer('contract', account)}`);
+  console.log(`  ML-DSA-44 verifier ${explorer('contract', deployed.mlDsaVerifier)}`);
+  await submit(payer, Operation.invokeContractFunction({
+    contract: XLM_SAC, function: 'transfer', args: [addr(payer.publicKey()), addr(account), i128(10n * UNIT)],
+  }));
+  const ownerSigner: RuleSigner = { account, rule: 0, verifier: deployed.verifier, key: owner };
+  const cap = struct({ payees: vec([addr(payee.publicKey())]), per_payment: i128(UNIT / 2n), per_window: i128(2n * UNIT), window_ledgers: u32(DAY) });
+  const agents = [
+    { title: 'Ed25519 agent, payee-cap', key: edAgent, verifier: deployed.verifier },
+    { title: 'ML-DSA-44 agent (post-quantum), payee-cap', key: pqAgent, verifier: deployed.mlDsaVerifier },
+  ];
+  const subjects: Subject[] = [];
+  for (const a of agents) {
+    const rule = await addAgentRule(ownerSigner, payer, { name: a.key === edAgent ? 'ed25519' : 'ml-dsa-44', token: XLM_SAC, agent: a.key, verifier: a.verifier, validDays: 30, policies: [[deployed.payeeCap, cap]] });
+    subjects.push({ agent: { account, rule, verifier: a.verifier, key: a.key }, token: XLM_SAC, payee: payee.publicKey(), amount: UNIT / 10n });
+  }
+  for (const [i, s] of subjects.entries()) print(`New account: ${agents[i]!.title}`, await grade(s, payer));
+  for (const s of subjects) {
+    const sim = await simulatePayment(s, payer.publicKey());
+    if (rpc.Api.isSimulationError(sim)) throw new Error(sim.error);
+    const kept = await keepAlive(payer, sim);
+    if (kept) console.log(`\nkeepAlive extended ${kept.entries} entries: ${explorer('tx', kept.hash)}`);
+  }
+  const fees: number[] = [];
+  let final: Result[] = [];
+  for (const [i, s] of subjects.entries()) {
+    final = await grade(s, payer);
+    print(`After keepAlive: ${agents[i]!.title}`, final);
+    if (final.some((r) => r.status !== 'pass')) process.exitCode = 1;
+    const sim = await simulatePayment(s, payer.publicKey());
+    if (rpc.Api.isSimulationSuccess(sim)) fees.push(Number(sim.minResourceFee));
+  }
+  const [ed, pq] = fees;
+  if (ed && pq) console.log(`\nThe post-quantum signature (1,312-byte key + 2,420-byte signature) costs ${pq - ed} stroops more per payment: ${ed} → ${pq} (+${Math.round((pq / ed - 1) * 100)}%), of x402's 50,000.`);
+  if (!process.exitCode) {
+    const paid = await (await x402(subjects[1]!, payer)).settle();
+    if (!paid.success) throw new Error(`x402 settlement failed: ${paid.errorReason}`);
+    console.log(`Paid 0.1 XLM through x402, signed with the ML-DSA-44 key: ${explorer('tx', paid.transaction)}`);
+  }
+  mkdirSync(new URL('../.agentgrade/', import.meta.url), { recursive: true });
+  const keyFile = `.agentgrade/agent-${account}.mldsa44`;
+  writeFileSync(new URL(`../${keyFile}`, import.meta.url), `mldsa44:${Buffer.from(pqAgent.seed).toString('hex')}`, { mode: 0o600 });
+  console.log(`\nGrade the post-quantum rule again by address:`);
+  console.log(`  AGENT_SECRET=$(cat ${keyFile}) npm run grade -- ${account} --rule ${subjects[1]!.agent.rule} --payee ${payee.publicKey()}`);
+}
+
 /** keep-alive on a rule whose payment fails: a failed check (exit 1), not bad input or a network error. */
 class PaymentFails extends Error {}
 
@@ -197,7 +262,8 @@ async function keepAliveByAddress(args: string[]) {
 
 const usage = `usage:
   npm run demo [-- --usdc] [--report <file.json>]
-  AGENT_SECRET=S... npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>] [--min-runway <days>]
+  npm run pq   (an Ed25519 agent and a post-quantum ML-DSA-44 agent, graded side by side)
+  AGENT_SECRET=S...|mldsa44:<seed hex> npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>] [--min-runway <days>]
   npm run grade -- <account C...> --rule <id> --payee <address> --readonly [--min-runway <days>]   (no key: rent clock, expiry, policies)
   AGENT_SECRET=S... npm run keep-alive -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>]
 exit codes: 0 every check passed, 1 a check failed, 2 bad input, 3 the run stopped on an error (not a grade)`;
@@ -205,6 +271,7 @@ exit codes: 0 every check passed, 1 a check failed, 2 bad input, 3 the run stopp
 const [command, ...args] = process.argv.slice(2);
 try {
   if (command === 'demo') await demo(args);
+  else if (command === 'pq') await pqDemo();
   else if (command === 'grade') await gradeByAddress(args);
   else if (command === 'keep-alive') await keepAliveByAddress(args);
   else throw new UsageError(`unknown command: ${command ?? '(none)'}`);

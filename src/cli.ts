@@ -134,7 +134,7 @@ async function demo(args: string[]) {
   }
   const target = `${account} --rule ${capped} --payee ${payee.publicKey()}`;
   console.log(`\nThe clock is running. These payments are rent-free for 60 idle days. From day 61 every payment pays rent again,`);
-  console.log(`and by day 64–65 the fee passes x402's ceiling at today's rent price (contracts/agent-account/src/test.rs).`);
+  console.log(`and after about two months idle (day 62–65, depending on testnet's rent price) the fee passes x402's ceiling (contracts/agent-account/src/test.rs).`);
   console.log(`\nGrade a rule again by address (${bare} no policy, ${stock} OZ spending_limit, ${guard} OZ recipient_guard, ${both} both, ${capped} payee-cap); add`);
   console.log(`--min-runway 14 to fail two weeks before rent starts:`);
   console.log(`  AGENT_SECRET=$(cat ${keyFile}) npm run grade -- ${target}`);

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>agentgrade: live on Stellar testnet</title>
-<meta name="description" content="Your agent's Stellar wallet passes every check today. Leave it idle, and by day 65 it can't pay. The latest live run on testnet.">
+<meta name="description" content="Your agent's Stellar wallet passes every check today. Leave it idle for about two months, and it can't pay. The latest live run on testnet.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22#141622%22/%3E%3Cpath d=%22M16.00 4.50 A11.5 11.5 0 1 1 6.04 21.75%22 fill=%22none%22 stroke=%22#3BD37A%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M6.04 21.75 A11.5 11.5 0 0 1 4.84 18.78%22 fill=%22none%22 stroke=%22#f5b454%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cline x1=%2216%22 y1=%2216%22 x2=%226.78%22 y2=%2218.30%22 stroke=%22#f4f4f5%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%226.78%22 cy=%2218.30%22 r=%222.2%22 fill=%22#f87171%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%223.2%22 fill=%22#f4f4f5%22/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="agentgrade: your agent's Stellar wallet can't pay by day 65">
+<meta property="og:title" content="agentgrade: your agent's Stellar wallet can't pay after about two months idle">
 <meta property="og:description" content="A preflight for agent wallets on Stellar: can the key drain the account, will x402 take its payments, and when does rent stop it. Re-run on testnet every day.">
 <meta property="og:url" content="https://gorefigueroa.github.io/agentgrade/">
 <meta property="og:image" content="https://gorefigueroa.github.io/agentgrade/og.jpg">
@@ -228,7 +228,7 @@
     <div class="rails">
       <div class="hero-in pad">
         <span class="live" id="live"><i></i><span id="live-text">Loading the latest testnet run</span></span>
-        <h1>Your agent's Stellar wallet passes every check today. <span>Leave it idle, and <em>by day&nbsp;65 it can't pay.</em></span></h1>
+        <h1>Your agent's Stellar wallet passes every check today. <span>Leave it idle for <em>about two months, and it can't pay.</em></span></h1>
         <div class="hero-foot">
           <p class="lead">agentgrade signs as the agent on a live OpenZeppelin smart account: can its key drain the account, will the
             unmodified x402 facilitator take its payments, and how many idle days are left before rent pushes the fee past x402's ceiling.</p>
@@ -254,7 +254,8 @@
       <div class="chap-head pad">
         <div><div class="eyebrow"><span>01</span>Graded live</div><h2 id="graded-title">Five ways to give an agent a token. One passes all eight checks.</h2></div>
         <div class="claim"><p>The same agent key gets five rules on one fresh account. Every check is a simulation the agent signs, or the x402
-          facilitator's own verdict. No stock OpenZeppelin policy combination is both safe and payable.</p>
+          facilitator's own verdict. No stock OpenZeppelin policy combination is both safe and payable. Fees follow testnet's rent price,
+          which changes from day to day, so they differ from the README's dated runs; the verdicts don't.</p>
           <a class="more" href="https://github.com/GoreFigueroa/agentgrade#what-it-checks">What each check does <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
       <div class="figure">
@@ -316,14 +317,14 @@
       <div class="figure">
         <figure class="win clock" style="margin:0">
           <div class="chart-wrap">
-            <div class="chart wait" id="chart" role="img" aria-label="The fee stays flat until day 60, then rises past the 50,000 stroop ceiling on day 64"></div>
+            <div class="chart wait" id="chart" role="img" aria-label="The fee stays flat until day 60, then rises past the 50,000 stroop ceiling on day 64 at Dec 25's rent price"></div>
             <div class="axis" id="axis"></div>
           </div>
           <ol class="steps">
             <li><b>keep-alive pays rent 90 days ahead</b><span>The fee drops to the rent-free price, measured in this run.</span></li>
             <li><b>60 idle days, no rent</b><span>The account only tops up an entry with under 29 days left.</span></li>
             <li><b>Day 61, rent comes back</b><span>About 10,700 stroops, then about 8,100 more each idle day.</span></li>
-            <li><b>Day 64, x402 refuses the payment</b><span>The fee passes 50,000. Days 61–65 are modelled in the repo's tests; the day stays 64–65 with rent 20% lower or 25% higher.</span></li>
+            <li><b>About two months idle, x402 refuses the payment</b><span>The fee passes 50,000: day 64 at Dec 25's rent price, day 63 at Dec 30's (1.77× higher). Days 61 on are modelled in the repo's tests, which keep it at day 62–65 for rent from 20% lower to 3× higher; the chart uses Dec 25's price.</span></li>
             <li><b>--min-runway 14 fails CI two weeks before</b><span>Then keep-alive resets it; anyone can pay for that.</span></li>
           </ol>
         </figure>
@@ -450,7 +451,7 @@
     </section>
 
     <section class="close pad">
-      <h2>Safe today isn't payable on day 65. <span>Grade it every week.</span></h2>
+      <h2>Safe today isn't payable two months from now. <span>Grade it every week.</span></h2>
       <div class="ctas"><a class="btn btn-light" href="https://github.com/GoreFigueroa/agentgrade">Read the README</a><a class="btn btn-ghost" href="#ci">Add it to CI</a></div>
     </section>
   </div>

@@ -226,7 +226,7 @@ fn a_post_quantum_agent_is_refused_at_most_a_day_earlier() {
     // or more above this model the two fall on the same day: each idle day's rent outweighs the signature.
     assert_eq!(first_refused_day(ED25519_CAPPED_FEE, 1.0), 64);
     assert_eq!(first_refused_day(ML_DSA_44_CAPPED_FEE, 1.0), 63);
-    for scale in [0.80, 0.90, 1.18, 1.25] {
+    for scale in [0.80, 0.90, 1.18, 1.25, 1.77, 2.0] {
         let (ed, pq) = (
             first_refused_day(ED25519_CAPPED_FEE, scale),
             first_refused_day(ML_DSA_44_CAPPED_FEE, scale),
@@ -239,13 +239,16 @@ fn a_post_quantum_agent_is_refused_at_most_a_day_earlier() {
 }
 
 #[test]
-fn x402_refuses_an_idle_agents_payment_by_day_65() {
+fn x402_refuses_an_idle_agents_payment_around_two_months_idle() {
     // Day 61 adds ~10,700 stroops of rent and each further idle day ~8,100, until the fee passes x402's ceiling:
-    // day 64 as priced here. The model is within -10%..+15% of testnet's measurements; with rent anywhere from 20%
-    // lower to 25% higher the first refused day is still 64 or 65.
+    // day 64 as priced here (Dec 25's rent price). The model was within -10%..+18% of testnet's Dec 25 and Dec 27
+    // measurements. On Dec 30 testnet charged 1.77x the model for a new account's first payment (446,797 - 16,089
+    // stroops vs 243,953, docs/demo-run-2026-12-30.txt): day 63. With rent anywhere from 20% lower to 3x higher the
+    // first refused day is 62 to 65.
     let first_refused = |scale: f64| first_refused_day(PAYMENT_FEE_WITHOUT_RENT, scale);
     assert_eq!(first_refused(1.0), 64);
-    for scale in [0.80, 0.90, 1.18, 1.25] {
-        assert!((64..=65).contains(&first_refused(scale)), "rent x{scale}");
+    assert_eq!(first_refused(1.77), 63);
+    for scale in [0.80, 0.90, 1.18, 1.25, 1.5, 2.0, 3.0] {
+        assert!((62..=65).contains(&first_refused(scale)), "rent x{scale}");
     }
 }

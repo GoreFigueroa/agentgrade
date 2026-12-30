@@ -88,6 +88,21 @@ Post-quantum payment through the unmodified x402 facilitator: [`5b9cf4c9…`](ht
 - The owner key in the demo is still Ed25519, and transaction signatures on Stellar stay Ed25519: this makes the
   agent's authorization post-quantum, not the network.
 
+## State of agent wallets on Stellar testnet
+
+`npm run census` finds every OpenZeppelin smart account on testnet and grades its rules without any of their keys. Full
+report: [`report/STATE_OF_AGENT_WALLETS.md`](report/STATE_OF_AGENT_WALLETS.md). Run of Dec 30, 2026:
+
+- **[97,369 accounts](report/census-accounts.csv)** on [508 account codes](report/census-codes.json), found by scanning the
+  testnet history archive; [46,483 (47.7%) are archived](report/census.json). This project's own 45 are left out below.
+- **[18,022 live accounts](report/census.json) have a rule besides their first.** Of those [24,341 extra rules](report/census-rules.csv),
+  78.3% never expire, 18.7% have no policy and 4,062 have neither.
+- **Graded on the fork with one throwaway key:** of [121 sampled rules scoped to one token](report/census.json), 50 (41.3%)
+  let it pay an address no rule names and 14 (11.6%) let it send the whole balance. 44 of the 50 that paid emitted a
+  policy event, so x402 would refuse them.
+- **The rent clock:** on [94.6% of rules](report/census.json) the next payment pays a rent top-up or must restore an
+  archived entry first.
+
 ## Who hits this, and why now
 
 - **Dec 10, 2026:** [`@x402/stellar` 2.34.0](https://www.npmjs.com/package/@x402/stellar) ships with a 50,000-stroop
@@ -384,6 +399,9 @@ x402 payment through `payee-cap` [`a5c52549…`](https://stellar.expert/explorer
 - `wasm/`: the built contracts, as deployed. CI rebuilds them and checks they match byte for byte
   (`scripts/check-wasm.sh`).
 - `src/`: the grader, the account signer, `keepAlive`, and the deploy-if-missing step.
+- `fork/`: the keyless engine behind `--fork` and the census: live testnet state forked into a soroban-sdk 30 test
+  environment, the rule's signers swapped for throwaway keys.
+- `scripts/census-*.ts` and `report/`: the census (`npm run census`), its data and the report written from it.
 - `docs/`: the demo logs the numbers above come from.
 - `site/`: the live page, including a box that runs the keyless grade in the browser against testnet
   (`site/check.js`, the same reads as `src/readonly.ts`; `test/site.test.ts` keeps their verdicts and policy hashes

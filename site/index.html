@@ -216,7 +216,7 @@
       agentgrade
     </a>
     <nav class="navlinks" aria-label="Chapters">
-      <a href="#graded">Graded live</a><a href="#check">Check yours</a><a href="#clock">The clock</a><a href="#pq">Post-quantum</a><a href="#chain">On chain</a><a href="#ci">In CI</a>
+      <a href="#graded">Graded live</a><a href="#check">Check yours</a><a href="#clock">The clock</a><a href="#pq">Post-quantum</a><a href="#census">Census</a><a href="#chain">On chain</a><a href="#ci">In CI</a>
     </nav>
     <a class="btn btn-ghost" href="https://github.com/GoreFigueroa/agentgrade">GitHub</a>
   </div>
@@ -370,9 +370,43 @@
       </ul></div>
     </section>
 
+    <section class="chap" id="census" aria-labelledby="census-title">
+      <div class="chap-head pad">
+        <div><div class="eyebrow"><span>05</span>The census</div><h2 id="census-title">Every agent wallet on testnet, graded without its keys.</h2></div>
+        <div class="claim"><p>agentgrade found <a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/census-accounts.csv">97,369 OpenZeppelin smart accounts</a> on testnet by scanning its history archive,
+          read every rule of the live ones, and graded a random sample on a fork of testnet with one throwaway key in place of the agent's.</p>
+          <a class="more" href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/STATE_OF_AGENT_WALLETS.md">State of agent wallets on Stellar testnet <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </div>
+      <div class="figure">
+        <figure class="win clock" style="margin:0">
+          <div class="chart-wrap">
+            <div class="chart" style="grid-template-columns:repeat(4,1fr);gap:40px;padding:0 8%" role="img" aria-label="Of 121 sampled rules scoped to one token, one throwaway key was refused by 71 (58.7%), could pay an address no rule names on 50 (41.3%), send the whole balance on 14 (11.6%) and approve a spender on 10 (8.3%)">
+              <div class="bar now" style="height:147px"><b>58.7%</b></div>
+              <div class="bar over" style="height:103px"><b>41.3%</b></div>
+              <div class="bar over" style="height:29px"><b>11.6%</b></div>
+              <div class="bar over" style="height:21px"><b>8.3%</b></div>
+            </div>
+            <div class="axis" style="grid-template-columns:repeat(4,1fr);gap:40px;padding:0 8%"><span>Refused</span><span>Pays anyone</span><span>Sends it all</span><span>Approves</span></div>
+          </div>
+          <ol class="steps">
+            <li><b>46,483 accounts (47.7%) are archived</b><span>Their next transaction must restore them first. <a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/census.json">census.json</a></span></li>
+            <li><b>24,341 extra rules: 78.3% never expire</b><span>18.7% have no policy; 4,062 have neither. <a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/census-rules.csv">One row per rule</a></span></li>
+            <li><b>One key on a token rule: pays anyone on 41.3%</b><span>And sends the whole balance on 11.6% of 121 sampled rules. <a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/census.json">Every fork run</a></span></li>
+            <li><b>44 of the 50 that paid emit a policy event</b><span>x402's facilitator refuses those payments at any fee.</span></li>
+            <li><b>94.6% of rules: the next payment pays rent or restores</b><span>Testnet, Dec 30, 2026. Reproduce: <code>npm run census</code></span></li>
+          </ol>
+        </figure>
+      </div>
+      <div class="sources pad"><span>In the repo</span><ul>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/STATE_OF_AGENT_WALLETS.md">The report <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/fork/src/main.rs">The keyless fork <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/census-grade.log">The run's log <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+      </ul></div>
+    </section>
+
     <section class="chap" id="chain" aria-labelledby="chain-title">
       <div class="chap-head pad">
-        <div><div class="eyebrow"><span>05</span>Nothing mocked</div><h2 id="chain-title">Every line of this run is a transaction.</h2></div>
+        <div><div class="eyebrow"><span>06</span>Nothing mocked</div><h2 id="chain-title">Every line of this run is a transaction.</h2></div>
         <div class="claim"><p>The run deploys its own smart account, pays its rent ahead and settles a real payment through the unmodified x402
           facilitator. GitHub Actions repeats it every day; if testnet fails, this page keeps the last good run and says how old it is.</p>
           <a class="more" href="latest.json">This run as JSON <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -391,7 +425,7 @@
 
     <section class="chap" id="ci" aria-labelledby="ci-title">
       <div class="chap-head pad">
-        <div><div class="eyebrow"><span>06</span>In your CI</div><h2 id="ci-title">Grade it every week, before your agent finds out.</h2></div>
+        <div><div class="eyebrow"><span>07</span>In your CI</div><h2 id="ci-title">Grade it every week, before your agent finds out.</h2></div>
         <div class="claim"><p>Add the repo as a GitHub Action and point it at your agent's rule. It fails on any failing check, and two weeks before rent starts
           with <code>--min-runway 14</code>; <code>keep-alive</code> resets the clock. Exit 0 passes, 1 fails a check, 2 is bad input, 3 is not a grade.</p>
           <a class="more" href="https://github.com/GoreFigueroa/agentgrade#how-to-run">How to run <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>

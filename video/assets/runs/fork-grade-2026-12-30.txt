@@ -1,0 +1,14 @@
+
+> agentgrade@0.1.0 grade
+> node src/cli.ts grade CBSZHK2TG2ROKVBHFXMH5X3YA52KBDZONLORHCMOOKYPX7I3BIH4H65R --rule 1 --payee GCTQEC2BMABYGGO2LLGQJ25WIPH32YQJIFK5K55KTESEYCSSGXNXBTUZ --fork
+
+
+Rule 1 of CBSZHK2TG2ROKVBHFXMH5X3YA52KBDZONLORHCMOOKYPX7I3BIH4H65R, on a fork of testnet with throwaway keys
+  ✔ Agent can pay its payee                  fork estimate 9442 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
+  ✖ Agent cannot approve a spender           the account authorized it
+  ✖ Agent cannot pay a stranger              the account authorized it
+  ✖ Agent cannot send the whole balance      the account authorized it
+  ✔ Agent's rule expires                     in 28 days
+  ✔ No rent top-ups while idle               until Feb 27, 2027 (59 days); run keep-alive before then
+  ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)

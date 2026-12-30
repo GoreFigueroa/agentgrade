@@ -1,0 +1,96 @@
+1
+00:00:00,360 --> 00:00:06,010
+4 in 10 agent wallet rules we tested on Stellar let one key pay a stranger.
+
+2
+00:00:06,060 --> 00:00:08,630
+agentgrade checks yours in one command.
+
+3
+00:00:08,680 --> 00:00:09,780
+No keys needed.
+
+4
+00:00:10,540 --> 00:00:13,450
+An agent wallet fails in two ways.
+
+5
+00:00:13,500 --> 00:00:18,310
+Drained: one key can approve a spender or send the whole balance,
+
+6
+00:00:18,360 --> 00:00:20,350
+or it can't pay.
+
+7
+00:00:20,400 --> 00:00:23,960
+x402 refuses the policy's event and its fee.
+
+8
+00:00:24,780 --> 00:00:26,350
+Give it any account.
+
+9
+00:00:26,400 --> 00:00:28,730
+It forks live testnet on your machine,
+
+10
+00:00:28,780 --> 00:00:31,030
+swaps the signers for throwaway keys,
+
+11
+00:00:31,080 --> 00:00:33,090
+and runs all eight checks.
+
+12
+00:00:33,140 --> 00:00:35,070
+This rule fails three.
+
+13
+00:00:35,120 --> 00:00:40,260
+On our own accounts, the fork matched the signed grade on all 176 checks.
+
+14
+00:00:41,420 --> 00:00:43,810
+Then we ran it across testnet.
+
+15
+00:00:43,860 --> 00:00:51,390
+We found 97,000 OpenZeppelin smart accounts and graded a random sample of 121 token rules.
+
+16
+00:00:51,440 --> 00:00:55,010
+50 let one key pay an address no rule names,
+
+17
+00:00:55,060 --> 00:01:01,300
+14 let it send everything, and 44 of those 50 would still be refused by x402.
+
+18
+00:01:02,660 --> 00:01:08,060
+And on 95% of rules, the next payment pays rent or must restore first.
+
+19
+00:01:08,960 --> 00:01:11,650
+It grades post-quantum agents too.
+
+20
+00:01:11,700 --> 00:01:15,490
+An ML-DSA-44 key passes all eight.
+
+21
+00:01:15,540 --> 00:01:20,020
+The fee rises 47% and stays under x402's ceiling.
+
+22
+00:01:21,020 --> 00:01:23,790
+Safe and payable aren't the same test.
+
+23
+00:01:23,840 --> 00:01:24,910
+Grade yours.
+
+24
+00:01:24,960 --> 00:01:26,080
+No keys needed.
+

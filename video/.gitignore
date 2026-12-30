@@ -5,3 +5,4 @@ renders/
 assets/vo/*.wav
 .thumbnails/
 .waveform-cache/
+.*hf-transaction*/

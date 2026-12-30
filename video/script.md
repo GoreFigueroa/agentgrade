@@ -1,16 +1,15 @@
-# Voiceover (v5, English; ElevenLabs voice Eric, model eleven_v4: vo/generate.py)
+# Voiceover (v6, English; ElevenLabs voice Eric, model eleven_v4: vo/generate.py)
 
-Pronunciation: "x402" as "x four-oh-two"; "agentgrade" as "agent grade". `vo/transcribe.py` reads every line back with
-speech-to-text; `vo/captions.py` turns the word timings into `agentgrade-demo-v5.en.srt`.
+Pronunciation: "x402" as "x four-oh-two"; "agentgrade" as "agent grade"; "ML-DSA-44" as "M L D S A forty-four". `vo/transcribe.py`
+reads every line back with speech-to-text (all 7 verbatim, Dec 30); `vo/captions.py` writes `agentgrade-demo-v6.en.srt`.
+Numbers spoken rounded ("ninety-seven thousand", "ninety-five percent") are shown exact on screen (97,369; 94.6%).
 
 | Scene | Line |
 |---|---|
-| hook | Your agent's Stellar wallet passes every check today. By day sixty-five, it can't pay. |
-| drain | With a token rule and no policy, the agent can approve a spender, pay a stranger, or send the whole balance. |
-| unpayable | OpenZeppelin's stock spending limit is safer. But its fee is over x four-oh-two's ceiling, and it emits an event x four-oh-two won't accept. So every payment is refused. |
-| title | So I built agent grade: a preflight for agent wallets. |
-| grade | It signs as the agent and checks eight things on testnet. No policy: drainable. The stock policy: x four-oh-two refuses it. Payee cap passes all eight. |
-| proof | Here's a real x four-oh-two payment on testnet. |
-| clock | But rent is a clock. After keep alive, payments are rent-free for sixty idle days. On day sixty-one, rent comes back. By day sixty-five, the fee passes x four-oh-two's ceiling, and the agent can't pay. Agent grade gives you the date, and keep alive resets it. |
-| hood | Under the hood: OpenZeppelin smart accounts, a Soroban policy with a rolling window, and the facilitator's own checks. |
-| close | Safe today isn't payable on day sixty-five. Grade it every week. |
+| hook | Four in ten agent wallet rules we tested on Stellar let one key pay a stranger. Agent grade checks yours in one command. No keys needed. |
+| modes | An agent wallet fails in two ways. Drained: one key can approve a spender, or send the whole balance. Or it can't pay: x four-oh-two refuses the policy's event, and its fee. |
+| fork | Give it any account. It forks live testnet on your machine, swaps the signers for throwaway keys, and runs all eight checks. This rule fails three. On our own accounts, the fork matched the signed grade on all one hundred seventy-six checks. |
+| census | Then we ran it across testnet. We found ninety-seven thousand OpenZeppelin smart accounts, and graded a random sample of a hundred and twenty-one token rules. Fifty let one key pay an address no rule names. Fourteen let it send everything. And forty-four of those fifty would still be refused by x four-oh-two. |
+| rent | And on ninety-five percent of rules, the next payment pays rent, or must restore first. |
+| pq | It grades post-quantum agents too. An M L D S A forty-four key passes all eight. The fee rises forty-seven percent, and stays under x four-oh-two's ceiling. |
+| close | Safe and payable aren't the same test. Grade yours. No keys needed. |

@@ -1,0 +1,94 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; color: #f4f4f5; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+    #md-title { position: absolute; left: 110px; top: 70px; font: 500 80px/1 "Inter", sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+    #md-title span { display: inline-block; margin-right: 20px; }
+    .md-pan { position: absolute; top: 200px; width: 836px; height: 740px; border-radius: 22px; border: 1px solid rgba(255,255,255,.14); background: rgba(16,17,19,.72); overflow: hidden; }
+    #md-l { left: 96px; } #md-r { left: 988px; }
+    .md-pan h2 { position: absolute; left: 44px; top: 40px; font: 500 60px/1 "Inter", sans-serif; letter-spacing: -.03em; color: #f87171; }
+    .md-pan h4 { position: absolute; left: 44px; top: 116px; font: 500 28px/1 "Geist Mono", monospace; color: #9a9aa4; white-space: nowrap; }
+    .md-pan svg { position: absolute; left: 0; top: 0; overflow: visible; }
+    .dr { fill: none; stroke: rgba(244,244,245,.85); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .dr.f { stroke: rgba(244,244,245,.4); }
+    .wr { fill: none; stroke: #f87171; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .row { position: absolute; left: 404px; white-space: nowrap; }
+    .row b { font: 500 33px/1 "Inter", sans-serif; letter-spacing: -.02em; display: block; }
+    .row b i { font-style: normal; color: #f87171; margin-right: 12px; }
+    .row span { display: block; margin-top: 10px; font: 500 28px/1 "Geist Mono", monospace; color: #f87171; }
+    #md-bars { position: absolute; left: 44px; top: 196px; width: 748px; }
+    .bl { font: 500 30px/1 "Geist Mono", monospace; color: #b4b4bc; margin-bottom: 14px; white-space: nowrap; }
+    .bl b { color: #f4f4f5; font-weight: 500; }
+    .bar { position: relative; height: 56px; border-radius: 8px; margin-bottom: 34px; transform-origin: 0 50%; }
+    #md-ceil { position: absolute; top: 34px; bottom: -40px; width: 0; border-left: 2px dashed rgba(244,244,245,.75); }
+    #md-ceil b { position: absolute; left: 12px; bottom: -6px; font: 500 28px/1 "Geist Mono", monospace; color: #f4f4f5; white-space: nowrap; }
+    #md-x { position: absolute; right: 0; top: 0; height: 56px; display: flex; align-items: center; padding-right: 18px; font: 500 34px/1 "Geist Mono", monospace; color: #141517; }
+    .code { position: absolute; left: 44px; width: 748px; border-radius: 12px; border: 1px solid rgba(248,113,113,.55); background: rgba(248,113,113,.08); padding: 18px 22px; }
+    .code b { display: block; font: 500 28px/1 "Inter", sans-serif; color: #f4f4f5; margin-bottom: 12px; }
+    .code span { font: 500 28px/1.25 "Geist Mono", monospace; color: #f87171;  }
+    #md-chip { position: absolute; left: 110px; top: 972px; font: 500 28px/1 "Inter", sans-serif; color: #b4b4bc; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+    #md-chip i { width: 10px; height: 10px; border-radius: 50%; background: #f5b041; }
+  </style>
+  <div id="root" data-composition-id="v6modes" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="md-title"><span id="md-t1">Two</span><span id="md-t2">ways</span><span id="md-t3">an</span><span id="md-t4">agent</span><span id="md-t5">wallet</span><span id="md-t6">fails.</span></div>
+
+    <div id="md-l" class="md-pan">
+      <h2 id="md-lh">Drained</h2>
+      <h4 id="md-ls">token rule, no policy · rule 1 of CBSZHK…H65R</h4>
+      <svg width="836" height="740" viewBox="0 0 836 740">
+        <g id="md-key"><circle class="dr" pathLength="1" cx="80" cy="440" r="26" /><circle class="dr f" pathLength="1" cx="80" cy="440" r="9" /><path class="dr" pathLength="1" d="M106 440 H176 M156 440 V458 M170 440 V454" /></g>
+        <path class="dr f" pathLength="1" d="M186 440 H206" />
+        <g id="md-vault"><rect class="dr" pathLength="1" x="210" y="370" width="140" height="140" rx="14" /><circle class="dr" pathLength="1" cx="280" cy="440" r="38" /><circle class="dr f" pathLength="1" cx="280" cy="440" r="11" /></g>
+        <path id="md-w1" class="wr" pathLength="1" d="M350 440 L372 440 L372 282 L392 282" />
+        <path id="md-w2" class="wr" pathLength="1" d="M350 440 L392 440" />
+        <path id="md-w3" class="wr" pathLength="1" d="M350 440 L372 440 L372 598 L392 598" />
+      </svg>
+      <div class="row" id="md-r1" style="top:252px"><b><i>✖</i>Approves a spender</b><span>the account authorized it</span></div>
+      <div class="row" id="md-r2" style="top:410px"><b><i>✖</i>Pays a stranger</b><span>the account authorized it</span></div>
+      <div class="row" id="md-r3" style="top:568px"><b><i>✖</i>Sends the whole balance</b><span>the account authorized it</span></div>
+    </div>
+
+    <div id="md-r" class="md-pan">
+      <h2 id="md-rh">Can't pay</h2>
+      <h4 id="md-rs">OpenZeppelin's stock spending_limit · rule 3</h4>
+      <div id="md-bars">
+        <div class="bl" id="md-bl">payment fee, <b>stroops</b></div>
+        <div class="bar" id="md-bar" style="width:748px; background:#f87171"><div id="md-x">237,967</div></div>
+        <div id="md-ceil" style="left:157px"><b>x402 ceiling 50,000</b></div>
+      </div>
+      <div class="code" id="md-c1" style="top:400px"><b>x402 refuses the policy's event</b><span>invalid_exact_stellar_payload_<wbr />event_not_transfer</span></div>
+      <div class="code" id="md-c2" style="top:560px"><b>…and its fee</b><span>invalid_exact_stellar_payload_<wbr />fee_exceeds_maximum</span></div>
+    </div>
+
+    <div id="md-chip"><i></i>Real results (signed grade, testnet, Dec 30, 2026), drawn as animation</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const T = (id) => "#md-t" + id;
+    tl.fromTo([1, 2, 3, 4, 5, 6].map(T), { yPercent: 100, clipPath: "inset(0% -8% 100% -8%)" }, { yPercent: 0, clipPath: "inset(-20% -8% -25% -8%)", duration: 0.7, ease: "expo.out", stagger: 0.06 }, 0.1);
+    tl.fromTo(["#md-l", "#md-r"], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out", stagger: 0.12 }, 0.6);
+    tl.fromTo(["#md-lh", "#md-ls", "#md-rh", "#md-rs"], { opacity: 0 }, { opacity: 0.35 }, 0.6);
+    tl.fromTo("#md-chip", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.0);
+    // "Drained" (3.3): left panel lights, key and vault draw, three red wires fire to the rows.
+    tl.to(["#md-lh", "#md-ls"], { opacity: 1, duration: 0.3 }, 3.2);
+    tl.to("#md-r", { opacity: 0.45, duration: 0.4 }, 3.2);
+    tl.fromTo("#md-key .dr, #md-l .dr.f", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.05 }, 3.3);
+    tl.fromTo("#md-vault .dr", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut", stagger: 0.06 }, 3.6);
+    [["1", 4.9], ["2", 5.9], ["3", 6.6]].forEach(([k, t]) => {
+      tl.fromTo("#md-w" + k, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.35, ease: "power2.inOut" }, t);
+      tl.fromTo("#md-r" + k, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, t + 0.25);
+    });
+    // "Can't pay" (8.8): right panel lights, the fee bar grows past the ceiling, both refusal codes stamp.
+    tl.to("#md-r", { opacity: 1, duration: 0.4 }, 8.4);
+    tl.to("#md-l", { opacity: 0.45, duration: 0.4 }, 8.4);
+    tl.to(["#md-rh", "#md-rs"], { opacity: 1, duration: 0.3 }, 8.4);
+    tl.fromTo("#md-bl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 8.6);
+    tl.fromTo("#md-ceil", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 8.7);
+    tl.fromTo("#md-bar", { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: "power2.inOut" }, 8.9);
+    tl.fromTo("#md-x", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 10.0);
+    tl.fromTo("#md-c1", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 10.4);
+    tl.fromTo("#md-c2", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 11.7);
+    tl.to("#root", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 13.85);
+    window.__timelines["v6modes"] = tl;
+  </script>
+</template>

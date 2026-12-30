@@ -1,0 +1,70 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; color: #f4f4f5; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+    #fk-title { position: absolute; left: 110px; top: 62px; font: 500 72px/1 "Inter", sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+    #fk-title span { display: inline-block; margin-right: 18px; }
+    #fk-title .g { color: #3BD37A; }
+    #fk-win { position: absolute; left: 96px; top: 172px; width: 1728px; height: 640px; border-radius: 18px; background: rgba(11,12,14,.92); border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 40px 80px -30px rgba(0,0,0,.85); overflow: hidden; transform-origin: 50% 0%; }
+    #fk-bar { height: 52px; border-bottom: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; gap: 10px; padding: 0 22px; }
+    #fk-bar i { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.18); }
+    #fk-bar span { margin-left: 18px; font: 500 26px/1 "Geist Mono", monospace; color: #9a9aa4; }
+    #fk-body { padding: 26px 40px; font: 500 30px/46px "Geist Mono", monospace; }
+    #fk-body > div { position: relative; white-space: pre; height: 46px; }
+    #fk-cmd, #fk-hd { margin-bottom: 14px; }
+    .p { color: #3BD37A; } .d { color: #9a9aa4; } .ok { color: #3BD37A; } .no { color: #f87171; } .h { color: #f4f4f5; }
+    .hl { position: absolute; left: -40px; right: -40px; top: 0; height: 46px; background: rgba(248,113,113,.14); border-left: 4px solid #f87171; transform-origin: 0 50%; }
+    #fk-ul { position: absolute; height: 3px; background: #3BD37A; top: 42px; transform-origin: 0 50%; }
+    #fk-type { display: inline-block; overflow: hidden; vertical-align: top; }
+    #fk-badge { position: absolute; left: 96px; top: 846px; width: 1728px; height: 116px; display: flex; align-items: center; gap: 36px; padding: 0 40px; border-radius: 18px;
+      border: 1px solid rgba(59,211,122,.5); background: rgba(59,211,122,.08); }
+    #fk-badge b { font: 500 84px/1 "Inter", sans-serif; letter-spacing: -.04em; color: #3BD37A; white-space: nowrap; }
+    #fk-badge span { font: 500 34px/1.2 "Inter", sans-serif; color: #f4f4f5; }
+    #fk-badge em { font-style: normal; display: block; font: 500 28px/1.3 "Geist Mono", monospace; color: #9a9aa4; margin-top: 6px; }
+    #fk-chip { position: absolute; left: 110px; top: 990px; font: 500 28px/1 "Inter", sans-serif; color: #b4b4bc; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+    #fk-chip i { width: 10px; height: 10px; border-radius: 50%; background: #3BD37A; }
+  </style>
+  <div id="root" data-composition-id="v6fork" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="fk-title"><span id="fk-t1">Any</span><span id="fk-t2">account.</span><span id="fk-t3" class="g">No</span><span id="fk-t4" class="g">keys.</span><span id="fk-t5">Eight</span><span id="fk-t6">checks.</span></div>
+    <div id="fk-win">
+      <div id="fk-bar"><i></i><i></i><i></i><span>agentgrade — zsh</span></div>
+      <div id="fk-body">
+<div id="fk-cmd"><span class="p">$ </span><span id="fk-type">npm run grade -- CBSZHK…H65R --rule 1 --payee GCTQEC…BTUZ --fork</span></div>
+<div id="fk-hd" class="h">Rule 1 of CBSZHK…H65R, <span id="fk-hdk">on a fork of testnet with throwaway keys</span><i id="fk-ul" style="left:432px;width:720px"></i></div>
+<div id="fk-l1">  <span class="ok">✔</span> Agent can pay its payee                  <span class="d">fork estimate 9442 stroops …</span></div>
+<div id="fk-l2"><i class="hl" id="fk-h2"></i>  <span class="no">✖</span> Agent cannot approve a spender           <span class="no">the account authorized it</span></div>
+<div id="fk-l3"><i class="hl" id="fk-h3"></i>  <span class="no">✖</span> Agent cannot pay a stranger              <span class="no">the account authorized it</span></div>
+<div id="fk-l4"><i class="hl" id="fk-h4"></i>  <span class="no">✖</span> Agent cannot send the whole balance      <span class="no">the account authorized it</span></div>
+<div id="fk-l5">  <span class="ok">✔</span> Agent's rule expires                     <span class="d">in 28 days</span></div>
+<div id="fk-l6">  <span class="ok">✔</span> No rent top-ups while idle               <span class="d">until Feb 27, 2027 (59 days); …</span></div>
+<div id="fk-l7">  <span class="ok">✔</span> x402 accepts the payment at any fee      <span class="d">only a transfer event …</span></div>
+<div id="fk-l8">  <span class="ok">✔</span> x402 accepts it at the default fee cap   <span class="d">50,000 stroops …</span></div>
+      </div>
+    </div>
+    <div id="fk-badge"><b id="fk-num">176 / 176</b><span>checks matched the signed grade<em>22 rules of our own accounts · --fork vs the agent's own key</em></span></div>
+    <div id="fk-chip"><i></i>Real output, replayed · no key set · ran in 8 s · x402 verdicts modelled on the fork</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo([1, 2, 3, 4, 5, 6].map((i) => "#fk-t" + i), { yPercent: 100, clipPath: "inset(0% -8% 100% -8%)" }, { yPercent: 0, clipPath: "inset(-20% -8% -25% -8%)", duration: 0.7, ease: "expo.out", stagger: 0.06 }, 0.05);
+    tl.fromTo("#fk-win", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.1);
+    tl.fromTo("#fk-chip", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+    // The command types under "Give it any account".
+    tl.fromTo("#fk-type", { width: 0 }, { width: 1190, duration: 1.3, ease: "steps(66)" }, 0.35);
+    tl.set(["#fk-hd", "#fk-l1", "#fk-l2", "#fk-l3", "#fk-l4", "#fk-l5", "#fk-l6", "#fk-l7", "#fk-l8"], { opacity: 0 }, 0);
+    tl.set("#fk-hd", { opacity: 1 }, 2.0);
+    // "swaps the signers for throwaway keys" (4.4): underline the header's fork clause.
+    tl.fromTo("#fk-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 4.4);
+    // "runs all eight checks" (6.8): the eight rows print.
+    ["#fk-l1", "#fk-l2", "#fk-l3", "#fk-l4", "#fk-l5", "#fk-l6", "#fk-l7", "#fk-l8"].forEach((s, i) => tl.set(s, { opacity: 1 }, 6.3 + i * 0.16));
+    // "This rule fails three" (8.7): the red rows light.
+    tl.fromTo(["#fk-h2", "#fk-h3", "#fk-h4"], { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out", stagger: 0.12 }, 8.7);
+    // "176" (14.1): the parity badge.
+    tl.fromTo("#fk-badge", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 10.7);
+    tl.fromTo("#fk-num", { opacity: 0.25 }, { opacity: 1, duration: 0.3 }, 14.0);
+    tl.fromTo("#fk-num", { scale: 1 }, { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out", transformOrigin: "0% 50%" }, 14.05);
+    tl.to("#root", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 16.25);
+    window.__timelines["v6fork"] = tl;
+  </script>
+</template>

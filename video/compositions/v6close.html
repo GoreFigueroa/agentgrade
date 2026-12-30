@@ -1,0 +1,36 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; color: #f4f4f5; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+    #cl-l1, #cl-l2 { position: absolute; left: 0; width: 1920px; text-align: center; font: 500 92px/1 "Inter", sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+    #cl-l1 { top: 170px; } #cl-l2 { top: 290px; color: #3BD37A; }
+    #cl-l1 span, #cl-l2 span { display: inline-block; margin: 0 10px; }
+    #cl-term { position: absolute; left: 160px; top: 490px; width: 1600px; height: 104px; border-radius: 18px; background: rgba(12,13,15,.9); border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); display: flex; align-items: center; justify-content: center; font: 500 36px/1 "Geist Mono", monospace; white-space: nowrap; }
+    #cl-term .p { color: #3BD37A; margin-right: 22px; } #cl-term .a { color: #9a9aa4; } #cl-term .f { color: #3BD37A; }
+    #cl-mark { position: absolute; left: 0; width: 1920px; top: 680px; display: flex; justify-content: center; align-items: center; gap: 26px; font: 500 76px/1 "Inter", sans-serif; letter-spacing: -.035em; }
+    #cl-mark .ck { fill: none; stroke: #3BD37A; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    #cl-url { position: absolute; left: 0; width: 1920px; top: 800px; text-align: center; font: 500 52px/1 "Geist Mono", monospace; color: #f4f4f5; }
+    #cl-foot { position: absolute; left: 0; width: 1920px; top: 900px; text-align: center; font: 500 30px/1 "Inter", sans-serif; color: #9a9aa4; }
+  </style>
+  <div id="root" data-composition-id="v6close" data-width="1920" data-height="1080">
+    <div id="cl-l1"><span id="cl-w1">Safe</span><span id="cl-w2">and</span><span id="cl-w3">payable</span><span id="cl-w4">aren't</span><span id="cl-w5">the</span><span id="cl-w6">same</span><span id="cl-w7">test.</span></div>
+    <div id="cl-l2"><span id="cl-w8">Grade</span><span id="cl-w9">yours.</span><span id="cl-w10">No</span><span id="cl-w11">keys</span><span id="cl-w12">needed.</span></div>
+    <div id="cl-term"><span class="p">$</span><span style="white-space:pre">npm run grade -- <span class="a">&lt;account&gt;</span> --rule <span class="a">&lt;id&gt;</span> --payee <span class="a">&lt;address&gt;</span> <span class="f">--fork</span></span></div>
+    <div id="cl-mark"><svg width="72" height="72" viewBox="0 0 64 64"><rect class="ck" pathLength="1" x="3" y="3" width="58" height="58" rx="12" /><path class="ck" pathLength="1" d="M17 33 L28 44 L48 21" /></svg><span id="cl-name">agentgrade</span></div>
+    <div id="cl-url">github.com/GoreFigueroa/agentgrade</div>
+    <div id="cl-foot">Open source · Apache-2.0 · Stellar testnet</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const w = Array.from({ length: 12 }, (_, i) => "#cl-w" + (i + 1));
+    tl.fromTo(w.slice(0, 7), { yPercent: 100, clipPath: "inset(0% -8% 100% -8%)" }, { yPercent: 0, clipPath: "inset(-20% -8% -25% -8%)", duration: 0.7, ease: "expo.out", stagger: 0.08 }, 0.2);
+    tl.fromTo(w.slice(7), { yPercent: 100, clipPath: "inset(0% -8% 100% -8%)" }, { yPercent: 0, clipPath: "inset(-20% -8% -25% -8%)", duration: 0.7, ease: "expo.out", stagger: 0.12 }, 3.1);
+    tl.fromTo("#cl-term", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 1.2);
+    tl.fromTo("#cl-mark .ck", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.15 }, 1.8);
+    tl.fromTo("#cl-name", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 2.0);
+    tl.fromTo("#cl-url", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 2.3);
+    tl.fromTo("#cl-foot", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.8);
+    window.__timelines["v6close"] = tl;
+  </script>
+</template>

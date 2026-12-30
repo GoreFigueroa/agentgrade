@@ -1,0 +1,59 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; color: #f4f4f5; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+    #hk-big { position: absolute; left: 110px; top: 96px; font: 500 290px/1 "Inter", sans-serif; letter-spacing: -.055em; white-space: nowrap; }
+    #hk-big .r { color: #f87171; }
+    #hk-big span { display: inline-block; }
+    #hk-sent { position: absolute; left: 120px; top: 410px; width: 1680px; font: 500 70px/1.12 "Inter", sans-serif; letter-spacing: -.03em; }
+    #hk-sent span { display: inline-block; margin-right: 18px; }
+    #hk-sent .r { color: #f87171; }
+    #hk-rule { position: absolute; left: 120px; top: 630px; width: 1680px; height: 1px; background: rgba(255,255,255,.22); transform-origin: 0 50%; }
+    #hk-ans { position: absolute; left: 120px; top: 672px; display: flex; align-items: center; gap: 26px; font: 500 54px/1 "Inter", sans-serif; letter-spacing: -.03em; white-space: nowrap; }
+    #hk-ans svg { flex: none; }
+    #hk-ans .g { color: #3BD37A; }
+    #hk-ans .ck { fill: none; stroke: #3BD37A; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    #hk-term { position: absolute; left: 120px; top: 790px; width: 1680px; height: 104px; border-radius: 18px; background: rgba(12,13,15,.86); border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); display: flex; align-items: center; padding: 0 40px; font: 500 40px/1 "Geist Mono", monospace; white-space: nowrap; overflow: hidden; }
+    #hk-term .p { color: #3BD37A; margin-right: 24px; }
+    #hk-term .a { color: #9a9aa4; }
+    #hk-term .f { color: #3BD37A; }
+    #hk-type { display: inline-block; overflow: hidden; vertical-align: bottom; }
+    #hk-cur { display: inline-block; width: 22px; height: 44px; background: #f4f4f5; margin-left: 6px; vertical-align: middle; }
+    #hk-foot { position: absolute; left: 120px; top: 952px; font: 500 28px/1 "Geist Mono", monospace; color: #9a9aa4; white-space: nowrap; }
+    #hk-ul { position: absolute; left: 0; bottom: -10px; height: 4px; width: 100%; background: #3BD37A; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="v6hook" data-width="1920" data-height="1080">
+    <div id="hk-big"><span id="hk-n4" class="r">4</span> <span id="hk-in">in</span> <span id="hk-n10">10</span></div>
+    <div id="hk-sent"><span id="hk-w1">agent-wallet</span><span id="hk-w2">rules</span><span id="hk-w3">we</span><span id="hk-w4">tested</span><span id="hk-w5">on</span><span id="hk-w6">Stellar</span><span id="hk-w7">let</span><span id="hk-w8" class="r">one</span><span id="hk-w9" class="r">key</span><span id="hk-w10" class="r">pay</span><span id="hk-w11" class="r">a</span><span id="hk-w12" class="r">stranger.</span></div>
+    <div id="hk-rule"></div>
+    <div id="hk-ans">
+      <svg width="64" height="64" viewBox="0 0 64 64"><rect class="ck" pathLength="1" x="3" y="3" width="58" height="58" rx="12" /><path class="ck" pathLength="1" d="M17 33 L28 44 L48 21" /></svg>
+      <span id="hk-a1">agentgrade checks yours in one command.</span><span id="hk-a2" class="g" style="position:relative">No keys needed.<i id="hk-ul"></i></span>
+    </div>
+    <div id="hk-term"><span class="p">$</span><span id="hk-type">npm run grade -- <span class="a">&lt;any account&gt;</span> <span class="f">--fork</span></span><span id="hk-cur"></span></div>
+    <div id="hk-foot">50 of 121 token-scoped rules · seeded random sample · Stellar testnet, Dec 30, 2026</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // The number lands first, hard and fast: readable by 0.5 s.
+    tl.fromTo(["#hk-n4", "#hk-in", "#hk-n10"], { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, ease: "expo.out", stagger: 0.08 }, 0.05);
+    // The sentence, word by word, done by 1.6 s (ahead of the voice so it reads muted).
+    const w = Array.from({ length: 12 }, (_, i) => "#hk-w" + (i + 1));
+    tl.fromTo(w, { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out", stagger: 0.07 }, 0.45);
+    // The answer: rule draws, check draws, line lands, command types. All on screen by 4.8 s.
+    tl.fromTo("#hk-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 1.7);
+    tl.fromTo("#hk-ans .ck", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.15 }, 2.0);
+    tl.fromTo(["#hk-a1", "#hk-a2"], { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out", stagger: 0.25 }, 2.1);
+    tl.fromTo("#hk-term", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 2.5);
+    tl.fromTo("#hk-type", { width: 0 }, { width: 900, duration: 0.9, ease: "steps(36)" }, 2.75);
+    tl.fromTo("#hk-foot", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.8);
+    // Cursor blinks as a function of time (no repeat): 0.5 s on/off.
+    for (let t = 3.65; t < 10; t += 1.0) { tl.set("#hk-cur", { opacity: 0 }, t + 0.5); tl.set("#hk-cur", { opacity: 1 }, t + 1.0); }
+    // Voice beats: "Agent grade" (6.1) pulses the check; "No keys needed" (8.7) underlines.
+    tl.fromTo("#hk-ans svg", { scale: 1 }, { scale: 1.18, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "50% 50%" }, 6.1);
+    tl.fromTo("#hk-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 8.7);
+    tl.to("#root", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 9.85);
+    window.__timelines["v6hook"] = tl;
+  </script>
+</template>

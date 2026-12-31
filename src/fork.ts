@@ -30,7 +30,11 @@ export async function runFork(account: string, rule: number, token: string, paye
   if (!existsSync(BIN)) await run('cargo', ['build', '--quiet', '--release', '-p', 'agentgrade-fork'], { cwd: root });
   // AGENTGRADE_VERIFIER=local: on a network without this project's verifier (the mainnet census), the fork installs it.
   const args = [RPC_URL, account, String(rule), token, payee, String(amount), process.env.AGENTGRADE_VERIFIER || deployed.verifier.id, ...(fix ? [JSON.stringify(fix)] : [])];
-  const { stdout } = await run(BIN, args, { maxBuffer: 1 << 20 });
+  const { stdout } = await run(BIN, args, { maxBuffer: 1 << 20 }).catch((e: Error & { stderr?: string }) => {
+    // Errors quote the command; keep this machine's paths out of logs and reports, which get committed.
+    e.message = e.message.replaceAll(root, './');
+    throw e;
+  });
   return JSON.parse(stdout) as ForkRun;
 }
 

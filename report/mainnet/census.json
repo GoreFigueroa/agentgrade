@@ -103,7 +103,7 @@
    "setupFailed": {
     "the account holds 0 and the fork could not give it more: Error(Contract, #10)": 33,
     "the account's code has no add_signer: the fork can't swap its signers": 20,
-    "the fork stopped: Command failed: ~/Projects/agentgrade/target/": 6
+    "the fork stopped: Command failed: ./target/": 6
    },
    "Default": {
     "sampled": 60,
@@ -267,7 +267,7 @@
    "policies": "spending_limit",
    "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
    "run": {
-    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CAADMSFY7I3QSEGJA44VKXBNAVSJYYJ33MIRKEQHQVMOF46XDWKQSIR5 1 CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+    "setup": "the fork stopped: Command failed: ./target/release/agentgrade-fork https://mainnet.sorobanrpc.com CAADMSFY7I3QSEGJA44VKXBNAVSJYYJ33MIRKEQHQVMOF46XDWKQSIR5 1 CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
    }
   },
   {
@@ -1715,7 +1715,7 @@
    "policies": "simple_threshold",
    "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "run": {
-    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CBRFFXCHGSURYDTS3K7GINC3WYCYJANMQCPEHKQSRWNVPBUZORVBNYMA 1 CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+    "setup": "the fork stopped: Command failed: ./target/release/agentgrade-fork https://mainnet.sorobanrpc.com CBRFFXCHGSURYDTS3K7GINC3WYCYJANMQCPEHKQSRWNVPBUZORVBNYMA 1 CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
    }
   },
   {
@@ -2635,7 +2635,7 @@
    "policies": "other",
    "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
    "run": {
-    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CCQGV473TSKYS2KZU4LW6KZV4BHYHVRUPKCATQAMHPXAKZ7PZJZOEW5S 2 CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+    "setup": "the fork stopped: Command failed: ./target/release/agentgrade-fork https://mainnet.sorobanrpc.com CCQGV473TSKYS2KZU4LW6KZV4BHYHVRUPKCATQAMHPXAKZ7PZJZOEW5S 2 CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
    }
   },
   {
@@ -2678,7 +2678,7 @@
    "policies": "other",
    "asset": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
    "run": {
-    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CCUGQCO7WKOLB5XU77KEVDQD6O6FH2XETV2UXIPEGDOS5QQGEY2IR5GY 2 CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+    "setup": "the fork stopped: Command failed: ./target/release/agentgrade-fork https://mainnet.sorobanrpc.com CCUGQCO7WKOLB5XU77KEVDQD6O6FH2XETV2UXIPEGDOS5QQGEY2IR5GY 2 CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
    }
   },
   {
@@ -3154,7 +3154,7 @@
    "policies": "spending_limit",
    "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
    "run": {
-    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CDBFZFQT2MO42MSOQGCLQT6KVKQR6MXF2IBSKZKECFWGZDQB2ZID267G 1 CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+    "setup": "the fork stopped: Command failed: ./target/release/agentgrade-fork https://mainnet.sorobanrpc.com CDBFZFQT2MO42MSOQGCLQT6KVKQR6MXF2IBSKZKECFWGZDQB2ZID267G 1 CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
    }
   },
   {
@@ -3252,7 +3252,7 @@
    "policies": "",
    "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
    "run": {
-    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CDJHYYBAD6BPT5QSLBKNPVTP3YU6KL5VUAVMZN5K2QXGWE5YOAW55CXQ 1 CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+    "setup": "the fork stopped: Command failed: ./target/release/agentgrade-fork https://mainnet.sorobanrpc.com CDJHYYBAD6BPT5QSLBKNPVTP3YU6KL5VUAVMZN5K2QXGWE5YOAW55CXQ 1 CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
    }
   },
   {

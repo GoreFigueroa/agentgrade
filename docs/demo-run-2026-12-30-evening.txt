@@ -1,7 +1,7 @@
 # npm run demo, local run, Dec 30, 2026 ~21:00 CST (Dec 31 03:00 UTC), Node v24.22.2, testnet; the README's results table comes from this run
 
 > agentgrade@0.1.0 demo
-> node src/cli.ts demo --report ./out/demo-today.json
+> node src/cli.ts demo --report <tmp>/demo-today.json
 
 Creating a throwaway smart account on testnet, paying in XLM...
   account https://stellar.expert/explorer/testnet/contract/CBMBYC3NYM75U63S75BFLFZLBV7BR5RZKAQ2QB7EZNCUN2K2MAL7FR7V
@@ -128,7 +128,7 @@ payee-cap on the next payment
   ✔ x402 accepts the payment at any fee      only a transfer event
   ✔ x402 accepts it at the default fee cap   50,000 stroops
 
-Wrote the run to ./out/demo-today.json
+Wrote the run to <tmp>/demo-today.json
 
 The clock is running. These payments are rent-free for 60 idle days. From day 61 every payment pays rent again,
 and after about two months idle (day 62–65, depending on testnet's rent price) the fee passes x402's ceiling (contracts/agent-account/src/test.rs).

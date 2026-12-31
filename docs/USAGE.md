@@ -5,6 +5,27 @@
 Needs Node 22.18 or later (`nvm use` reads `.nvmrc`). No keys, accounts or environment variables: the demo creates
 throwaway testnet accounts and funds them with Friendbot.
 
+## At a glance
+
+Needs Node 22.18 or later (`nvm use` reads `.nvmrc`). No keys, accounts or environment variables.
+`npm test` runs the 73 TypeScript tests offline; `cargo test` the 39 contract tests. If `cargo` isn't found (Homebrew's
+rustup), run `export PATH="$(dirname "$(rustup which --toolchain 1.100.1 cargo)"):$PATH"` first.
+
+| Command | What it does |
+|---|---|
+| `npm run verify` | the tests, the typecheck, `cargo test` if Rust is installed, and the keyless check; a PASS/FAIL table |
+| `npm run check -- <account C...> [--fork] [--payee <G...>]` | every rule of an account, no keys (about 10 s; `--fork` needs Rust) |
+| `npm run check -- <account C...> --payee <G...> --fix` | propose the smallest fix per failing rule, prove it on a fork, print unsigned XDR (never signs) |
+| `npm run demo [-- --usdc]` | a throwaway account, five rules, `keepAlive`, one real x402 payment (2–3 min) |
+| `npm run pq` | an Ed25519 and an ML-DSA-44 agent on the same rule, side by side |
+| `npm run grade -- <account> --rule <id> --payee <address> --fork` | one rule, all eight checks, no key |
+| `AGENT_SECRET=S... npm run grade -- <account> --rule <id> --payee <address>` | one rule, all eight checks, signed with the agent's key |
+| `AGENT_SECRET=S... npm run keep-alive -- <account> --rule <id> --payee <address>` | pay the rent of every entry a payment touches 90 days ahead |
+| `npm run census` | find OpenZeppelin smart accounts on testnet (97,369 on 508 account codes on Dec 30) and grade a sample (hours) |
+| `uses: GoreFigueroa/agentgrade@main` | a weekly GitHub Action that fails before the rent clock runs out |
+
+Every option, exit codes, the `--fork` and `--readonly` details, the Action's inputs and the tests: below.
+
 ## The demo
 
 ```sh

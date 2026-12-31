@@ -265,7 +265,7 @@
     <section class="statement pad">
       <p><b>Your agent's Stellar wallet passes every check today. Leave it idle for about two months, and it can't pay.</b> An agent's payment
         is a contract call that pays rent: x402 refuses it from idle day 64 at Dec 25's rent price, day 63 at Dec 30's, day 62 at Dec 31's.</p>
-      <p class="hero-note"><a href="https://github.com/GoreFigueroa/agentgrade#the-clock">Days 0 and 60 measured on testnet; day 61 on modelled from live fee settings</a></p>
+      <p class="hero-note"><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/docs/RENT_CLOCK.md#the-clock">Days 0 and 60 measured on testnet; day 61 on modelled from live fee settings</a></p>
     </section>
 
     <section class="chap" id="graded" aria-labelledby="graded-title">
@@ -274,7 +274,7 @@
         <div class="claim"><p>The same agent key gets five rules on one fresh account. Every check is a simulation the agent signs, or the x402
           facilitator's own verdict. No stock OpenZeppelin policy combination is both safe and payable. Fees follow testnet's rent price,
           which changes from day to day, so they differ from the README's dated runs; the verdicts don't.</p>
-          <a class="more" href="https://github.com/GoreFigueroa/agentgrade#what-it-checks">What each check does <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          <a class="more" href="https://github.com/GoreFigueroa/agentgrade/blob/main/docs/HOW_IT_WORKS.md#what-it-checks">What each check does <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
       <div class="figure">
         <figure class="win" style="margin:0">
@@ -330,7 +330,7 @@
         <div><div class="eyebrow"><span>03</span>Then it sits idle</div><h2 id="clock-title">Rent is a clock. agentgrade tells you the date.</h2></div>
         <div class="claim"><p>OpenZeppelin's account tops up its entries when a payment reads them, and the payer is charged the rent. x402
           refuses any payment whose fee is over 50,000 stroops by default. <code>keep-alive</code> pays rent 90 days ahead and resets the clock.</p>
-          <a class="more" href="https://github.com/GoreFigueroa/agentgrade#the-clock">How the rent is measured <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          <a class="more" href="https://github.com/GoreFigueroa/agentgrade/blob/main/docs/RENT_CLOCK.md#the-clock">How the rent is measured <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
       <div class="figure">
         <figure class="win clock" style="margin:0">
@@ -361,7 +361,7 @@
         <div class="claim"><p>Protocol 30 lets contracts verify ML-DSA signatures. OpenZeppelin's account caps a signer's key at 256 bytes and an
           ML-DSA-44 key is 1,312, so agentgrade's verifier stores the key's SHA-256 and checks the full key inside each signature.
           Rent stays the same; each payment carries 3,732 more bytes.</p>
-          <a class="more" href="https://github.com/GoreFigueroa/agentgrade#post-quantum-agents-new-in-protocol-30">The design and the numbers <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          <a class="more" href="https://github.com/GoreFigueroa/agentgrade/blob/main/docs/POST_QUANTUM.md#post-quantum-agents-new-in-protocol-30">The design and the numbers <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
       <div class="figure">
         <figure class="win clock" style="margin:0">
@@ -449,7 +449,7 @@
         <div><div class="eyebrow"><span>07</span>In your CI</div><h2 id="ci-title">Grade it every week, before your agent finds out.</h2></div>
         <div class="claim"><p>Add the repo as a GitHub Action and point it at your agent's rule. It fails on any failing check, and two weeks before rent starts
           with <code>--min-runway 14</code>; <code>keep-alive</code> resets the clock. Exit 0 passes, 1 fails a check, 2 is bad input, 3 is not a grade.</p>
-          <a class="more" href="https://github.com/GoreFigueroa/agentgrade#how-to-run">How to run <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          <a class="more" href="https://github.com/GoreFigueroa/agentgrade/blob/main/docs/USAGE.md#at-a-glance">How to run <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
       <div class="figure two-fig">
         <figure class="win" style="margin:0">
@@ -466,7 +466,7 @@
       </div>
       <div class="sources pad"><span>In the repo</span><ul>
         <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/CONTRIBUTING.md">CONTRIBUTING.md <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
-        <li><a href="https://github.com/GoreFigueroa/agentgrade#limits">Limits and what's mocked <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
+        <li><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/docs/HOW_IT_WORKS.md#limits">Limits and what's mocked <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a></li>
       </ul></div>
     </section>
 

@@ -10,7 +10,7 @@ const pct = (a: number, b: number) => `${((100 * a) / b).toFixed(1)}%`;
 const T = s.fork.CallContract;
 const multi = s.accounts.withRules - s.accounts.rulesPerAccount['1'];
 
-// The README and the live page quote the census by hand; these are the numbers they quote, from the data.
+// The README, docs/CENSUS.md and the live page quote the census by hand; these are the numbers they quote, from the data.
 const quoted = [
   n(s.accounts.found), n(s.accounts.archived), pct(s.accounts.archived, s.accounts.found), n(multi), n(s.rules.extra),
   pct(s.rules.extraNeverExpires, s.rules.extra), pct(s.rules.extraNoPolicy, s.rules.extra), n(s.rules.extraNoPolicyNeverExpires),
@@ -19,8 +19,8 @@ const quoted = [
   ci(T.paysAnAddressNoRuleNames, T.ran), ci(T.sendsWholeBalance, T.ran),
 ];
 
-test('the README quotes the census data', () => {
-  const readme = read('README.md');
+test('the README and docs/CENSUS.md quote the census data', () => {
+  const readme = read('README.md') + read('docs/CENSUS.md');
   for (const q of quoted) assert.ok(readme.includes(q), q);
 });
 

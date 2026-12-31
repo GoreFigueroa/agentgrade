@@ -1,0 +1,34 @@
+agentgrade check, 2026-12-31T02:54:53.195Z, Stellar testnet, read without the agents' keys
+account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee GCOETXVJBQ5Q2DZR4JHDAB56UEB4MTIJ4WSDPIJOWWP762KYSGVFOTBP (an address no rule names)
+
+Rule 0: the account's first rule, usually the owner's; not graded (as in the census)
+
+Rule 1 (token CDLZFC3S…, 0 policies)
+  ✔ Agent's rule expires                     in 27 days
+  ✔ No rent top-ups while idle               until Feb 27, 2027 (58 days); run keep-alive before then
+  ✖ Policies on the rule                     no policy: the agent's key can approve, pay anyone and empty the account
+  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight
+
+Rule 2 (token CDLZFC3S…, 1 policies)
+  ✔ Agent's rule expires                     in 27 days
+  ✔ No rent top-ups while idle               until Feb 27, 2027 (58 days); run keep-alive before then
+  ✔ Policies on the rule                     payee-cap: emits no event; passed all eight checks live
+  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight
+
+Rule 3 (token CDLZFC3S…, 1 policies)
+  ✔ Agent's rule expires                     in 27 days
+  ✔ No rent top-ups while idle               until Feb 27, 2027 (58 days); run keep-alive before then
+  ✖ Policies on the rule                     OpenZeppelin's spending_limit: x402 refuses its event, and its fee is over the ceiling; it lets the agent pay anyone
+  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight
+
+Rule 4 (token CDLZFC3S…, 1 policies)
+  ✔ Agent's rule expires                     in 27 days
+  ✔ No rent top-ups while idle               until Feb 27, 2027 (58 days); run keep-alive before then
+  ✖ Policies on the rule                     OpenZeppelin's recipient_guard: x402 refuses its event; alone it doesn't cap the amount
+  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight
+
+Rule 5 (token CDLZFC3S…, 2 policies)
+  ✔ Agent's rule expires                     in 27 days
+  ✔ No rent top-ups while idle               until Feb 27, 2027 (58 days); run keep-alive before then
+  ✖ Policies on the rule                     OpenZeppelin's spending_limit: x402 refuses its event, and its fee is over the ceiling; it lets the agent pay anyone; OpenZeppelin's recipient_guard: x402 refuses its event; alone it doesn't cap the amount
+  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight

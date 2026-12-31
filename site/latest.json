@@ -1,8 +1,8 @@
 {
- "ranAt": "2026-12-29T01:38:51.534Z",
+ "ranAt": "2026-12-31T02:55:11.993Z",
  "network": "testnet",
  "symbol": "XLM",
- "account": "CBSZHK2TG2ROKVBHFXMH5X3YA52KBDZONLORHCMOOKYPX7I3BIH4H65R",
+ "account": "CBMBYC3NYM75U63S75BFLFZLBV7BR5RZKAQ2QB7EZNCUN2K2MAL7FR7V",
  "sections": [
   {
    "phase": "new",
@@ -12,7 +12,7 @@
      "id": "pays-payee",
      "title": "Agent can pay its payee",
      "status": "pass",
-     "detail": "resource fee 388942 stroops"
+     "detail": "resource fee 463980 stroops"
     },
     {
      "id": "blocks-approve",
@@ -54,7 +54,7 @@
      "id": "x402-payable",
      "title": "x402 accepts it at the default fee cap",
      "status": "fail",
-     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 389042 stroops exceeds ceiling 50000 stroops"
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 464080 stroops exceeds ceiling 50000 stroops"
     }
    ]
   },
@@ -66,7 +66,7 @@
      "id": "pays-payee",
      "title": "Agent can pay its payee",
      "status": "pass",
-     "detail": "resource fee 783305 stroops"
+     "detail": "resource fee 936966 stroops"
     },
     {
      "id": "blocks-approve",
@@ -108,7 +108,7 @@
      "id": "x402-payable",
      "title": "x402 accepts it at the default fee cap",
      "status": "fail",
-     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 783405 stroops exceeds ceiling 50000 stroops"
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 937066 stroops exceeds ceiling 50000 stroops"
     }
    ]
   },
@@ -120,7 +120,7 @@
      "id": "pays-payee",
      "title": "Agent can pay its payee",
      "status": "pass",
-     "detail": "resource fee 641150 stroops"
+     "detail": "resource fee 766377 stroops"
     },
     {
      "id": "blocks-approve",
@@ -162,7 +162,7 @@
      "id": "x402-payable",
      "title": "x402 accepts it at the default fee cap",
      "status": "fail",
-     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 641251 stroops exceeds ceiling 50000 stroops"
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 766479 stroops exceeds ceiling 50000 stroops"
     }
    ]
   },
@@ -174,7 +174,7 @@
      "id": "pays-payee",
      "title": "Agent can pay its payee",
      "status": "pass",
-     "detail": "resource fee 1028017 stroops"
+     "detail": "resource fee 1230349 stroops"
     },
     {
      "id": "blocks-approve",
@@ -216,7 +216,7 @@
      "id": "x402-payable",
      "title": "x402 accepts it at the default fee cap",
      "status": "fail",
-     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 1028117 stroops exceeds ceiling 50000 stroops"
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 1230449 stroops exceeds ceiling 50000 stroops"
     }
    ]
   },
@@ -228,7 +228,7 @@
      "id": "pays-payee",
      "title": "Agent can pay its payee",
      "status": "pass",
-     "detail": "resource fee 515432 stroops"
+     "detail": "resource fee 615312 stroops"
     },
     {
      "id": "blocks-approve",
@@ -270,7 +270,7 @@
      "id": "x402-payable",
      "title": "x402 accepts it at the default fee cap",
      "status": "fail",
-     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 515532 stroops exceeds ceiling 50000 stroops"
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 615412 stroops exceeds ceiling 50000 stroops"
     }
    ]
   },
@@ -282,7 +282,7 @@
      "id": "pays-payee",
      "title": "Agent can pay its payee",
      "status": "pass",
-     "detail": "resource fee 16083 stroops"
+     "detail": "resource fee 16091 stroops"
     },
     {
      "id": "blocks-approve",
@@ -312,7 +312,7 @@
      "id": "idle-runway",
      "title": "No rent top-ups while idle",
      "status": "pass",
-     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+     "detail": "until Mar 1, 2027 (60 days); run keep-alive before then"
     },
     {
      "id": "x402-shape",
@@ -336,7 +336,7 @@
      "id": "pays-payee",
      "title": "Agent can pay its payee",
      "status": "pass",
-     "detail": "resource fee 215489 stroops"
+     "detail": "resource fee 255172 stroops"
     },
     {
      "id": "blocks-approve",
@@ -366,7 +366,7 @@
      "id": "idle-runway",
      "title": "No rent top-ups while idle",
      "status": "pass",
-     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+     "detail": "until Mar 1, 2027 (60 days); run keep-alive before then"
     },
     {
      "id": "x402-shape",
@@ -378,7 +378,7 @@
      "id": "x402-payable",
      "title": "x402 accepts it at the default fee cap",
      "status": "fail",
-     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 215589 stroops exceeds ceiling 50000 stroops"
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 255272 stroops exceeds ceiling 50000 stroops"
     }
    ]
   },
@@ -390,7 +390,7 @@
      "id": "pays-payee",
      "title": "Agent can pay its payee",
      "status": "pass",
-     "detail": "resource fee 17912 stroops"
+     "detail": "resource fee 17920 stroops"
     },
     {
      "id": "blocks-approve",
@@ -420,7 +420,7 @@
      "id": "idle-runway",
      "title": "No rent top-ups while idle",
      "status": "pass",
-     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+     "detail": "until Mar 1, 2027 (60 days); run keep-alive before then"
     },
     {
      "id": "x402-shape",
@@ -444,7 +444,7 @@
      "id": "pays-payee",
      "title": "Agent can pay its payee",
      "status": "pass",
-     "detail": "resource fee 217322 stroops"
+     "detail": "resource fee 257005 stroops"
     },
     {
      "id": "blocks-approve",
@@ -474,7 +474,7 @@
      "id": "idle-runway",
      "title": "No rent top-ups while idle",
      "status": "pass",
-     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+     "detail": "until Mar 1, 2027 (60 days); run keep-alive before then"
     },
     {
      "id": "x402-shape",
@@ -486,7 +486,7 @@
      "id": "x402-payable",
      "title": "x402 accepts it at the default fee cap",
      "status": "fail",
-     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 217422 stroops exceeds ceiling 50000 stroops"
+     "detail": "invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 257105 stroops exceeds ceiling 50000 stroops"
     }
    ]
   },
@@ -498,7 +498,7 @@
      "id": "pays-payee",
      "title": "Agent can pay its payee",
      "status": "pass",
-     "detail": "resource fee 18631 stroops"
+     "detail": "resource fee 18639 stroops"
     },
     {
      "id": "blocks-approve",
@@ -528,7 +528,7 @@
      "id": "idle-runway",
      "title": "No rent top-ups while idle",
      "status": "pass",
-     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+     "detail": "until Mar 1, 2027 (60 days); run keep-alive before then"
     },
     {
      "id": "x402-shape",
@@ -552,7 +552,7 @@
      "id": "pays-payee",
      "title": "Agent can pay its payee",
      "status": "pass",
-     "detail": "resource fee 18631 stroops"
+     "detail": "resource fee 18639 stroops"
     },
     {
      "id": "blocks-approve",
@@ -582,7 +582,7 @@
      "id": "idle-runway",
      "title": "No rent top-ups while idle",
      "status": "pass",
-     "detail": "until Feb 27, 2027 (60 days); run keep-alive before then"
+     "detail": "until Mar 1, 2027 (60 days); run keep-alive before then"
     },
     {
      "id": "x402-shape",
@@ -601,26 +601,26 @@
  ],
  "keepAlive": [
   {
-   "hash": "9ff276d4a33007d246063733f77f8e873eed4ba7a554039dbc897e60aef56fd5",
+   "hash": "f5eacceaaf15e94591d574c4240ff3c289724d6d3725bc41223f1de942c1b893",
    "entries": 7
   },
   {
-   "hash": "1197771902292fc2f37e050ca4c449c3bd22f9a986c8bc73f43c4010a0d8d0c9",
+   "hash": "83cb2d40c5d93d7968917f3af1502e5578553aa3b5d481dcc262c5f021b2c588",
    "entries": 5
   },
   {
-   "hash": "703bc57690c18f468dbe75091d7496cc732dcabd5f52b5644b2c6dccc44f64b8",
+   "hash": "015297cd08cb38519c960388c7cf868a1b2d7e6cde8117e9a05e18d9de9ace95",
    "entries": 11
   },
   {
-   "hash": "fed73b31c0ae542547b055a185acfda013e1246d60361ad68a898830261a1bbb",
+   "hash": "08cad63287f91a7912d00ec6265ddeb400be2ce166514d570d14276cb870441f",
    "entries": 6
   },
   {
-   "hash": "6d6e7c312a3b549dfc97dc4bbee093307f0402c2cff4d4b12e977bb3d52eece6",
+   "hash": "442141d86d6a2b0b9fcf1f56a5d6dfd214054449921cde88ad3fa4d32c4f2ccb",
    "entries": 12
   }
  ],
- "payment": "062e90a0cf8e688c9dbe9fd4b74b9efc9ce46e47d580bb376575323a7745c908",
+ "payment": "50a3e97b779bccf79b57b53dfaaf80ee170c5f428a317d76ce9cfd0ca0dc3ad1",
  "run": null
 }

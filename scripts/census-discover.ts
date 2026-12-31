@@ -1,5 +1,5 @@
 /**
- * Find every OpenZeppelin smart account on testnet. Each deployer compiles their own account, so there is no single
+ * Find OpenZeppelin smart accounts on testnet. Each deployer compiles their own account, so there is no single
  * wasm hash: a code counts when it exports both `__check_auth` and `get_context_rule` (every stellar-accounts version
  * from 0.5 to 0.8 does). The history archive's buckets hold every live and archived ledger entry, so scanning them
  * finds every code and every contract instance; RPC events add accounts created since the archive's last checkpoint.

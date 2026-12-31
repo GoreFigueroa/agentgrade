@@ -1,0 +1,37 @@
+{
+ "ranAt": "2026-12-31T15:32:48.797Z",
+ "rpc": "https://mainnet.sorobanrpc.com",
+ "method": "The policies of the 30 mainnet accounts whose rules report/mainnet/census-rules.csv labels spending_limit; a code counts when it contains get_spending_limit_data, as in scripts/census-grade.ts.",
+ "codes": {
+  "e41b563c4454f5a6742acfa6d44e1ece96d443bb5f40efddd6ed05180210219a": {
+   "kind": "spending_limit",
+   "policies": [
+    "CBCGTERZ6W2M6SMKVKQDTNKWFQXEPXEQO6ZCEKNZHT3QMA4X7Z2IYUS4"
+   ]
+  },
+  "9bc17db0a804d6c82231a268c43bac1413650ea92cac0022e0d0a3b66ddc8189": {
+   "kind": "spending_limit",
+   "policies": [
+    "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG"
+   ]
+  },
+  "96b51fd0c67c146c526f607a6b84b37417be25efb2d19fc000caf26e4b0195f5": {
+   "kind": "spending_limit",
+   "policies": [
+    "CDNVENOGDKPKJC6IZFHLZBMKHE2HV736GMEPFH772EDPO3ONIFMSKTO4"
+   ]
+  },
+  "9ce30ea1fe5c2dc5c9c49cf3462adb32e2c11d7dfadb15ef43a51ba56568de2b": {
+   "kind": "spending_limit",
+   "policies": [
+    "CA7IBD266HIHFDUIBZLPIAITJUA3DVY4JAG6K3QMGBKLZCXXLP5E2F7A"
+   ]
+  },
+  "ecbf676af3e27193a7d41a9c1943d80f43a8497b245cc398cbbd08160f34975e": {
+   "kind": "spending_limit",
+   "policies": [
+    "CDCFQMCKVOZ4UEUJTM7EPUJZWS2HUVNXAZZZBRCPLTGJVKYDLSAPFKLF"
+   ]
+  }
+ }
+}

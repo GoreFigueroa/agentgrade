@@ -19,8 +19,9 @@ const payee = S.StrKey.encodeContract(S.hash(Buffer.from('agentgrade browser tes
 const FIXTURES = [
   // the demo account of docs/check-run-2026-12-30-readonly.txt: no policy, payee-cap, spending_limit, recipient_guard, both
   { account: 'CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL', network: 'testnet', url: 'https://soroban-testnet.stellar.org', passphrase: S.Networks.TESTNET },
-  // report/mainnet/census-rules.csv: a token rule with a spending_limit build this repo hasn't graded
-  { account: 'CAADMSFY7I3QSEGJA44VKXBNAVSJYYJ33MIRKEQHQVMOF46XDWKQSIR5', network: 'mainnet', url: 'https://mainnet.sorobanrpc.com', passphrase: S.Networks.PUBLIC },
+  // report/mainnet/census-rules.csv: a token rule with a spending_limit build this repo hasn't graded, named from
+  // report/mainnet/policy-codes.json rather than shown as unknown code
+  { account: 'CAADMSFY7I3QSEGJA44VKXBNAVSJYYJ33MIRKEQHQVMOF46XDWKQSIR5', network: 'mainnet', url: 'https://mainnet.sorobanrpc.com', passphrase: S.Networks.PUBLIC, names: 'spending_limit (a mainnet build)' },
   // report/mainnet/census-rules.csv: a rule scoped to an app's contract, not a token, which read-only can't grade
   { account: 'CA23ULBRPG2ZWEMG7BRMCMZRAX474FGHXZ5UVIRFTQNKDDU7TWDHKUAF', network: 'mainnet', url: 'https://mainnet.sorobanrpc.com', passphrase: S.Networks.PUBLIC, notGraded: true },
 ];
@@ -77,6 +78,8 @@ for (const f of FIXTURES) {
       assert.deepEqual(rpc.missing, []);
       // the third account's rule isn't a token, so both say "not graded" with the same reason; the others grade
       assert.ok(cli.some((g) => ('notGraded' in f ? 'error' : 'results') in g), JSON.stringify(cli));
+      if ('names' in f) assert.match(JSON.stringify(cli), new RegExp(`${f.names!.replace(/[()]/g, '\\$&')}: `));
+      assert.doesNotMatch(JSON.stringify(cli), /code not graded here/);
     } finally { rpc.close(); }
   });
 }

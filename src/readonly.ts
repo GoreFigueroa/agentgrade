@@ -1,6 +1,7 @@
 // Browser-safe: no node built-ins and no module-level network client, so site/agentgrade.js bundles this file as is.
 import { Account, Address, Asset, BASE_FEE, Contract, Keypair, nativeToScVal, rpc, scValToNative, StrKey, TransactionBuilder, xdr } from '@stellar/stellar-sdk';
 import deployments from '../deployments.json' with { type: 'json' };
+import mainnetPolicies from '../report/mainnet/policy-codes.json' with { type: 'json' };
 import { UsageError } from './errors.ts';
 import { idleRunway, runwayFrom, type Result } from './judge.ts';
 import type { GradeTarget, RuleView } from './target.ts';
@@ -24,8 +25,11 @@ async function simulate(net: Net, source: string, op: xdr.Operation) {
 const read = async (net: Net, source: string, contract: string, fn: string, args: xdr.ScVal[]) =>
   scValToNative((await simulate(net, source, new Contract(contract).call(fn, ...args)).catch((e: Error) => { throw new Error(`${fn} on ${contract}: ${e.message}`); })).result!.retval);
 
-/** Policy code graded live in this repo, by wasm hash, with what x402 made of it (docs/demo-run-2026-12-27.txt). */
-export interface Known { name: string; x402: boolean; note: string }
+/**
+ * Policy code by wasm hash: graded live in this repo, with what x402 made of it (docs/demo-run-2026-12-27.txt), or
+ * labelled by the mainnet census and not graded here (x402 undefined).
+ */
+export interface Known { name: string; x402?: boolean; note: string }
 const { contracts: deployed, retired } = deployments;
 const KNOWN: Record<string, Known> = {
   [deployed.ozSpendingLimit.hash]: { name: "OpenZeppelin's spending_limit", x402: false,
@@ -34,6 +38,8 @@ const KNOWN: Record<string, Known> = {
     note: "x402 refuses its event; alone it doesn't cap the amount" },
   [deployed.payeeCap.hash]: { name: 'payee-cap', x402: true, note: 'emits no event; passed all eight checks live' },  // The same policy before signers_required, on the Dec 25-30 demo accounts.
   [retired.payeeCap.hash]: { name: 'payee-cap', x402: true, note: 'emits no event; passed all eight checks live' },
+  ...Object.fromEntries(Object.keys(mainnetPolicies.codes).map((h) => [h, { name: 'spending_limit (a mainnet build)',
+    note: "caps the amount, not the payee; x402 isn't graded on this build (report/mainnet/policy-codes.json)" }])),
 };
 export const knownCode = (wasmHash: string): Known | undefined => KNOWN[wasmHash];
 
@@ -70,8 +76,8 @@ export function judgeReadonly({ expiresInDays, runwayDays, minRunwayDays, today,
   const named = policies.map(({ address, known }) => known ? `${known.name}: ${known.note}` : `${address.slice(0, 8)}…: code not graded here`);
   const policyResult: Result = policies.length === 0
     ? { ...p, status: 'fail', detail: "no policy: the agent's key can approve, pay anyone and empty the account" }
-    : policies.some(({ known }) => known && !known.x402) ? { ...p, status: 'fail', detail: named.join('; ') }
-      : policies.every(({ known }) => known?.x402) ? { ...p, status: 'pass', detail: named.join('; ') }
+    : policies.some(({ known }) => known?.x402 === false) ? { ...p, status: 'fail', detail: named.join('; ') }
+      : policies.every(({ known }) => known?.x402 === true) ? { ...p, status: 'pass', detail: named.join('; ') }
         : { ...p, status: 'inconclusive', detail: named.join('; ') };
   return [
     { id: 'rule-expires', title: "Agent's rule expires", status: expiresInDays !== null && expiresInDays >= 0 ? 'pass' : 'fail',

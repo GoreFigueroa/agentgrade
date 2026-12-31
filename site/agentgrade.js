@@ -56,6 +56,45 @@ var deployments_default = {
   }
 };
 
+// report/mainnet/policy-codes.json
+var policy_codes_default = {
+  ranAt: "2026-12-31T15:32:48.797Z",
+  rpc: "https://mainnet.sorobanrpc.com",
+  method: "The policies of the 30 mainnet accounts whose rules report/mainnet/census-rules.csv labels spending_limit; a code counts when it contains get_spending_limit_data, as in scripts/census-grade.ts.",
+  codes: {
+    e41b563c4454f5a6742acfa6d44e1ece96d443bb5f40efddd6ed05180210219a: {
+      kind: "spending_limit",
+      policies: [
+        "CBCGTERZ6W2M6SMKVKQDTNKWFQXEPXEQO6ZCEKNZHT3QMA4X7Z2IYUS4"
+      ]
+    },
+    "9bc17db0a804d6c82231a268c43bac1413650ea92cac0022e0d0a3b66ddc8189": {
+      kind: "spending_limit",
+      policies: [
+        "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG"
+      ]
+    },
+    "96b51fd0c67c146c526f607a6b84b37417be25efb2d19fc000caf26e4b0195f5": {
+      kind: "spending_limit",
+      policies: [
+        "CDNVENOGDKPKJC6IZFHLZBMKHE2HV736GMEPFH772EDPO3ONIFMSKTO4"
+      ]
+    },
+    "9ce30ea1fe5c2dc5c9c49cf3462adb32e2c11d7dfadb15ef43a51ba56568de2b": {
+      kind: "spending_limit",
+      policies: [
+        "CA7IBD266HIHFDUIBZLPIAITJUA3DVY4JAG6K3QMGBKLZCXXLP5E2F7A"
+      ]
+    },
+    ecbf676af3e27193a7d41a9c1943d80f43a8497b245cc398cbbd08160f34975e: {
+      kind: "spending_limit",
+      policies: [
+        "CDCFQMCKVOZ4UEUJTM7EPUJZWS2HUVNXAZZZBRCPLTGJVKYDLSAPFKLF"
+      ]
+    }
+  }
+};
+
 // src/judge.ts
 var date = (from, days) => new Date(from.getTime() + days * 864e5).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 function idleRunway(days, min, today) {
@@ -103,7 +142,11 @@ var KNOWN = {
   },
   [deployed.payeeCap.hash]: { name: "payee-cap", x402: true, note: "emits no event; passed all eight checks live" },
   // The same policy before signers_required, on the Dec 25-30 demo accounts.
-  [retired.payeeCap.hash]: { name: "payee-cap", x402: true, note: "emits no event; passed all eight checks live" }
+  [retired.payeeCap.hash]: { name: "payee-cap", x402: true, note: "emits no event; passed all eight checks live" },
+  ...Object.fromEntries(Object.keys(policy_codes_default.codes).map((h) => [h, {
+    name: "spending_limit (a mainnet build)",
+    note: "caps the amount, not the payee; x402 isn't graded on this build (report/mainnet/policy-codes.json)"
+  }]))
 };
 var knownCode = (wasmHash) => KNOWN[wasmHash];
 function ruleContracts(rule) {
@@ -121,7 +164,7 @@ var policyStateKeys = (policy, account, rule) => ["Params", "Window", "AccountCo
 function judgeReadonly({ expiresInDays, runwayDays, minRunwayDays, today, policies }) {
   const p = { id: "policies", title: "Policies on the rule" };
   const named = policies.map(({ address, known }) => known ? `${known.name}: ${known.note}` : `${address.slice(0, 8)}\u2026: code not graded here`);
-  const policyResult = policies.length === 0 ? { ...p, status: "fail", detail: "no policy: the agent's key can approve, pay anyone and empty the account" } : policies.some(({ known }) => known && !known.x402) ? { ...p, status: "fail", detail: named.join("; ") } : policies.every(({ known }) => known?.x402) ? { ...p, status: "pass", detail: named.join("; ") } : { ...p, status: "inconclusive", detail: named.join("; ") };
+  const policyResult = policies.length === 0 ? { ...p, status: "fail", detail: "no policy: the agent's key can approve, pay anyone and empty the account" } : policies.some(({ known }) => known?.x402 === false) ? { ...p, status: "fail", detail: named.join("; ") } : policies.every(({ known }) => known?.x402 === true) ? { ...p, status: "pass", detail: named.join("; ") } : { ...p, status: "inconclusive", detail: named.join("; ") };
   return [
     {
       id: "rule-expires",

@@ -42,6 +42,12 @@ test('recognises policy code byte for byte, and nothing else', () => {
   assert.equal(knownCode('fd7628b3a5cf001facb8c7de1b7c3fa9fc82e9bdeedfb7e36edae717bad90f0d')?.x402, false);
   assert.equal(knownCode('f7181de28a26dcff70fc82fcdb03cb8238a2e0d5e6fdb01de0b2ecef4b1f25ee')?.x402, true);
   assert.equal(knownCode('00'.repeat(32)), undefined);
+  // a mainnet build the census labels spending_limit: named, with no x402 verdict of its own
+  const mainnet = knownCode('9bc17db0a804d6c82231a268c43bac1413650ea92cac0022e0d0a3b66ddc8189');
+  assert.equal(mainnet?.name, 'spending_limit (a mainnet build)');
+  assert.equal(mainnet?.x402, undefined);
+  const r = judgeReadonly({ expiresInDays: null, runwayDays: 24, minRunwayDays: 7, today, policies: [{ address: 'CDB2CVES', known: mainnet }] });
+  assert.equal(r.find((x) => x.id === 'policies')?.status, 'inconclusive');
 });
 
 test('a rule with no policy can be drained, even without the key to prove it', () => {

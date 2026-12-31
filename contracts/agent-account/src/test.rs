@@ -244,10 +244,12 @@ fn x402_refuses_an_idle_agents_payment_around_two_months_idle() {
     // day 64 as priced here (Dec 25's rent price). The model was within -10%..+18% of testnet's Dec 25 and Dec 27
     // measurements. On Dec 30 testnet charged 1.77x the model for a new account's first payment (446,797 - 16,089
     // stroops vs 243,953, docs/demo-run-2026-12-30.txt): day 63. With rent anywhere from 20% lower to 3x higher the
-    // first refused day is 62 to 65.
+    // first refused day is 62 to 65. On Dec 31 (14:47 UTC) testnet charged 2.11x (529,666 - 16,098 stroops,
+    // docs/demo-run-2026-12-31.txt): day 62.
     let first_refused = |scale: f64| first_refused_day(PAYMENT_FEE_WITHOUT_RENT, scale);
     assert_eq!(first_refused(1.0), 64);
     assert_eq!(first_refused(1.77), 63);
+    assert_eq!(first_refused(2.11), 62);
     for scale in [0.80, 0.90, 1.18, 1.25, 1.5, 2.0, 3.0] {
         assert!((62..=65).contains(&first_refused(scale)), "rent x{scale}");
     }

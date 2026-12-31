@@ -264,7 +264,7 @@
   <div class="rails">
     <section class="statement pad">
       <p><b>Your agent's Stellar wallet passes every check today. Leave it idle for about two months, and it can't pay.</b> An agent's payment
-        is a contract call that pays rent: x402 refuses it from idle day 64 at Dec 25's rent price, day 63 at Dec 30's.</p>
+        is a contract call that pays rent: x402 refuses it from idle day 64 at Dec 25's rent price, day 63 at Dec 30's, day 62 at Dec 31's.</p>
       <p class="hero-note"><a href="https://github.com/GoreFigueroa/agentgrade#the-clock">Days 0 and 60 measured on testnet; day 61 on modelled from live fee settings</a></p>
     </section>
 
@@ -342,7 +342,7 @@
             <li><b>keep-alive pays rent 90 days ahead</b><span>The fee drops to the rent-free price, measured in this run.</span></li>
             <li><b>60 idle days, no rent</b><span>The account only tops up an entry with under 29 days left.</span></li>
             <li><b>Day 61, rent comes back</b><span>About 10,700 stroops, then about 8,100 more each idle day.</span></li>
-            <li><b>About two months idle, x402 refuses the payment</b><span>The fee passes 50,000: day 64 at Dec 25's rent price, day 63 at Dec 30's (1.77× higher). Days 61 on are modelled in the repo's tests, which keep it at day 62–65 for rent from 20% lower to 3× higher; the chart uses Dec 25's price.</span></li>
+            <li><b>About two months idle, x402 refuses the payment</b><span>The fee passes 50,000: day 64 at Dec 25's rent price, day 63 at Dec 30's (1.77× higher), day 62 at Dec 31's (2.11×). Days 61 on are modelled in the repo's tests, which keep it at day 62–65 for rent from 20% lower to 3× higher; the chart uses Dec 25's price.</span></li>
             <li><b>--min-runway 14 fails CI two weeks before</b><span>Then keep-alive resets it; anyone can pay for that.</span></li>
           </ol>
         </figure>

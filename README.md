@@ -254,13 +254,13 @@ So rent decides whether an agent can pay:
 | After 61 idle days | ≈ 26,700 | accepted, and paying rent again |
 | After 64 idle days | ≈ 51,100 | **refused** |
 | After 65 idle days | ≈ 59,200 | **refused** |
-| At Dec 30's rent price (1.77×): after 62 idle days | ≈ 49,300 | accepted, just |
-| At Dec 30's rent price (1.77×): after 63 idle days | ≈ 63,600 | **refused** |
+| At Dec 31's rent price (2.11×, measured 14:47 UTC): after 61 idle days | ≈ 38,500 | accepted, and paying rent again |
+| At Dec 31's rent price (2.11×): after 62 idle days | ≈ 55,600 | **refused** |
 
 - **Measured and modelled:** the first two rows are measured on testnet on Dec 25, 2026
   ([`docs/demo-run-2026-12-25.txt`](docs/demo-run-2026-12-25.txt)); the idle rows add modelled rent to the measured 16,066,
-  so the refusal day (64 at Dec 25's rent price, 63 at Dec 30's, when testnet charged 1.77× more,
-  [log](docs/demo-run-2026-12-30.txt)) is a model, not waited out on testnet. `contracts/agent-account/src/test.rs` runs the agent's real
+  so the refusal day (64 at Dec 25's rent price, 63 at Dec 30's when testnet charged 1.77× more,
+  [log](docs/demo-run-2026-12-30.txt), 62 at Dec 31's 2.11×, [log](docs/demo-run-2026-12-31.txt)) is a model, not waited out on testnet. `contracts/agent-account/src/test.rs` runs the agent's real
   authorization (a real Ed25519 signature through the verifier, no auth mocking) after 0–89 idle days and prices
   the rent it pays with the live network settings: no rent through day 60, about 10,700 stroops on day 61 and about
   8,100 more for each idle day after. Mainnet and testnet had the same fee settings on Dec 25, and both charged the
@@ -269,8 +269,9 @@ So rent decides whether an agent can pay:
 - How good the model is: it prices a brand-new account's rent at 243,953 stroops. Testnet measured 220,404 on Dec 25
   and 287,824 on Dec 27 for that payment (resource fee minus the rent-free fee), so the model was within -10%..+18% of
   testnet. On Dec 30 it measured 430,708 (446,797 − 16,089, [`docs/demo-run-2026-12-30.txt`](docs/demo-run-2026-12-30.txt)): testnet's
-  rent price had risen to 1.77× the model. As modelled, x402 refuses the payment from day 64; at Dec 30's price from
-  day 63; with rent anywhere from 20% lower to 3× higher, from day 62 to 65. The test asserts that, and that the account's other rules don't change the rent. The model covers
+  rent price had risen to 1.77× the model, and on Dec 31 at 14:47 UTC to 2.11× (529,666 − 16,098,
+  [`docs/demo-run-2026-12-31.txt`](docs/demo-run-2026-12-31.txt)). As modelled, x402 refuses the payment from day 64; at
+  Dec 30's price from day 63; at Dec 31's from day 62; with rent anywhere from 20% lower to 3× higher, from day 62 to 65. The test asserts that, and that the account's other rules don't change the rent. The model covers
   the account and verifier, not a policy or the token. Settings read on Dec 27: [`docs/network-settings-2026-12-27.txt`](docs/network-settings-2026-12-27.txt).
 
 Why day 61: OpenZeppelin's account tops an entry up when it has under 29 days left. `keep-alive` extends every entry

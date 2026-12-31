@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { Address, Asset, Keypair, Operation, rpc } from '@stellar/stellar-sdk';
+import { Address, Asset, Keypair, Networks, Operation, rpc, TransactionBuilder, xdr } from '@stellar/stellar-sdk';
 import { addAgentRule, addr, externalSigner, i128, SimulationError, struct, u32, vec, type RuleSigner } from './account.ts';
 import { DAY, keepAlive, server, submit, submitClassic } from './chain.ts';
 import { ensureDeployed, USDC, XLM_SAC } from './deploy.ts';
@@ -8,7 +8,8 @@ import { agentSigner, type GradeTarget, parseCheckArgs, parseGradeArgs, type Rul
 import type { Result } from './judge.ts';
 import { parseDemoArgs, Recorder } from './report.ts';
 import { gradeReadonly } from './readonly.ts';
-import { asUnnamedPayee, gradeFork } from './fork.ts';
+import { asUnnamedPayee, gradeAndFix, gradeFork } from './fork.ts';
+import { fixOperations } from './fix.ts';
 import { mlDsa44Key } from './pq.ts';
 import { randomBytes } from 'node:crypto';
 
@@ -295,9 +296,13 @@ async function checkAccount(args: string[]) {
       continue;
     }
     const scoped = rule.context_type[0] === 'CallContract';
-    const t: GradeTarget = { account: c.account, rule: id, payee, token: scoped ? undefined : XLM_SAC, amount: 1n, agent: undefined, readonly: true, fork: c.fork, minRunwayDays: 7 };
+    const t: GradeTarget = { account: c.account, rule: id, payee, token: scoped ? undefined : XLM_SAC, amount: c.fix ? 1_000_000n : 1n, agent: undefined, readonly: true, fork: c.fork, minRunwayDays: 7 };
     const title = `Rule ${id} (${scoped ? `token ${String(rule.context_type[1]).slice(0, 8)}…` : 'any contract, graded with XLM'}, ${(rule.policies ?? []).length} policies)`;
     try {
+      if (c.fix) {
+        out.push(...await fixRule(t, title, source, c.source));
+        continue;
+      }
       const results = !c.fork ? await gradeReadonly(t, source) : c.payee ? await gradeFork(t, source) : asUnnamedPayee(await gradeFork(t, source));
       out.push(...print(title, results));
       if (results.some((r) => r.status === 'fail')) process.exitCode = 1;
@@ -313,8 +318,45 @@ async function checkAccount(args: string[]) {
   console.log(`\nSaved: ${file}`);
 }
 
+/**
+ * Grade one rule on the fork, propose the smallest fix, prove it on a fresh fork, and print it as a diff and as the
+ * owner's unsigned operations (and unsigned transactions with --source). Never signs or submits anything.
+ */
+async function fixRule(t: GradeTarget, title: string, source: string, feeSource: string | undefined) {
+  const out: string[] = [];
+  const say = (...ls: string[]) => { for (const l of ls) console.log(l); out.push(...ls); };
+  const { results, fix } = await gradeAndFix(t, source);
+  out.push(...print(`${title}, as it is`, results));
+  if (results.some((r) => r.status === 'fail')) process.exitCode = 1;
+  if (!fix) {
+    const pays = results.find((r) => r.id === 'pays-payee')?.status === 'pass';
+    say(results.every((r) => r.status === 'pass') ? '  Nothing to fix.'
+      : !pays ? "  No fix proposed: this rule refuses the payment to --payee and has no policy to replace; if the agent should pay it, add it to the rule's payee list."
+        : '  No fix proposed for what fails here (the rent clock is reset by keep-alive, not by a rule change).');
+    return out;
+  }
+  const ids = new Map<string, number>();
+  for (const p of fix.spec.remove) ids.set(p, Number(await read(source, t.account, 'get_policy_id', [addr(p)])));
+  const ops = fixOperations(t.account, t.rule, fix.spec, ids, (await server.getLatestLedger()).sequence);
+  const txs: string[] = [];
+  if (feeSource) {
+    const acct = await server.getAccount(feeSource);
+    for (const op of ops) txs.push(new TransactionBuilder(acct, { fee: '100', networkPassphrase: Networks.TESTNET }).addOperation(xdr.Operation.fromXDR(op, 'base64')).setTimeout(0).build().toXDR());
+  }
+  say('\n  Proposed fix (the owner reviews and signs it; agentgrade never signs or submits):', ...fix.diff.map((d) => `    ${d}`));
+  out.push(...print(`${title}, after the fix, on a fork`, fix.after));
+  say(feeSource ? "\n  The owner's transactions, unsigned and not yet simulated (simulate, sign with the owner's key, submit):"
+    : "\n  The owner's calls, unsigned InvokeHostFunction operations (--source G… wraps them in unsigned transactions):", ...(txs.length ? txs : ops).map((x) => `    ${x}`));
+  mkdirSync(new URL('../.agentgrade/', import.meta.url), { recursive: true });
+  const file = `.agentgrade/fix-${t.account}-rule${t.rule}.json`;
+  writeFileSync(new URL(`../${file}`, import.meta.url), JSON.stringify({ account: t.account, rule: t.rule, payee: t.payee, before: results, fix: fix.spec, diff: fix.diff, after: fix.after, afterRun: fix.run, operations: ops, transactions: txs }, null, 2) + '\n');
+  say(`  Saved: ${file}`);
+  return out;
+}
+
 const usage = `usage:
   npm run check -- <account C...> [--payee <address>] [--fork]   (every rule, no keys; --fork runs all eight checks, needs Rust)
+  npm run check -- <account C...> --payee <address> --fix [--source <G...>]   (propose the smallest fix per rule, prove it on the fork; never signs)
   npm run demo [-- --usdc] [--report <file.json>]
   npm run pq   (an Ed25519 agent and a post-quantum ML-DSA-44 agent, graded side by side)
   AGENT_SECRET=S...|mldsa44:<seed hex> npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>] [--min-runway <days>]

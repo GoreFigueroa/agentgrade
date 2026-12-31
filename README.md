@@ -22,7 +22,7 @@ npm run demo                                                              # 3 mi
 **▶ [Watch the 89-second demo video](https://youtu.be/2Z-QgGpOwgA)** ·
 **[Live results, re-run on testnet every day](https://gorefigueroa.github.io/agentgrade/)** ·
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)  
-100 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+104 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 **The terms, in plain words.** *Smart account*: a Stellar wallet that is a contract ([OpenZeppelin's](https://github.com/OpenZeppelin/stellar-contracts)).
 *Rule* (context rule): one setting on that wallet that says which key may spend which token; an *agent rule* gives an AI
@@ -35,7 +35,7 @@ are resource fees in stroops. *Rent* (TTL): what Stellar charges to keep a store
 
 ## Contents
 
-[Try it](#try-it) · [What it checks](#what-it-checks) · [Census](#state-of-agent-wallets-on-stellar-testnet) ·
+[Try it](#try-it) · [What it checks](#what-it-checks) · [Census](#state-of-agent-wallets-on-stellar-testnet) · [Fixing a rule](#fixing-a-rule-check---fix) ·
 [The clock](#the-clock) · [Post-quantum agents](#post-quantum-agents-new-in-protocol-30) ·
 [Results](#results-testnet-dec-30-2026) · [How to run](#how-to-run) · [What's here](#whats-here) ·
 [What's mocked](#whats-mocked) · [Limits](#limits)
@@ -131,6 +131,26 @@ report: [`report/STATE_OF_AGENT_WALLETS.md`](report/STATE_OF_AGENT_WALLETS.md). 
   [kept as history](report/STATE_OF_AGENT_WALLETS.md#graded-on-a-fork-without-keys), not pooled.) Some full-power keys may be second devices or recovery keys rather than agents.
 - **The rent clock:** on [94.6% of rules](report/census.json) the next payment pays a rent top-up or must restore an
   archived entry first.
+
+## Fixing a rule: `check --fix`
+
+```sh
+npm run check -- <account C...> --payee <the agent's payee> --fix
+```
+
+For each rule that fails, agentgrade proposes the smallest change ([`src/fix.ts`](src/fix.ts)): drop the policies whose
+events x402 refuses, add `payee-cap` allowing only the agent's payee with a per-payment and a per-day cap, and give a
+rule with no expiry one. It applies the change on a fresh fork with the owner's approval mocked, grades the rule again,
+and prints the diff and the owner's calls as unsigned XDR. It never signs or submits anything
+([run on the demo account](docs/fix-run-2026-12-30.txt), [details](docs/USAGE.md#propose-a-fix-check---fix)).
+
+On the census: of the [453 sampled token-scoped rules that paid an unnamed address](report/census.json), **416 (91.8%)
+pass all four drain checks and both x402 checks after the proposed fix**, on a fork of Dec 30 testnet state, with the
+payment priced as after `keep-alive` ([`report/census-fix.json`](report/census-fix.json), `node scripts/census-fix.ts`).
+15 still refuse the payee's payment (7 keep a threshold policy that wants more signers than the one key the fork
+signs with; the other 8 are in the file), and
+22 still cost over x402's 50,000-stroop ceiling: keep-alive doesn't restore archived entries. x402's verdicts here are
+modelled on the fork, as in every `--fork` grade.
 
 ## The clock
 
@@ -270,6 +290,7 @@ Needs Node 22.18 or later (`nvm use` reads `.nvmrc`). No keys, accounts or envir
 | Command | What it does |
 |---|---|
 | `npm run check -- <account C...> [--fork] [--payee <G...>]` | every rule of an account, no keys (about 10 s; `--fork` needs Rust) |
+| `npm run check -- <account C...> --payee <G...> --fix` | propose the smallest fix per failing rule, prove it on a fork, print unsigned XDR (never signs) |
 | `npm run demo [-- --usdc]` | a throwaway account, five rules, `keepAlive`, one real x402 payment (2–3 min) |
 | `npm run pq` | an Ed25519 and an ML-DSA-44 agent on the same rule, side by side |
 | `npm run grade -- <account> --rule <id> --payee <address> --fork` | one rule, all eight checks, no key |
@@ -299,7 +320,9 @@ Every option, exit codes, the `--fork` and `--readonly` details, the Action's in
 - `src/`: the grader, the account signer, `keepAlive`, and the deploy-if-missing step.
 - `fork/`: the keyless engine behind `--fork` and the census: live testnet state forked into a soroban-sdk 30 test
   environment, the rule's signers swapped for throwaway keys.
-- `scripts/census-*.ts` and `report/`: the census (`npm run census`), its data and the report written from it.
+- `scripts/census-*.ts` and `report/`: the census (`npm run census`), its data and the report written from it;
+  `scripts/census-fix.ts` applies the proposed fix to the census's failing rules.
+- `src/fix.ts`: the fix generator and the owner's unsigned calls.
 - `docs/`: the demo logs the numbers above come from, and [`USAGE.md`](docs/USAGE.md), every command and option.
 - `site/`: the live page, including a box that runs the keyless grade in the browser against testnet
   (`site/check.js`, the same reads as `src/readonly.ts`; `test/site.test.ts` keeps their verdicts and policy hashes

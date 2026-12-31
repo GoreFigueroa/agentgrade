@@ -6,6 +6,7 @@ import { RPC_URL } from './chain.ts';
 import { judge, type Result, type Sim } from './judge.ts';
 import { readFacts } from './readonly.ts';
 import type { GradeTarget } from './target.ts';
+import { type FixSpec, proposeFix } from './fix.ts';
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -22,9 +23,10 @@ export interface ForkRun {
 }
 
 /** Build the fork runner once (it needs Rust), then run it against live testnet state. */
-export async function runFork(account: string, rule: number, token: string, payee: string, amount: bigint): Promise<ForkRun> {
+export async function runFork(account: string, rule: number, token: string, payee: string, amount: bigint, fix?: FixSpec): Promise<ForkRun> {
   if (!existsSync(BIN)) await run('cargo', ['build', '--quiet', '--release', '-p', 'agentgrade-fork'], { cwd: root });
-  const { stdout } = await run(BIN, [RPC_URL, account, String(rule), token, payee, String(amount), deployed.verifier.id], { maxBuffer: 1 << 20 });
+  const args = [RPC_URL, account, String(rule), token, payee, String(amount), deployed.verifier.id, ...(fix ? [JSON.stringify(fix)] : [])];
+  const { stdout } = await run(BIN, args, { maxBuffer: 1 << 20 });
   return JSON.parse(stdout) as ForkRun;
 }
 
@@ -86,4 +88,24 @@ export function asUnnamedPayee(results: Result[]): Result[] {
     ...results.filter((r) => r !== pay && !needsPayment.includes(r.id)),
     { id: 'needs-payee', title: 'Drain and x402 checks', status: 'inconclusive', detail: "need a payment the rule allows: run again with --payee <the agent's payee>" },
   ];
+}
+
+/**
+ * Grade a rule on the fork, propose the smallest fix, apply it on a fresh fork and grade again. Nothing is signed or
+ * sent: the fix comes back as a spec and a diff for the owner to review.
+ */
+export async function gradeAndFix(t: GradeTarget, source: string) {
+  const facts = await readFacts(t, source);
+  const before = await runFork(t.account, t.rule, facts.token, t.payee, t.amount);
+  const results = judgeFork(before, facts.token, facts, t.minRunwayDays, new Date());
+  if (before.setup !== 'ok' || results.every((r) => r.status === 'pass')) return { facts, results, fix: null };
+  const { spec, diff } = proposeFix({ run: before, token: facts.token, policies: facts.policies, expiresInDays: facts.expiresInDays, payee: t.payee, amount: t.amount, payeeCap: deployed.payeeCap.id });
+  if (!spec) return { facts, results, fix: null };
+  const run = await runFork(t.account, t.rule, facts.token, t.payee, t.amount, { ...spec, keep_alive: true });
+  const after = judgeFork(run, facts.token, { expiresInDays: spec.valid_for ? 30 : facts.expiresInDays, runwayDays: facts.runwayDays }, t.minRunwayDays, new Date())
+    .map((r) => r.id === 'idle-runway'
+      // The fork priced the payment as after keep-alive; on chain, a new policy's state starts at testnet's 7-day minimum.
+      ? { ...r, status: 'inconclusive' as const, detail: 'priced as after keep-alive (live entries extended to 90 days): run keep-alive after applying the fix' }
+      : r);
+  return { facts, results, fix: { spec, diff, run, after } };
 }

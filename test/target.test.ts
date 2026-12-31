@@ -83,8 +83,11 @@ test('takes a post-quantum ML-DSA-44 key as mldsa44:<seed hex>', () => {
 });
 
 test('check takes one account, and optionally a payee and --fork', () => {
-  assert.deepEqual(parseCheckArgs([account]), { account, payee: undefined, fork: false });
-  assert.deepEqual(parseCheckArgs([account, '--payee', payee, '--fork']), { account, payee, fork: true });
+  assert.deepEqual(parseCheckArgs([account]), { account, payee: undefined, fork: false, fix: false, source: undefined });
+  assert.deepEqual(parseCheckArgs([account, '--payee', payee, '--fork']), { account, payee, fork: true, fix: false, source: undefined });
+  assert.deepEqual(parseCheckArgs([account, '--payee', payee, '--fix']), { account, payee, fork: true, fix: true, source: undefined });
+  assert.throws(() => parseCheckArgs([account, '--fix']), UsageError); // a fix needs the intended payee
+  assert.throws(() => parseCheckArgs([account, '--payee', payee, '--source', payee]), UsageError); // --source only with --fix
   assert.throws(() => parseCheckArgs([]), UsageError);
   assert.throws(() => parseCheckArgs([payee]), UsageError);
   assert.throws(() => parseCheckArgs([account, '--payee', 'nope']), UsageError);

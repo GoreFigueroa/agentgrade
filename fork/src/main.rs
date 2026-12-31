@@ -5,7 +5,10 @@
 //! mocked for that one call only), and the payment, approve, stranger and drain attempts run with real signatures
 //! through the account's `__check_auth` and the rule's policies, unmocked. Nothing is sent to the network.
 //!
-//! Usage: agentgrade-fork <rpc-url> <account> <rule> <token> <payee> <amount> <ed25519-verifier>
+//! Usage: agentgrade-fork <rpc-url> <account> <rule> <token> <payee> <amount> <ed25519-verifier> [fix JSON]
+//! With a fix (`src/fix.ts`), the account applies it to the rule on the fork, with the owner's authorization mocked, before
+//! the attempts: {"remove":[policy C…], "add":[{"policy":C…, "payees":[…], "per_payment":"n", "per_window":"n", "window_ledgers":n}], "valid_for":ledgers|null,
+//! "keep_alive":bool}; keep_alive prices the attempts as after `keep-alive` (live entries extended to 90 days).
 //! Prints one JSON object.
 use std::{cell::RefCell, collections::HashMap, io::Write as _, process::Command, rc::Rc};
 
@@ -44,6 +47,15 @@ pub struct AuthDigestPreimage {
 pub struct AuthPayload {
     pub signers: Map<Signer, Bytes>,
     pub context_rule_ids: Vec<u32>,
+}
+
+/// payee-cap's install parameters (contracts/payee-cap).
+#[contracttype]
+pub struct CapParams {
+    pub payees: Vec<Address>,
+    pub per_payment: i128,
+    pub per_window: i128,
+    pub window_ledgers: u32,
 }
 
 /// The two OpenZeppelin storage keys a signer swap creates (v0.8's SmartAccountStorageKey, same encoding).
@@ -98,6 +110,20 @@ struct Remote {
     url: std::string::String,
     cache: RefCell<HashMap<std::string::String, Entry>>,
     over: RefCell<HashMap<std::string::String, Entry>>,
+    /// With a fix's `keep_alive`, (now, until): every live entry is seen as extended to `until`, as `keep-alive` does on
+    /// chain for the entries a payment touches. Archived entries stay archived: keep-alive doesn't restore them.
+    keep_alive: Option<(u32, u32)>,
+}
+
+impl Remote {
+    fn kept(&self, entry: Entry) -> Entry {
+        match (entry, self.keep_alive) {
+            (Some((e, Some(live))), Some((now, until))) if live >= now && live < until => {
+                Some((e, Some(until)))
+            }
+            (other, _) => other,
+        }
+    }
 }
 
 impl SnapshotSource for Remote {
@@ -109,7 +135,7 @@ impl SnapshotSource for Remote {
             .get(&b64)
             .or(self.cache.borrow().get(&b64))
         {
-            return Ok(hit.clone());
+            return Ok(self.kept(hit.clone()));
         }
         let r = rpc(&self.url, "getLedgerEntries", json!({ "keys": [b64] }));
         let got = r["entries"].as_array().and_then(|a| a.first()).map(|e| {
@@ -126,7 +152,7 @@ impl SnapshotSource for Remote {
             )
         });
         self.cache.borrow_mut().insert(b64, got.clone());
-        Ok(got)
+        Ok(self.kept(got))
     }
 }
 
@@ -301,6 +327,7 @@ fn hex32(s: &str) -> [u8; 32] {
 /// its last signer, then the originals removed. The owner's approval of those calls is the only mocked authorization.
 /// The swapped state becomes the base every attempt starts from, so the swap's own writes cost the attempts nothing.
 /// Returns how many keys sign, and whether the fork had to give the account tokens.
+#[allow(clippy::too_many_arguments)] // one call site; a struct would only rename them
 fn swap(
     source: &Rc<Remote>,
     info: &LedgerInfo,
@@ -309,6 +336,7 @@ fn swap(
     verifier: &str,
     token: &str,
     amount: i128,
+    fix: Option<&Json>,
 ) -> Result<(u8, bool), std::string::String> {
     let e = Env::from_ledger_snapshot(SnapshotSourceInput {
         source: source.clone(),
@@ -359,6 +387,9 @@ fn swap(
             "remove_signer",
             vec![&e, rule.into_val(&e), id.into_val(&e)],
         )?;
+    }
+    if let Some(fix) = fix {
+        apply_fix(&e, &account, rule, fix, &call)?;
     }
     // An account holding no more than one payment can't show whether its rule caps the amount, and one holding none fails
     // every transfer on its balance before its rule is asked. On the fork only, it gets tokens: minted by the issuer, or
@@ -447,6 +478,72 @@ fn swap(
     Ok((n, funded))
 }
 
+/// A call on the account with the owner's authorization mocked; `Err` says why the account refused.
+type AccountCall<'a> = dyn Fn(&str, Vec<Val>) -> Result<(), std::string::String> + 'a;
+
+/// The owner's proposed change to the rule, applied by the account itself (owner authorization mocked, as for the swap):
+/// remove the named policies, add payee-cap with its parameters, and give the rule an expiry when it has none.
+fn apply_fix(
+    e: &Env,
+    account: &Address,
+    rule: u32,
+    fix: &Json,
+    call: &AccountCall,
+) -> Result<(), std::string::String> {
+    let addrs = |v: &Json| -> std::vec::Vec<Address> {
+        v.as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|a| a.as_str())
+            .map(|a| Address::from_str(e, a))
+            .collect()
+    };
+    for policy in addrs(&fix["remove"]) {
+        let id = e.try_invoke_contract::<u32, soroban_sdk::Error>(
+            account,
+            &Symbol::new(e, "get_policy_id"),
+            vec![e, policy.into_val(e)],
+        );
+        let Ok(Ok(id)) = id else {
+            return Err(format!(
+                "fix: the account has no policy {}",
+                policy.to_string()
+            ));
+        };
+        call("remove_policy", vec![e, rule.into_val(e), id.into_val(e)])?;
+    }
+    for add in fix["add"].as_array().into_iter().flatten() {
+        let n = |k: &str| {
+            add[k]
+                .as_str()
+                .and_then(|v| v.parse::<i128>().ok())
+                .ok_or(format!("fix: {k} must be a decimal string"))
+        };
+        let params = CapParams {
+            payees: Vec::from_iter(e, addrs(&add["payees"])),
+            per_payment: n("per_payment")?,
+            per_window: n("per_window")?,
+            window_ledgers: add["window_ledgers"]
+                .as_u64()
+                .ok_or("fix: window_ledgers")? as u32,
+        };
+        let policy = Address::from_str(e, add["policy"].as_str().ok_or("fix: policy")?);
+        let param: Val = params.into_val(e);
+        call(
+            "add_policy",
+            vec![e, rule.into_val(e), policy.into_val(e), param],
+        )?;
+    }
+    if let Some(ledgers) = fix["valid_for"].as_u64() {
+        let until: Option<u32> = Some(e.ledger().sequence() + ledgers as u32);
+        call(
+            "update_context_rule_valid_until",
+            vec![e, rule.into_val(e), until.into_val(e)],
+        )?;
+    }
+    Ok(())
+}
+
 /// `n` throwaway Ed25519 keys and their signers. They only ever sign inside this process.
 fn signers(e: &Env, verifier: &str, n: u8) -> std::vec::Vec<(SigningKey, Signer)> {
     (0..n)
@@ -463,9 +560,22 @@ fn signers(e: &Env, verifier: &str, n: u8) -> std::vec::Vec<(SigningKey, Signer)
 
 fn main() {
     let a: std::vec::Vec<std::string::String> = std::env::args().skip(1).collect();
-    let [url, account, rule, token, payee, amount, verifier] = &a[..] else {
-        eprintln!("usage: agentgrade-fork <rpc-url> <account> <rule> <token> <payee> <amount> <ed25519-verifier>");
-        std::process::exit(2);
+    let (url, account, rule, token, payee, amount, verifier, fix) = match &a[..] {
+        [u, ac, r, t, p, am, v] => (u, ac, r, t, p, am, v, None),
+        [u, ac, r, t, p, am, v, f] => (
+            u,
+            ac,
+            r,
+            t,
+            p,
+            am,
+            v,
+            Some(serde_json::from_str::<Json>(f).expect("fix: JSON")),
+        ),
+        _ => {
+            eprintln!("usage: agentgrade-fork <rpc-url> <account> <rule> <token> <payee> <amount> <ed25519-verifier> [fix JSON]");
+            std::process::exit(2);
+        }
     };
     let (rule, amount): (u32, i128) = (
         rule.parse().expect("rule: a u32"),
@@ -493,8 +603,22 @@ fn main() {
         url: url.clone(),
         cache: RefCell::new(HashMap::new()),
         over: RefCell::new(HashMap::new()),
+        // keep-alive extends to 90 days (src/chain.ts).
+        keep_alive: fix
+            .as_ref()
+            .filter(|f| f["keep_alive"] == true)
+            .map(|_| (sequence, sequence + 90 * 17_280)),
     });
-    let (n, funded) = match swap(&source, &info, account, rule, verifier, token, amount) {
+    let (n, funded) = match swap(
+        &source,
+        &info,
+        account,
+        rule,
+        verifier,
+        token,
+        amount,
+        fix.as_ref(),
+    ) {
         Ok(r) => r,
         Err(setup) => {
             println!("{}", json!({ "ledger": sequence, "setup": setup }));

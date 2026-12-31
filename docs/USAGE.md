@@ -42,6 +42,28 @@ npm run check -- <account C...> [--payee <address>] [--fork]
   graded with XLM.
 - **Evidence:** the output is saved to `.agentgrade/check-<account>-<time>.txt`. Exit code 1 when any check fails.
 
+## Propose a fix: `check --fix`
+
+```sh
+npm run check -- <account C...> --payee <the agent's payee> --fix [--source <G...>]
+```
+
+- **What it does:** grades each rule on a fork, and for a rule that fails, proposes the smallest change
+  ([`src/fix.ts`](../src/fix.ts)): remove each policy whose payment event x402 refuses (or stock code x402 refuses),
+  add `payee-cap` allowing only `--payee` (at most 1,000,000 units per payment, 4,000,000 per day), and give a rule
+  with no expiry one 30 days ahead.
+- **The proof:** it applies that change on a fresh fork, with the owner's authorization mocked
+  ([`fork/src/main.rs`](../fork/src/main.rs), `apply_fix`), and grades the rule again: the payment to `--payee` still
+  goes through and the drain and x402 checks run. The fork prices that payment as after `keep-alive` (every live entry
+  extended to 90 days; archived entries stay archived, as keep-alive doesn't restore them), so the owner runs
+  `keep-alive` after applying the fix: a new policy's state starts at testnet's 7-day minimum lifetime.
+- **The output:** a diff, and the owner's calls as unsigned `InvokeHostFunction` operations (`remove_policy`,
+  `add_policy`, `update_context_rule_valid_until`) in base64 XDR; with `--source`, unsigned and unsimulated
+  transactions with that account as the fee source. The owner simulates, signs with the owner rule's key and submits.
+  agentgrade never signs or submits anything. Each rule's fix is saved to `.agentgrade/fix-<account>-rule<id>.json`.
+- **A rule that refuses `--payee`** and has no policy to replace gets no fix: add the payee to its list if the agent
+  should pay it.
+
 ## Grade one rule by address
 
 ```sh

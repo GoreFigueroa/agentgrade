@@ -83,11 +83,11 @@ export function agentSigner(rule: RuleView, agent: SigningKey, token?: string) {
   return { verifier: mine[1] as string, token: resolved };
 }
 
-/** `<account> [--payee ADDR] [--fork]`: every rule of one account, without its keys. */
+/** `<account> [--payee ADDR] [--fork] [--fix [--source G…]]`: every rule of one account, without its keys. */
 export function parseCheckArgs(args: string[]) {
   let parsed;
   try {
-    parsed = parseArgs({ args, allowPositionals: true, strict: true, options: { payee: { type: 'string' }, fork: { type: 'boolean' } } });
+    parsed = parseArgs({ args, allowPositionals: true, strict: true, options: { payee: { type: 'string' }, fork: { type: 'boolean' }, fix: { type: 'boolean' }, source: { type: 'string' } } });
   } catch (e) {
     throw new UsageError((e as Error).message);
   }
@@ -95,5 +95,8 @@ export function parseCheckArgs(args: string[]) {
   const [account] = positionals;
   if (positionals.length !== 1 || !StrKey.isValidContract(account!)) throw new UsageError('account: give the smart account\'s C… address');
   if (values.payee !== undefined && !isAddress(values.payee)) throw new UsageError('payee: give an address the agent may pay (--payee G…)');
-  return { account: account!, payee: values.payee, fork: values.fork === true };
+  const fix = values.fix === true;
+  if (fix && !values.payee) throw new UsageError('fix: name the agent\'s intended payee (--payee G…); the fix allows only that address');
+  if (values.source !== undefined && (!fix || !StrKey.isValidEd25519PublicKey(values.source))) throw new UsageError('source: with --fix, the G… account that will pay for the owner\'s transactions');
+  return { account: account!, payee: values.payee, fork: values.fork === true || fix, fix, source: values.source };
 }

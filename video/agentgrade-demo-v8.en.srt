@@ -4,7 +4,7 @@
 
 2
 00:00:06,060 --> 00:00:08,630
-Agentgrade checks yours in one command.
+agentgrade checks yours in one command.
 
 3
 00:00:08,680 --> 00:00:09,780
@@ -71,30 +71,34 @@ More than one in 10 let it send everything,
 and most of those would still be refused by x402.
 
 19
-00:01:02,660 --> 00:01:08,060
-And on 95% of rules, the next payment pays rent or must restore first.
-
-20
-00:01:08,960 --> 00:01:11,650
+00:01:02,760 --> 00:01:05,450
 It grades post-quantum agents too.
 
-21
-00:01:11,700 --> 00:01:15,510
-An ML-DSA 44 key passes all eight.
+20
+00:01:05,500 --> 00:01:09,290
+An ML-DSA-44 key passes all eight.
 
-22
-00:01:15,560 --> 00:01:20,020
+21
+00:01:09,340 --> 00:01:13,820
 The fee rises 47% and stays under x402's ceiling.
 
+22
+00:01:14,680 --> 00:01:18,250
+And it proposes the fix, proven on the fork.
+
 23
-00:01:21,020 --> 00:01:23,790
-Safe and payable aren't the same test.
+00:01:18,300 --> 00:01:22,060
+416 of 453 pass after it.
 
 24
-00:01:23,840 --> 00:01:24,910
-Grade yours.
+00:01:22,820 --> 00:01:25,590
+Safe and payable aren't the same test.
 
 25
-00:01:24,960 --> 00:01:26,080
+00:01:25,640 --> 00:01:26,710
+Grade yours.
+
+26
+00:01:26,760 --> 00:01:27,880
 No keys needed.
 

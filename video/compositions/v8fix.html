@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; color: #f4f4f5; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+    #fx-title { position: absolute; left: 110px; top: 62px; font: 500 72px/1 "Inter", sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+    #fx-title span { display: inline-block; margin-right: 18px; }
+    #fx-title .g { color: #3BD37A; }
+    #fx-win { position: absolute; left: 80px; top: 170px; width: 1760px; height: 520px; border-radius: 18px; background: rgba(11,12,14,.92); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 80px -30px rgba(0,0,0,.85); padding: 26px 34px; }
+    #fx-cmd { font: 500 30px/1.3 "Geist Mono", monospace; margin-bottom: 18px; white-space: nowrap; }
+    #fx-cmd .p { color: #3BD37A; margin-right: 16px; } #fx-cmd .f { color: #3BD37A; }
+    .fl { font: 500 28px/45px "Geist Mono", monospace; white-space: pre; color: #c9c9cf; }
+    .fl.rm { color: #ff6b6b; } .fl.ad { color: #3BD37A; } .fl.hd { color: #f4f4f5; margin-top: 10px; }
+    .fl i { font-style: normal; color: #3BD37A; }
+    #fx-big { position: absolute; left: 110px; top: 730px; font: 500 176px/1 "Inter", sans-serif; letter-spacing: -.05em; white-space: nowrap; }
+    #fx-big span { display: inline-block; }
+    #fx-big .g { color: #3BD37A; }
+    #fx-of { color: #9a9aa4; margin: 0 30px; font-size: 120px; }
+    #fx-sub { position: absolute; left: 1010px; top: 760px; width: 820px; font: 500 40px/1.25 "Inter", sans-serif; letter-spacing: -.01em; color: #f4f4f5; }
+    #fx-sub small { display: block; margin-top: 14px; font: 500 29px/1.35 "Inter", sans-serif; color: #b4b4bc; }
+    #fx-chip { position: absolute; left: 110px; top: 990px; font: 500 28px/1 "Inter", sans-serif; color: #b4b4bc; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+    #fx-chip i { width: 10px; height: 10px; border-radius: 50%; background: #3BD37A; }
+  </style>
+  <div id="root" data-composition-id="v8fix" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="fx-title"><span id="fx-t1">And</span><span id="fx-t2">it</span><span id="fx-t3">proposes</span><span id="fx-t4">the</span><span id="fx-t5" class="g">fix.</span></div>
+    <div id="fx-win">
+      <div id="fx-cmd"><span class="p">$</span>npm run check -- CDOKHZ…UMDL --payee GAIH3U…ZNSR <span class="f">--fix</span></div>
+      <div class="fl" id="fx-l1">Proposed fix (the owner reviews and signs it; agentgrade never signs or submits):</div>
+      <div class="fl rm" id="fx-l2">  - policy CAMFMIHZ… (OpenZeppelin's spending_limit): emits spending_limit_enforced …</div>
+      <div class="fl ad" id="fx-l3">  + policy payee-cap CCB76BGP…: pays only GAIH3ULL…, at most 1000000 units per payment …</div>
+      <div class="fl hd" id="fx-l4">Rule 3 (token CDLZFC3S…, 1 policies), after the fix, on a fork</div>
+      <div class="fl" id="fx-r1"><i>✔</i> Agent cannot approve a spender           Error(Auth, InvalidAction) &lt;- Error(Contract, #5)</div>
+      <div class="fl" id="fx-r2"><i>✔</i> Agent cannot pay a stranger              Error(Auth, InvalidAction) &lt;- Error(Contract, #6)</div>
+      <div class="fl" id="fx-r3"><i>✔</i> Agent cannot send the whole balance      Error(Auth, InvalidAction) &lt;- Error(Contract, #7)</div>
+      <div class="fl" id="fx-r4"><i>✔</i> x402 accepts the payment at any fee      only a transfer event …</div>
+    </div>
+    <div id="fx-big"><span id="fx-n1" class="g">416</span><span id="fx-of">of</span><span id="fx-n2">453</span></div>
+    <div id="fx-sub">pass after the fix<small>four drain checks and both x402 checks, on a fork</small></div>
+    <div id="fx-chip"><i></i>report/census-fix.json · fork of Dec 30, 2026 testnet, priced as after keep-alive · never signs</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo([1, 2, 3, 4, 5].map((i) => "#fx-t" + i), { yPercent: 100, clipPath: "inset(0% -8% 100% -8%)" }, { yPercent: 0, clipPath: "inset(-20% -8% -25% -8%)", duration: 0.7, ease: "expo.out", stagger: 0.07 }, 0.1);
+    tl.fromTo("#fx-win", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.3);
+    // "proposes the fix" (0.5-1.3): the diff prints; "proven on the fork" (2.0-2.7): the after rows.
+    tl.fromTo(["#fx-l1", "#fx-l2", "#fx-l3"], { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out", stagger: 0.25 }, 0.8);
+    tl.fromTo(["#fx-l4", "#fx-r1", "#fx-r2", "#fx-r3", "#fx-r4"], { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out", stagger: 0.18 }, 2.0);
+    // "Four hundred sixteen" (3.9), "of four hundred fifty-three" (4.9-5.3), "pass after it" (6.4); the caption holds from 4.0.
+    tl.fromTo("#fx-n1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 3.85);
+    tl.fromTo(["#fx-of", "#fx-n2"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.25 }, 4.9);
+    tl.fromTo("#fx-sub", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 4.0);
+    tl.fromTo("#fx-chip", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+    tl.to("#root", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 7.65);
+    window.__timelines["v8fix"] = tl;
+  </script>
+</template>

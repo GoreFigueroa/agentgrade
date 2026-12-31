@@ -6,13 +6,13 @@ H = os.path.dirname(os.path.abspath(__file__))
 ERIC = "cjVigY5qzO86Huf0OWal"  # v4-v5 narrator
 ISABEL = "rixsIpPlTphvsJd2mI03"
 VOICE = ERIC  # v6: back to Eric, the brief's narrator
-ORDER = [  # v7 (Dec 30): census of 1,062 token rules; v6 had 121
+ORDER = [  # v8 (Dec 30): + fix, - rent; v7: census of 1,062 token rules
     ("hook", "Four in ten agent wallet rules we tested on Stellar let one key pay a stranger. Agent grade checks yours in one command. No keys needed."),
     ("modes", "An agent wallet fails in two ways. Drained: one key can approve a spender, or send the whole balance. Or it can't pay: x four-oh-two refuses the policy's event, and its fee."),
     ("fork", "Give it any account. It forks live testnet on your machine, swaps the signers for throwaway keys, and runs all eight checks. This rule fails three. On our own accounts, the fork matched the signed grade on all one hundred seventy-six checks."),
     ("census", "Then we ran it across testnet. We found ninety-seven thousand OpenZeppelin smart accounts, and graded a random sample of over a thousand token rules. Four in ten let one key pay an address no rule names. More than one in ten let it send everything. And most of those would still be refused by x four-oh-two."),
-    ("rent", "And on ninety-five percent of rules, the next payment pays rent, or must restore first."),
     ("pq", "It grades post-quantum agents too. An M L D S A forty-four key passes all eight. The fee rises forty-seven percent, and stays under x four-oh-two's ceiling."),
+    ("fix", "And it proposes the fix, proven on the fork. Four hundred sixteen of four hundred fifty-three pass after it."),
     ("close", "Safe and payable aren't the same test. Grade yours. No keys needed."),
 ]
 key = os.environ["ELEVENLABS_API_KEY"]

@@ -1,6 +1,7 @@
-"""Assert that the v6 video shows only what the real runs and the census printed. Run: python3 -I verify_text.py
+"""Assert that the video (v8) shows only what the real runs, the census and the README say. Run: python3 -I verify_text.py
 Every number, hash and address in the visible text of each scene must appear in a source; the terminal rows must be
-real log lines; the chart's bars must be the census's own fractions. v5's checks are in git history (v5/). v7 (Dec 30): census re-run, 1,062 token rules."""
+real log lines; the chart's bars must be the census's own fractions; every headline count must also be what the README
+says today. v8 (Dec 30): + the fix scene (docs/fix-run-2026-12-30.txt, report/census-fix.json), - the rent scene."""
 import html.parser, json, os, re
 H = os.path.dirname(os.path.abspath(__file__))
 rd = lambda *p: open(os.path.join(H, *p), encoding="utf-8").read()
@@ -8,9 +9,12 @@ C = json.loads(rd("../report/census.json"))
 S = C["summary"]; CC, D = S["fork"]["CallContract"], S["rules"]
 FORK1, FORK2 = rd("assets/runs/fork-grade-2026-12-30.txt"), rd("assets/runs/fork-grade-rule2-2026-12-30.txt")
 PARITY, PQ, REPORT = rd("../docs/fork-parity-2026-12-30.txt"), rd("../docs/demo-run-2026-12-30-pq.txt"), rd("../report/STATE_OF_AGENT_WALLETS.md")
-CORPUS = "\n".join([rd("../report/census.json"), FORK1, FORK2, PARITY, PQ, REPORT])
+FIXLOG, FIXED, README = rd("../docs/fix-run-2026-12-30.txt"), json.loads(rd("../report/census-fix.json"))["summary"], rd("../README.md")
+CORPUS = "\n".join([rd("../report/census.json"), FORK1, FORK2, PARITY, PQ, REPORT, FIXLOG, rd("../report/census-fix.json")])
 FLAT = CORPUS.replace(",", "")
-SCENES = ["v6hook", "v6modes", "v6fork", "v6census", "v6rent", "v6pq", "v6close"]
+SCENES = ["v6hook", "v6modes", "v6fork", "v6census", "v6pq", "v8fix", "v6close"]
+INDEX = rd("index.html")
+assert all(f'compositions/{n}.html' in INDEX for n in SCENES) and "v6rent" not in INDEX
 
 class Text(html.parser.HTMLParser):
     """Visible text of a scene: everything outside <style> and <script>, plus data-target counters."""
@@ -40,8 +44,6 @@ cs = rd("compositions", "v6census.html")
 for k, v in [("cs-b1", 453), ("cs-b2", 123), ("cs-b3", 71), ("cs-b4", refused)]:  # bar widths: share of a 1040 px track
     w = int(re.search(rf'id="{k}" style="width:(\d+)px', cs)[1]); assert abs(w - 1040 * v / N) <= 0.5, (k, w)
 assert abs(int(re.search(r'id="cs-sub" style="width:(\d+)px', cs)[1]) - 444 * 388 / 453) < 1
-for k, v in [("rn-a", "22.6%"), ("rn-t", "72.0%"), ("rn-o", "5.4%")]:
-    assert f"#{k} {{ width: {v};" in rd("compositions", "v6rent.html"), k
 # 2. Hook and census copy never overclaim: the sample, not "every" wallet.
 for n in SCENES:
     t = text(n).lower()
@@ -72,7 +74,22 @@ for code in ["invalid_exact_stellar_payload_event_not_transfer", "invalid_exact_
     assert code in md.replace(" ", "") or code in md, code
     assert code in PARITY, code
 assert "fee 237967 stroops exceeds ceiling 50000" in PARITY
-# 6. Sweep: every number, hash and (abbreviated) address on screen is in a source.
+# 6. The fix scene: the diff and rows are lines of the committed --fix run, and the census count is census-fix.json's.
+fx = rd("compositions", "v8fix.html")
+fixlines = [l.strip() for l in FIXLOG.splitlines()]
+for i in ["l1", "l2", "l3", "l4", "r1", "r2", "r3", "r4"]:
+    shown = re.sub(r"<[^>]+>", "", re.search(rf'<div class="fl[^"]*" id="fx-{i}">(.*?)</div>', fx)[1]).replace("&lt;", "<").replace("&gt;", ">").strip()
+    assert any(l == shown or (shown.endswith("…") and l.startswith(shown.rstrip(" …"))) for l in fixlines), (i, shown)
+assert "Rule 3 (token CDLZFC3S…, 1 policies), after the fix, on a fork" in FIXLOG and "agentgrade never signs or submits" in FIXLOG
+assert "CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL" in FIXLOG and "--fix" in fx
+ok, rules = FIXED["passAllSix"], FIXED["rules"]
+assert rules == CC["paysAnAddressNoRuleNames"] == 453  # the 453 that paid, the same rules as the census scene
+tf = text("v8fix")
+assert f"{ok} of {rules}".replace(" of ", "of") in tf.replace(" ", "") and "Dec 30, 2026" in tf
+# 7. Every headline count on screen is also what the live README says (so the video and the repo can't drift apart).
+for num in ["97,369", f"{CC['ran']:,}", f"{CC['paysAStranger']}", pct(CC["paysAStranger"], N), f"{ok} ({pct(ok, rules)})", "18,638", "27,453", "+47%", "176"]:
+    assert num in README, ("README lacks", num)
+# 8. Sweep: every number, hash and (abbreviated) address on screen is in a source.
 ADDR = set(re.findall(r"\b[CG][A-Z2-7]{55}\b", CORPUS)); HEX = set(re.findall(r"\b[0-9a-f]{64}\b", CORPUS))
 ALLOW = {"2026", "30", "1", "8", "3", "10", "4", "0.1"}  # dates, rule ids, "8 / 8", "4 in 10" (= 453 of 1,062, asserted above)
 for n in SCENES:
@@ -86,4 +103,4 @@ for n in SCENES:
         num = num.rstrip(".,")
         if num in ALLOW: continue
         assert num in CORPUS or num.replace(",", "") in FLAT, (n, num)
-print("ok: v7 on-screen numbers, rows and codes match census.json, the --fork runs, the parity log and the PQ run")
+print("ok: v8 on-screen numbers, rows and codes match census.json, census-fix.json, the --fork and --fix runs, the parity log, the PQ run and the README")

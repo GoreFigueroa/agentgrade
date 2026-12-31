@@ -19,7 +19,7 @@ npm run demo                                                              # 3 mi
 
 [![agentgrade demo video, opening frame: "4 in 10 agent-wallet rules we tested on Stellar let one key pay a stranger." agentgrade checks yours in one command, no keys needed. 453 of 1,062 token-scoped rules, seeded random sample, Stellar testnet, Dec 30, 2026. Click to watch the demo video.](video/stills/hero.jpg)](https://youtu.be/2Z-QgGpOwgA)
 
-**▶ [Watch the 89-second demo video](https://youtu.be/2Z-QgGpOwgA)** ·
+**▶ [Watch the 90-second demo video](https://youtu.be/2Z-QgGpOwgA)** ·
 **[Live results, re-run on testnet every day](https://gorefigueroa.github.io/agentgrade/)** ·
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)  
 104 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
@@ -69,8 +69,9 @@ Rule 3 (token CDLZFC3S…, 1 policies)
 ```
 
 **`npm run check -- <account> --fork`** runs all eight checks on a fork, with throwaway keys in place of the rule's (needs
-Rust; the first run builds the fork engine). Without `--payee` it pays an unnamed address, the census's question
-([full output](docs/check-run-2026-12-30-fork.txt)):
+Rust; the first run builds the fork engine). On 22 rules across 6 of this project's accounts, all 176 fork verdicts
+matched the grade signed with the agent's real key ([log](docs/fork-parity-2026-12-30.txt)). Without `--payee` it pays
+an unnamed address, the census's question ([full output](docs/check-run-2026-12-30-fork.txt)):
 
 ```text
 Rule 1 (token CDLZFC3S…, 0 policies)

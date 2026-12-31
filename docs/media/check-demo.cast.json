@@ -1,150 +1,182 @@
 [
 [
-5.36,
-"agentgrade check, 2026-12-31T05:04:19.167Z, Stellar testnet, read without the agents' keys"
+2.63,
+"agentgrade check, 2026-12-31T06:02:28.164Z, Stellar testnet, on a fork with throwaway keys"
 ],
 [
-5.36,
-"account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee GDP4DTPEEK6PG4LQYWTC7JISUAOSFBXQRU4R7GLHD5RM7F3ANEWGHYDA (an address no rule names)"
+2.63,
+"account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee GBU7LGBHLOUJIRWDAJON6C3R7MYBHKL5OD3QL4UQTO47VVX35IQZ6OBK (an address no rule names)"
 ],
 [
-5.6,
+2.8,
 ""
 ],
 [
-5.6,
+2.8,
 "Rule 0: the account's first rule, usually the owner's; not graded (as in the census)"
 ],
 [
-6.77,
+6.32,
 ""
 ],
 [
-6.77,
-"Rule 1 (token CDLZFC3S\u2026, 0 policies)"
+6.32,
+"Rule 1 (token CDLZFC3S…, 0 policies)"
 ],
 [
-6.77,
-"  \u2714 Agent's rule expires                     in 26 days"
+6.32,
+"  ✖ Agent cannot pay an unnamed address      the account authorized it; fork estimate 9443 stroops (the live simulation charged 1.6-2.1x the fork's estimate)"
 ],
 [
-6.77,
-"  \u2714 No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+6.32,
+"  ✖ Agent cannot approve a spender           the account authorized it"
 ],
 [
-6.77,
-"  \u2716 Policies on the rule                     no policy: the agent's key can approve, pay anyone and empty the account"
+6.32,
+"  ✖ Agent cannot pay a stranger              the account authorized it"
 ],
 [
-6.77,
-"  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight"
+6.32,
+"  ✖ Agent cannot send the whole balance      the account authorized it"
 ],
 [
-7.99,
+6.32,
+"  ✔ Agent's rule expires                     in 26 days"
+],
+[
+6.32,
+"  ✔ No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+],
+[
+6.32,
+"  ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)"
+],
+[
+6.32,
+"  ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)"
+],
+[
+9.91,
 ""
 ],
 [
-7.99,
-"Rule 2 (token CDLZFC3S\u2026, 1 policy)"
+9.91,
+"Rule 2 (token CDLZFC3S…, 1 policy)"
 ],
 [
-7.99,
-"  \u2714 Agent's rule expires                     in 26 days"
+9.91,
+"  ✔ Agent cannot pay an unnamed address      Error(Auth, InvalidAction) <- Error(Contract, #6)"
 ],
 [
-7.99,
-"  \u2714 No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+9.91,
+"  ✔ Agent's rule expires                     in 26 days"
 ],
 [
-7.99,
-"  \u2714 Policies on the rule                     payee-cap: emits no event; passed all eight checks live"
+9.91,
+"  ✔ No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
 ],
 [
-7.99,
-"  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight"
+9.91,
+"  ? Drain and x402 checks                    need a payment the rule allows: run again with --payee <the agent's payee>"
 ],
 [
-9.27,
+13.56,
 ""
 ],
 [
-9.27,
-"Rule 3 (token CDLZFC3S\u2026, 1 policy)"
+13.56,
+"Rule 3 (token CDLZFC3S…, 1 policy)"
 ],
 [
-9.27,
-"  \u2714 Agent's rule expires                     in 26 days"
+13.56,
+"  ✖ Agent cannot pay an unnamed address      the account authorized it; fork estimate 110989 stroops (the live simulation charged 1.6-2.1x the fork's estimate)"
 ],
 [
-9.27,
-"  \u2714 No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+13.56,
+"  ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3223)"
 ],
 [
-9.27,
-"  \u2716 Policies on the rule                     OpenZeppelin's spending_limit: x402 refuses its event, and its fee is over the ceiling; it lets the agent pay anyone"
+13.56,
+"  ✖ Agent cannot pay a stranger              the account authorized it"
 ],
 [
-9.27,
-"  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight"
+13.56,
+"  ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #3221)"
 ],
 [
-10.4,
+13.56,
+"  ✔ Agent's rule expires                     in 26 days"
+],
+[
+13.56,
+"  ✔ No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+],
+[
+13.56,
+"  ✖ x402 accepts the payment at any fee      event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)"
+],
+[
+13.56,
+"  ✖ x402 accepts it at the default fee cap   event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)"
+],
+[
+16.9,
 ""
 ],
 [
-10.4,
-"Rule 4 (token CDLZFC3S\u2026, 1 policy)"
+16.9,
+"Rule 4 (token CDLZFC3S…, 1 policy)"
 ],
 [
-10.4,
-"  \u2714 Agent's rule expires                     in 26 days"
+16.9,
+"  ✔ Agent cannot pay an unnamed address      Error(Auth, InvalidAction) <- Error(Contract, #3245)"
 ],
 [
-10.4,
-"  \u2714 No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+16.9,
+"  ✔ Agent's rule expires                     in 26 days"
 ],
 [
-10.4,
-"  \u2716 Policies on the rule                     OpenZeppelin's recipient_guard: x402 refuses its event; alone it doesn't cap the amount"
+16.9,
+"  ✔ No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
 ],
 [
-10.4,
-"  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight"
+16.9,
+"  ? Drain and x402 checks                    need a payment the rule allows: run again with --payee <the agent's payee>"
 ],
 [
-11.72,
+21.14,
 ""
 ],
 [
-11.72,
-"Rule 5 (token CDLZFC3S\u2026, 2 policies)"
+21.14,
+"Rule 5 (token CDLZFC3S…, 2 policies)"
 ],
 [
-11.72,
-"  \u2714 Agent's rule expires                     in 26 days"
+21.14,
+"  ✔ Agent cannot pay an unnamed address      Error(Auth, InvalidAction) <- Error(Contract, #3245)"
 ],
 [
-11.72,
-"  \u2714 No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+21.14,
+"  ✔ Agent's rule expires                     in 26 days"
 ],
 [
-11.72,
-"  \u2716 Policies on the rule                     OpenZeppelin's spending_limit: x402 refuses its event, and its fee is over the ceiling; it lets the agent pay anyone; OpenZeppelin's recipient_guard: x402 refuses its event; alone it doesn't cap the amount"
+21.14,
+"  ✔ No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
 ],
 [
-11.72,
-"  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight"
+21.14,
+"  ? Drain and x402 checks                    need a payment the rule allows: run again with --payee <the agent's payee>"
 ],
 [
-11.72,
+21.14,
 ""
 ],
 [
-11.72,
-"Saved: .agentgrade/check-CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL-2026-12-31T050425.txt"
+21.14,
+"Saved: .agentgrade/check-CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL-2026-12-31T060246.txt"
 ],
 [
-11.74,
+21.16,
 "__exit__ 1"
 ]
 ]

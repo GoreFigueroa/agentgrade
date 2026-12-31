@@ -281,6 +281,8 @@ async function checkAccount(args: string[]) {
   console.log(out.join('\n'));
   const MAX_ID = 256; // shortcut: rule ids past 256 aren't read; raise it if an account reports fewer rules than its count
   let first = true;
+  let failed = false;
+  let notGraded = 0;
   for (let id = 0, found = 0; found < count && id < MAX_ID; id++) {
     const rule: RuleView | null = await read(source, c.account, 'get_context_rule', [u32(id)]).catch((e: Error) => {
       if (e.message.includes('Error(Contract, #3000)')) return null; // a removed rule's id
@@ -305,17 +307,23 @@ async function checkAccount(args: string[]) {
       }
       const results = !c.fork ? await gradeReadonly(t, source) : c.payee ? await gradeFork(t, source) : asUnnamedPayee(await gradeFork(t, source));
       out.push(...print(title, results));
-      if (results.some((r) => r.status === 'fail')) process.exitCode = 1;
+      if (results.some((r) => r.detail.startsWith('the fork did not run'))) notGraded++;
+      else if (results.some((r) => r.status === 'fail')) failed = true;
     } catch (e) {
       const line = `\n${title}\n  ? not graded: ${(e instanceof Error ? e.message : String(e)).split('\n')[0]}`;
       console.log(line);
       out.push(line);
+      notGraded++;
     }
   }
   mkdirSync(new URL('../.agentgrade/', import.meta.url), { recursive: true });
   const file = `.agentgrade/check-${c.account}-${new Date().toISOString().slice(0, 19).replaceAll(':', '')}.txt`;
+  if (notGraded) out.push(`\n${notGraded} rule(s) not graded: this is not a full grade (exit 3).`);
   writeFileSync(new URL(`../${file}`, import.meta.url), out.join('\n') + '\n');
+  if (notGraded) console.log(out.at(-1));
   console.log(`\nSaved: ${file}`);
+  // A rule the run couldn't grade is not a pass: 3, as for any run that stopped short; else 1 when a check failed.
+  process.exitCode = notGraded ? 3 : failed ? 1 : process.exitCode;
 }
 
 /**

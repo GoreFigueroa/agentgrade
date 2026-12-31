@@ -22,11 +22,11 @@ key can do: can it empty the wallet, and will its payments keep going through? W
 ```sh
 npm ci
 npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL   # reads a testnet wallet's agent rules; saves the output under .agentgrade/
-npm run verify                                                            # tests (70 TypeScript, 39 Rust if installed) + that check, PASS/FAIL table
+npm run verify                                                            # tests (71 TypeScript, 39 Rust if installed) + that check, PASS/FAIL table
 npm run demo                                                              # 3 min: a throwaway account, 5 rules, one real x402 payment
 ```
 
-![A terminal: npm run check on a testnet smart account, with no keys. It reads 6 rules and grades 5 of them: the rule with no policy fails ("the agent's key can approve, pay anyone and empty the account"), the payee-cap rule passes, and the rules with OpenZeppelin's spending_limit or recipient_guard fail because x402 refuses their events. Real output captured Dec 31, 2026 05:04 UTC; the 5-second wait for testnet is shortened.](docs/media/check-demo.gif)
+![A terminal: npm run check --fork on a testnet smart account, with no keys. On a local fork with throwaway keys it grades 5 rules: the rule with no policy lets one key pay an unnamed address, approve a spender, pay a stranger and send the whole balance; the spending_limit rule lets it pay a stranger and x402 refuses its event; the payee-cap and recipient_guard rules refuse the unnamed address. Real output captured Dec 31, 2026 06:02 UTC (Dec 31, 00:02 CST), played 2x faster](docs/media/check-demo.gif)
 
 Or open it in a GitHub Codespace (`.devcontainer/` installs Node 22 and the pinned Rust toolchain) and run `npm run verify`.
 
@@ -35,7 +35,7 @@ Or open it in a GitHub Codespace (`.devcontainer/` installs Node 22 and the pinn
 **▶ [Watch the 90-second demo video](https://youtu.be/2Z-QgGpOwgA)** ·
 **[Live results, re-run on testnet every day](https://gorefigueroa.github.io/agentgrade/)** ·
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)  
-109 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+110 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 **Terms.** *Smart account*: a Stellar wallet that is a contract ([OpenZeppelin's](https://github.com/OpenZeppelin/stellar-contracts)).
 *Rule*: a setting on it that says which key may spend which token; a *policy* adds limits (a cap, a payee list).
@@ -45,7 +45,7 @@ one no rule of the wallet lists.
 
 ## Contents
 
-[Try it](#try-it) · [What it checks](#what-it-checks) · [Census](#state-of-agent-wallets-on-stellar-testnet) · [Mainnet](#mainnet-first-look-dec-31-2026-ledger-66280710) · [Fixing a rule](#fixing-a-rule-check---fix) ·
+[Try it](#try-it) · [What it checks](#what-it-checks) · [Census](#state-of-agent-wallets-on-stellar-testnet) · [Mainnet](#mainnet-first-look-dec-30-2026-2347-cst-ledger-66280710) · [Fixing a rule](#fixing-a-rule-check---fix) ·
 [The clock](#the-clock) · [Post-quantum agents](#post-quantum-agents-new-in-protocol-30) ·
 [Results](#results-testnet-dec-30-2026) · [How to run](#how-to-run) · [What's here](#whats-here) ·
 [What's mocked](#whats-mocked) · [Limits](#limits)
@@ -161,7 +161,7 @@ report: [`report/STATE_OF_AGENT_WALLETS.md`](report/STATE_OF_AGENT_WALLETS.md). 
 - **The rent clock:** on [94.6% of rules](report/census.json) the next payment pays a rent top-up or must restore an
   archived entry first.
 
-## Mainnet, first look (Dec 31, 2026, ledger 66,280,710)
+## Mainnet, first look (Dec 30, 2026, 23:47 CST, ledger 66,280,710)
 
 The same census, read-only on mainnet's public history archive and RPC ([`docs/spikes/S01-mainnet-first-look.md`](docs/spikes/S01-mainnet-first-look.md),
 data in [`report/mainnet/`](report/mainnet/census.json)): **6,219 OpenZeppelin smart accounts** (code that exports `__check_auth` and `get_context_rule`) on 36 account codes,
@@ -323,7 +323,7 @@ The first, three-rule run of Dec 25 and its evidence are in [`docs/results-2026-
 ## How to run
 
 Needs Node 22.18 or later (`nvm use` reads `.nvmrc`). No keys, accounts or environment variables.
-`npm test` runs the 70 TypeScript tests offline; `cargo test` the 39 contract tests. If `cargo` isn't found (Homebrew's
+`npm test` runs the 71 TypeScript tests offline; `cargo test` the 39 contract tests. If `cargo` isn't found (Homebrew's
 rustup), run `export PATH="$(dirname "$(rustup which --toolchain 1.100.1 cargo)"):$PATH"` first.
 
 | Command | What it does |

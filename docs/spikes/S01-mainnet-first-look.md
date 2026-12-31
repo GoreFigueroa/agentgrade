@@ -1,4 +1,4 @@
-# S01: mainnet, a first read-only look (Dec 31, 2026)
+# S01: mainnet, a first read-only look (Dec 30, 2026, 23:47 CST; Dec 31 05:47 UTC)
 
 **Question.** Are there OpenZeppelin smart accounts on Stellar mainnet, how many, and what do their agent rules allow?
 Public endpoints only: no keys, nothing sent.
@@ -21,7 +21,7 @@ AGENTGRADE_VERIFIER=local AGENTGRADE_NETWORK_ID=7ac33997544e3175d266bd022439b22c
 ```
 
 **Result** (`report/mainnet/`: census-codes.json, census-accounts.csv, census-rules.csv, census.json and both logs).
-- 6,219 accounts on 36 account codes; 1,631 archived. 4,576 live accounts read, 8,168 rules.
+- 6,219 accounts on 36 account codes; 1,631 archived. 4,588 live accounts read, 4,576 of them with rules: 8,168 rules.
 - 3,592 rules besides an account's first: 3,446 scoped to a contract that isn't a token (an app), 77 to a token,
   69 to any contract. 3,462 of them (96.4%) have no policy; 1,705 (47.5%) never expire.
 - Fork pass: 115 rules were eligible (unexpired, not an account's first, on a 0.7–0.8 account): 55 scoped to a token

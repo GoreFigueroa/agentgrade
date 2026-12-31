@@ -1,4 +1,5 @@
-import { execFile } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
+import { dirname } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -25,9 +26,23 @@ export interface ForkRun {
   signers?: number;
 }
 
+/**
+ * The environment to run cargo in: as is when cargo is on PATH, else with the pinned toolchain's bin from rustup
+ * (Homebrew's rustup installs no ~/.cargo/bin proxies).
+ */
+export function cargoEnv(): NodeJS.ProcessEnv {
+  if (spawnSync('cargo', ['--version']).status === 0) return process.env;
+  const r = spawnSync('rustup', ['which', '--toolchain', '1.100.1', 'cargo'], { encoding: 'utf8' });
+  return r.status === 0 ? { ...process.env, PATH: `${dirname(r.stdout.trim())}:${process.env.PATH}` } : process.env;
+}
+
 /** Build the fork runner once (it needs Rust), then run it against live testnet state. */
 export async function runFork(account: string, rule: number, token: string, payee: string, amount: bigint, fix?: FixSpec): Promise<ForkRun> {
-  if (!existsSync(BIN)) await run('cargo', ['build', '--quiet', '--release', '-p', 'agentgrade-fork'], { cwd: root });
+  if (!existsSync(BIN)) {
+    await run('cargo', ['build', '--quiet', '--release', '-p', 'agentgrade-fork'], { cwd: root, env: cargoEnv() }).catch((e: Error) => {
+      throw new Error(`--fork needs Rust to build its engine once (cargo build failed or cargo isn't installed; see How to run): ${e.message.split('\n')[0]}`);
+    });
+  }
   // AGENTGRADE_VERIFIER=local: on a network without this project's verifier (the mainnet census), the fork installs it.
   const args = [RPC_URL, account, String(rule), token, payee, String(amount), process.env.AGENTGRADE_VERIFIER || deployed.verifier.id, ...(fix ? [JSON.stringify(fix)] : [])];
   const { stdout } = await run(BIN, args, { maxBuffer: 1 << 20 }).catch((e: Error & { stderr?: string }) => {

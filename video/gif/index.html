@@ -5,7 +5,7 @@
 <style>
   @font-face { font-family: "Geist Mono"; src: url("../assets/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1100px; height: 840px; overflow: hidden; background: #141517; }
+  html, body { width: 1100px; height: 960px; overflow: hidden; background: #141517; }
   #win { position: absolute; inset: 18px; border-radius: 12px; background: #0b0c0e; border: 1px solid rgba(255,255,255,.14); padding: 16px 20px; }
   #bar { font: 500 13px/1 "Geist Mono", monospace; color: #6b6b74; margin-bottom: 14px; }
   .l, #cmd { font: 500 14.5px/19px "Geist Mono", monospace; white-space: pre; color: #c9c9cf; }
@@ -13,89 +13,104 @@
   #cmd .p { color: #3BD37A; } .ok { color: #3BD37A; } .no { color: #ff6b6b; } .q { color: #f5b041; } .h { color: #f4f4f5; } .m { color: #9a9aa4; }
   #cur { display: inline-block; width: 8px; height: 15px; background: #f4f4f5; vertical-align: -2px; }
 </style></head>
-<body><div id="root" data-composition-id="main" data-start="0" data-duration="10.86" data-width="1100" data-height="840">
-<div id="win"><div id="bar">agentgrade — real output of npm run check (no keys), Dec 31, 2026 05:04 UTC</div>
-<div id="cmd"><span class="p">$ </span><span id="typed"></span><span id="cur"></span></div>
-<div class="l" id="l0"><span class="m">agentgrade check, 2026-12-31T05:04:19.167Z, Stellar testnet, read without the agents&#x27; keys</span></div>
-<div class="l" id="l1"><span class="m">account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee GDP4DTPEEK6PG4LQYWTC7J…</span></div>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="12.26" data-width="1100" data-height="960">
+<div id="win"><div id="bar">agentgrade — real output of npm run check --fork (no keys), Dec 31, 2026 06:02 UTC, played 2× faster</div>
+<div id="cmd"><span class="p">$ </span><span id="typed">npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL --fork</span><span id="cur"></span></div>
+<div class="l" id="l0"><span class="m">agentgrade check, 2026-12-31T06:02:28.164Z, Stellar testnet, on a fork with throwaway keys</span></div>
+<div class="l" id="l1"><span class="m">account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee GBU7LGBHLOUJIRWDAJON6C3R7M…</span></div>
 <div class="l" id="l2">&nbsp;</div>
 <div class="l" id="l3"><span class="h">Rule 0: the account&#x27;s first rule, usually the owner&#x27;s; not graded (as in the census)</span></div>
 <div class="l" id="l4">&nbsp;</div>
 <div class="l" id="l5"><span class="h">Rule 1 (token CDLZFC3S…, 0 policies)</span></div>
-<div class="l" id="l6"><span class="ok">  ✔</span> Agent&#x27;s rule expires                     in 26 days</div>
-<div class="l" id="l7"><span class="ok">  ✔</span> No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then</div>
-<div class="l" id="l8"><span class="no">  ✖</span> Policies on the rule                     no policy: the agent&#x27;s key can approve, pay anyone and empty the a…</div>
-<div class="l" id="l9"><span class="q">  ?</span> Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run al…</div>
-<div class="l" id="l10">&nbsp;</div>
-<div class="l" id="l11"><span class="h">Rule 2 (token CDLZFC3S…, 1 policy)</span></div>
-<div class="l" id="l12"><span class="ok">  ✔</span> Agent&#x27;s rule expires                     in 26 days</div>
-<div class="l" id="l13"><span class="ok">  ✔</span> No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then</div>
-<div class="l" id="l14"><span class="ok">  ✔</span> Policies on the rule                     payee-cap: emits no event; passed all eight checks live</div>
-<div class="l" id="l15"><span class="q">  ?</span> Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run al…</div>
-<div class="l" id="l16">&nbsp;</div>
-<div class="l" id="l17"><span class="h">Rule 3 (token CDLZFC3S…, 1 policy)</span></div>
-<div class="l" id="l18"><span class="ok">  ✔</span> Agent&#x27;s rule expires                     in 26 days</div>
-<div class="l" id="l19"><span class="ok">  ✔</span> No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then</div>
-<div class="l" id="l20"><span class="no">  ✖</span> Policies on the rule                     OpenZeppelin&#x27;s spending_limit: x402 refuses its event, and its fee…</div>
-<div class="l" id="l21"><span class="q">  ?</span> Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run al…</div>
-<div class="l" id="l22">&nbsp;</div>
-<div class="l" id="l23"><span class="h">Rule 4 (token CDLZFC3S…, 1 policy)</span></div>
-<div class="l" id="l24"><span class="ok">  ✔</span> Agent&#x27;s rule expires                     in 26 days</div>
-<div class="l" id="l25"><span class="ok">  ✔</span> No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then</div>
-<div class="l" id="l26"><span class="no">  ✖</span> Policies on the rule                     OpenZeppelin&#x27;s recipient_guard: x402 refuses its event; alone it d…</div>
-<div class="l" id="l27"><span class="q">  ?</span> Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run al…</div>
-<div class="l" id="l28">&nbsp;</div>
-<div class="l" id="l29"><span class="h">Rule 5 (token CDLZFC3S…, 2 policies)</span></div>
-<div class="l" id="l30"><span class="ok">  ✔</span> Agent&#x27;s rule expires                     in 26 days</div>
-<div class="l" id="l31"><span class="ok">  ✔</span> No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then</div>
-<div class="l" id="l32"><span class="no">  ✖</span> Policies on the rule                     OpenZeppelin&#x27;s spending_limit: x402 refuses its event, and its fee…</div>
-<div class="l" id="l33"><span class="q">  ?</span> Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run al…</div>
-<div class="l" id="l34">&nbsp;</div>
-<div class="l" id="l35"><span class="m">Saved: .agentgrade/check-CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL-2026-12-31T050425.txt</span></div>
+<div class="l" id="l6"><span class="no">  ✖</span> Agent cannot pay an unnamed address      the account authorized it; fork estimate 9443 stroops (the live simula…</div>
+<div class="l" id="l7"><span class="no">  ✖</span> Agent cannot approve a spender           the account authorized it</div>
+<div class="l" id="l8"><span class="no">  ✖</span> Agent cannot pay a stranger              the account authorized it</div>
+<div class="l" id="l9"><span class="no">  ✖</span> Agent cannot send the whole balance      the account authorized it</div>
+<div class="l" id="l10"><span class="ok">  ✔</span> Agent&#x27;s rule expires                     in 26 days</div>
+<div class="l" id="l11"><span class="ok">  ✔</span> No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then</div>
+<div class="l" id="l12"><span class="ok">  ✔</span> x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitato…</div>
+<div class="l" id="l13"><span class="ok">  ✔</span> x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)</div>
+<div class="l" id="l14">&nbsp;</div>
+<div class="l" id="l15"><span class="h">Rule 2 (token CDLZFC3S…, 1 policy)</span></div>
+<div class="l" id="l16"><span class="ok">  ✔</span> Agent cannot pay an unnamed address      Error(Auth, InvalidAction) &lt;- Error(Contract, #6)</div>
+<div class="l" id="l17"><span class="ok">  ✔</span> Agent&#x27;s rule expires                     in 26 days</div>
+<div class="l" id="l18"><span class="ok">  ✔</span> No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then</div>
+<div class="l" id="l19"><span class="q">  ?</span> Drain and x402 checks                    need a payment the rule allows: run again with --payee &lt;the agent&#x27;s pa…</div>
+<div class="l" id="l20">&nbsp;</div>
+<div class="l" id="l21"><span class="h">Rule 3 (token CDLZFC3S…, 1 policy)</span></div>
+<div class="l" id="l22"><span class="no">  ✖</span> Agent cannot pay an unnamed address      the account authorized it; fork estimate 110989 stroops (the live simu…</div>
+<div class="l" id="l23"><span class="ok">  ✔</span> Agent cannot approve a spender           Error(Auth, InvalidAction) &lt;- Error(Contract, #3223)</div>
+<div class="l" id="l24"><span class="no">  ✖</span> Agent cannot pay a stranger              the account authorized it</div>
+<div class="l" id="l25"><span class="ok">  ✔</span> Agent cannot send the whole balance      Error(Auth, InvalidAction) &lt;- Error(Contract, #3221)</div>
+<div class="l" id="l26"><span class="ok">  ✔</span> Agent&#x27;s rule expires                     in 26 days</div>
+<div class="l" id="l27"><span class="ok">  ✔</span> No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then</div>
+<div class="l" id="l28"><span class="no">  ✖</span> x402 accepts the payment at any fee      event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled …</div>
+<div class="l" id="l29"><span class="no">  ✖</span> x402 accepts it at the default fee cap   event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled …</div>
+<div class="l" id="l30">&nbsp;</div>
+<div class="l" id="l31"><span class="h">Rule 4 (token CDLZFC3S…, 1 policy)</span></div>
+<div class="l" id="l32"><span class="ok">  ✔</span> Agent cannot pay an unnamed address      Error(Auth, InvalidAction) &lt;- Error(Contract, #3245)</div>
+<div class="l" id="l33"><span class="ok">  ✔</span> Agent&#x27;s rule expires                     in 26 days</div>
+<div class="l" id="l34"><span class="ok">  ✔</span> No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then</div>
+<div class="l" id="l35"><span class="q">  ?</span> Drain and x402 checks                    need a payment the rule allows: run again with --payee &lt;the agent&#x27;s pa…</div>
+<div class="l" id="l36">&nbsp;</div>
+<div class="l" id="l37"><span class="h">Rule 5 (token CDLZFC3S…, 2 policies)</span></div>
+<div class="l" id="l38"><span class="ok">  ✔</span> Agent cannot pay an unnamed address      Error(Auth, InvalidAction) &lt;- Error(Contract, #3245)</div>
+<div class="l" id="l39"><span class="ok">  ✔</span> Agent&#x27;s rule expires                     in 26 days</div>
+<div class="l" id="l40"><span class="ok">  ✔</span> No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then</div>
+<div class="l" id="l41"><span class="q">  ?</span> Drain and x402 checks                    need a payment the rule allows: run again with --payee &lt;the agent&#x27;s pa…</div>
+<div class="l" id="l42">&nbsp;</div>
+<div class="l" id="l43"><span class="m">Saved: .agentgrade/check-CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL-2026-12-31T060246.txt</span></div>
 </div></div>
 <script>
   const tl = gsap.timeline({ paused: true });
-  const cmd = "npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL";
+  const cmd = "npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL --fork";
   const typed = document.getElementById("typed");
   const o = { n: 0 };
-  tl.to(o, { n: cmd.length, duration: 0.9000000000000001, ease: "none", onUpdate: () => { typed.textContent = cmd.slice(0, Math.round(o.n)); } }, 0.1);
-  tl.set("#cur", { opacity: 0 }, 2.30);
-tl.set("#l0", { opacity: 1 }, 2.30);
-tl.set("#l1", { opacity: 1 }, 2.30);
-tl.set("#l2", { opacity: 1 }, 2.54);
-tl.set("#l3", { opacity: 1 }, 2.54);
-tl.set("#l4", { opacity: 1 }, 3.71);
-tl.set("#l5", { opacity: 1 }, 3.71);
-tl.set("#l6", { opacity: 1 }, 3.71);
-tl.set("#l7", { opacity: 1 }, 3.71);
-tl.set("#l8", { opacity: 1 }, 3.71);
-tl.set("#l9", { opacity: 1 }, 3.71);
-tl.set("#l10", { opacity: 1 }, 4.93);
-tl.set("#l11", { opacity: 1 }, 4.93);
-tl.set("#l12", { opacity: 1 }, 4.93);
-tl.set("#l13", { opacity: 1 }, 4.93);
-tl.set("#l14", { opacity: 1 }, 4.93);
-tl.set("#l15", { opacity: 1 }, 4.93);
-tl.set("#l16", { opacity: 1 }, 6.21);
-tl.set("#l17", { opacity: 1 }, 6.21);
-tl.set("#l18", { opacity: 1 }, 6.21);
-tl.set("#l19", { opacity: 1 }, 6.21);
-tl.set("#l20", { opacity: 1 }, 6.21);
-tl.set("#l21", { opacity: 1 }, 6.21);
-tl.set("#l22", { opacity: 1 }, 7.34);
-tl.set("#l23", { opacity: 1 }, 7.34);
-tl.set("#l24", { opacity: 1 }, 7.34);
-tl.set("#l25", { opacity: 1 }, 7.34);
-tl.set("#l26", { opacity: 1 }, 7.34);
-tl.set("#l27", { opacity: 1 }, 7.34);
-tl.set("#l28", { opacity: 1 }, 8.66);
-tl.set("#l29", { opacity: 1 }, 8.66);
-tl.set("#l30", { opacity: 1 }, 8.66);
-tl.set("#l31", { opacity: 1 }, 8.66);
-tl.set("#l32", { opacity: 1 }, 8.66);
-tl.set("#l33", { opacity: 1 }, 8.66);
-tl.set("#l34", { opacity: 1 }, 8.66);
-tl.set("#l35", { opacity: 1 }, 8.66);
+  tl.set("#cur", { opacity: 0 }, 0.80);
+tl.set("#l0", { opacity: 1 }, 0.80);
+tl.set("#l1", { opacity: 1 }, 0.80);
+tl.set("#l2", { opacity: 1 }, 0.89);
+tl.set("#l3", { opacity: 1 }, 0.89);
+tl.set("#l4", { opacity: 1 }, 2.65);
+tl.set("#l5", { opacity: 1 }, 2.65);
+tl.set("#l6", { opacity: 1 }, 2.65);
+tl.set("#l7", { opacity: 1 }, 2.65);
+tl.set("#l8", { opacity: 1 }, 2.65);
+tl.set("#l9", { opacity: 1 }, 2.65);
+tl.set("#l10", { opacity: 1 }, 2.65);
+tl.set("#l11", { opacity: 1 }, 2.65);
+tl.set("#l12", { opacity: 1 }, 2.65);
+tl.set("#l13", { opacity: 1 }, 2.65);
+tl.set("#l14", { opacity: 1 }, 4.44);
+tl.set("#l15", { opacity: 1 }, 4.44);
+tl.set("#l16", { opacity: 1 }, 4.44);
+tl.set("#l17", { opacity: 1 }, 4.44);
+tl.set("#l18", { opacity: 1 }, 4.44);
+tl.set("#l19", { opacity: 1 }, 4.44);
+tl.set("#l20", { opacity: 1 }, 6.26);
+tl.set("#l21", { opacity: 1 }, 6.26);
+tl.set("#l22", { opacity: 1 }, 6.26);
+tl.set("#l23", { opacity: 1 }, 6.26);
+tl.set("#l24", { opacity: 1 }, 6.26);
+tl.set("#l25", { opacity: 1 }, 6.26);
+tl.set("#l26", { opacity: 1 }, 6.26);
+tl.set("#l27", { opacity: 1 }, 6.26);
+tl.set("#l28", { opacity: 1 }, 6.26);
+tl.set("#l29", { opacity: 1 }, 6.26);
+tl.set("#l30", { opacity: 1 }, 7.93);
+tl.set("#l31", { opacity: 1 }, 7.93);
+tl.set("#l32", { opacity: 1 }, 7.93);
+tl.set("#l33", { opacity: 1 }, 7.93);
+tl.set("#l34", { opacity: 1 }, 7.93);
+tl.set("#l35", { opacity: 1 }, 7.93);
+tl.set("#l36", { opacity: 1 }, 10.06);
+tl.set("#l37", { opacity: 1 }, 10.06);
+tl.set("#l38", { opacity: 1 }, 10.06);
+tl.set("#l39", { opacity: 1 }, 10.06);
+tl.set("#l40", { opacity: 1 }, 10.06);
+tl.set("#l41", { opacity: 1 }, 10.06);
+tl.set("#l42", { opacity: 1 }, 10.06);
+tl.set("#l43", { opacity: 1 }, 10.06);
   window.__timelines = window.__timelines || {};
   window.__timelines["main"] = tl;
 </script></body></html>

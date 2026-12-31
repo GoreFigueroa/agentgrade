@@ -1,17 +1,17 @@
-"""Build the README's terminal GIF from a captured run of `npm run check` (docs/media/check-demo.cast.json: each output
+"""Build the README's terminal GIF from a captured run of `npm run check -- <account> --fork` (docs/media/check-demo.cast.json: each output
 line with its time in seconds since the command started). Run from video/gif/: python3 -I build.py, then
 npx --yes hyperframes@0.10.55 render --format gif --fps 12 -o ../../docs/media/check-demo.gif
-The first output waits 5.4 s on Friendbot and the RPC; the GIF shortens that wait to 1.2 s and keeps the rest real-time."""
+The GIF opens on the command, shortens the wait for Friendbot and the RPC to 0.8 s, and plays the rest 2x faster."""
 import html, json, os
 H = os.path.dirname(os.path.abspath(__file__))
 cast = json.load(open(os.path.join(H, "..", "..", "docs", "media", "check-demo.cast.json")))
 lines = [(t, l) for t, l in cast if not l.startswith("__exit__")]
 first = lines[0][0]
-TYPE, WAIT = 1.1, 1.2  # typing the command; the shortened wait before the first output
-at = lambda t: TYPE + WAIT + (t - first)
+TYPE, WAIT, SPEED = 0.0, 0.8, 2.0  # the command shows from frame 0; the shortened wait; playback speed
+at = lambda t: TYPE + WAIT + (t - first) / SPEED
 END = at(lines[-1][0]) + 2.2
-CMD = "npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL"
-cut = lambda s: s if len(s) <= 112 else s[:111] + "…"  # long details are cut at the edge, as a terminal would wrap them
+CMD = "npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL --fork"
+cut = lambda s: s if len(s) <= 116 else s[:115] + "…"  # long details are cut at the edge, as a terminal would wrap them
 def color(l):
     if not l: return "&nbsp;"
     e = html.escape(cut(l))
@@ -29,7 +29,7 @@ open(os.path.join(H, "index.html"), "w").write(f"""<!doctype html>
 <style>
   @font-face {{ font-family: "Geist Mono"; src: url("../assets/fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; }}
   * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-  html, body {{ width: 1100px; height: 840px; overflow: hidden; background: #141517; }}
+  html, body {{ width: 1100px; height: 960px; overflow: hidden; background: #141517; }}
   #win {{ position: absolute; inset: 18px; border-radius: 12px; background: #0b0c0e; border: 1px solid rgba(255,255,255,.14); padding: 16px 20px; }}
   #bar {{ font: 500 13px/1 "Geist Mono", monospace; color: #6b6b74; margin-bottom: 14px; }}
   .l, #cmd {{ font: 500 14.5px/19px "Geist Mono", monospace; white-space: pre; color: #c9c9cf; }}
@@ -37,9 +37,9 @@ open(os.path.join(H, "index.html"), "w").write(f"""<!doctype html>
   #cmd .p {{ color: #3BD37A; }} .ok {{ color: #3BD37A; }} .no {{ color: #ff6b6b; }} .q {{ color: #f5b041; }} .h {{ color: #f4f4f5; }} .m {{ color: #9a9aa4; }}
   #cur {{ display: inline-block; width: 8px; height: 15px; background: #f4f4f5; vertical-align: -2px; }}
 </style></head>
-<body><div id="root" data-composition-id="main" data-start="0" data-duration="{END:.2f}" data-width="1100" data-height="840">
-<div id="win"><div id="bar">agentgrade — real output of npm run check (no keys), Dec 31, 2026 05:04 UTC</div>
-<div id="cmd"><span class="p">$ </span><span id="typed"></span><span id="cur"></span></div>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="{END:.2f}" data-width="1100" data-height="960">
+<div id="win"><div id="bar">agentgrade — real output of npm run check --fork (no keys), Dec 31, 2026 06:02 UTC, played 2× faster</div>
+<div id="cmd"><span class="p">$ </span><span id="typed">{html.escape(CMD)}</span><span id="cur"></span></div>
 {rows}
 </div></div>
 <script>
@@ -47,7 +47,6 @@ open(os.path.join(H, "index.html"), "w").write(f"""<!doctype html>
   const cmd = {json.dumps(CMD)};
   const typed = document.getElementById("typed");
   const o = {{ n: 0 }};
-  tl.to(o, {{ n: cmd.length, duration: {TYPE - 0.2}, ease: "none", onUpdate: () => {{ typed.textContent = cmd.slice(0, Math.round(o.n)); }} }}, 0.1);
   tl.set("#cur", {{ opacity: 0 }}, {TYPE + WAIT:.2f});
 {tl}
   window.__timelines = window.__timelines || {{}};

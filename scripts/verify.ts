@@ -4,18 +4,12 @@
  * keyless check of the demo account on testnet. A check that grades (exit 0 or 1) passes; exit 2 or 3 is not a grade.
  */
 import { spawnSync } from 'node:child_process';
-import { dirname } from 'node:path';
+import { cargoEnv } from '../src/fork.ts';
 
 const DEMO = 'CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL';
 const root = new URL('..', import.meta.url).pathname;
-const which = (cmd: string, args: string[]) => spawnSync(cmd, args, { encoding: 'utf8' });
 
-// cargo on PATH, else the pinned toolchain through rustup (Homebrew's rustup has no ~/.cargo/bin proxies).
-let env = process.env;
-if (which('cargo', ['--version']).status !== 0) {
-  const r = which('rustup', ['which', '--toolchain', '1.100.1', 'cargo']);
-  if (r.status === 0) env = { ...process.env, PATH: `${dirname(r.stdout.trim())}:${process.env.PATH}` };
-}
+const env = cargoEnv();
 const hasCargo = spawnSync('cargo', ['--version'], { env }).status === 0;
 
 type Step = { name: string; cmd: string[]; ok: (code: number) => boolean; count?: (out: string) => string; skip?: string };
@@ -27,6 +21,9 @@ const steps: Step[] = [
     ...(hasCargo ? {} : { skip: 'Rust not installed (see How to run)' }) },
   { name: 'Keyless check of the demo account (testnet, read-only)', cmd: ['node', 'src/cli.ts', 'check', DEMO], ok: (c) => c === 0 || c === 1,
     count: (o) => `${(o.match(/^Rule \d+ \(/gm) ?? []).length} rules graded; ${/Saved: (\S+)/.exec(o)?.[1] ?? 'not saved'}` },
+  { name: 'All eight checks on a fork, no keys (--fork)', cmd: ['node', 'src/cli.ts', 'check', DEMO, '--fork'], ok: (c) => c === 0 || c === 1,
+    count: (o) => `${(o.match(/^Rule \d+ \(/gm) ?? []).length} rules graded; ${(o.match(/✖ Agent cannot pay an unnamed address/g) ?? []).length} pay an unnamed address`,
+    ...(hasCargo ? {} : { skip: 'Rust not installed: --fork builds its engine with cargo (see How to run)' }) },
 ];
 
 const rows: [string, string, string][] = [];

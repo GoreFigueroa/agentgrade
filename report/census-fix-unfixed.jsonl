@@ -1,0 +1,38 @@
+# The 37 of 453 census rules that don't pass after the proposed fix, re-run on the fork after it (Dec 30, 2026; agentgrade-fork prints "archived": entries read whose lifetime had ended). Generated from report/census-fix.json.
+{"account": "CA3A2FTFL7FSVDMBUANRFHDDT5YYX2QXQVRXG7RS7BYYCP243573Y6RZ", "rule": 1, "policies": "other+other", "pays": "pass", "fee": 107045, "err": null, "archived": 13, "signers": 1}
+{"account": "CA3YFINXNCNXETDTXZRJZTMZDLX62TLZMYDCKK33A5DRBPGP36V3CED2", "rule": 1, "policies": "spending_limit", "pays": "pass", "fee": 106651, "err": null, "archived": 0, "signers": 1}
+{"account": "CA4YWJ2D6ERUIGFU7QEQCI2SR6KDLMRYM2HFOHB32FOM4FVCOTNVJ7X4", "rule": 2, "policies": "other", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 8, "signers": 2}
+{"account": "CA4YWJ2D6ERUIGFU7QEQCI2SR6KDLMRYM2HFOHB32FOM4FVCOTNVJ7X4", "rule": 3, "policies": "simple_threshold", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 5, "signers": 2}
+{"account": "CA5CKWBRSIXKSUML5QXXV5SHIBHXI4MFFSAYLCVAWPYX665P5LSRSYD7", "rule": 2, "policies": "other", "pays": "pass", "fee": 156955, "err": null, "archived": 3, "signers": 1}
+{"account": "CA5G6XTESI4PHJKREZ4HYJSCAWICGSPR67XC6GTH42EYJHWD5WLEAUJR", "rule": 3, "policies": "simple_threshold", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 4, "signers": 2}
+{"account": "CAC6CBPPUEXRHLTU2QABI43YV2J3B32XYU5S26TCLDSHZULOGNNGWJMS", "rule": 2, "policies": "other", "pays": "pass", "fee": 254349, "err": null, "archived": 12, "signers": 1}
+{"account": "CAIL2VOREM6PEZPIZYESCRZ53AM2XELAXQTO3SQHARGRLJGNW4LI7A4D", "rule": 2, "policies": "other", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 7, "signers": 2}
+{"account": "CARVFCKVSXP4Y2YEDJYZWAAFDDT6Y74M32ECY34GNFJ7MBRPTD6KIW4C", "rule": 1, "policies": "spending_limit", "pays": "pass", "fee": 106650, "err": null, "archived": 0, "signers": 1}
+{"account": "CAURH6OOBN57Z7ZZ33E2FEX2J33MB7L35RV2REW3LMFDSR7QMV6DUAMP", "rule": 1, "policies": "spending_limit", "pays": "pass", "fee": 106621, "err": null, "archived": 0, "signers": 1}
+{"account": "CB3UKTYJ5NJV7N6RE23FAYMWZWKFNAMEZSDDI5CMUPDBPHKQQWJ2G3G4", "rule": 2, "policies": "other", "pays": "pass", "fee": 254348, "err": null, "archived": 12, "signers": 1}
+{"account": "CB452PCXFADKM5HSHF3CFBIJSMQKRHRAAQLFR53REHEV3JC2BRTT6FVY", "rule": 1, "policies": "other+other", "pays": "pass", "fee": 107044, "err": null, "archived": 13, "signers": 1}
+{"account": "CBBMGF3J3UIWW3CSVXGHJ5QRHO6YGERZKIAJ4UKDXUWPIX5HNNQM6QIM", "rule": 2, "policies": "other", "pays": "pass", "fee": 254348, "err": null, "archived": 12, "signers": 1}
+{"account": "CBFAG4FVOZWII4IP65OQ4OBHSJ3CPEEMRKXRIIRKGQDOTRG3WVY6FCCI", "rule": 5, "policies": "spending_limit", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 5, "signers": 2}
+{"account": "CBGN4DTGV5FAFQP7UHBMTYXAXN5UGGEUP3USDQOLFXH7IQHC2ZML6IVB", "rule": 1, "policies": "spending_limit", "pays": "pass", "fee": 106651, "err": null, "archived": 0, "signers": 1}
+{"account": "CBJ6NHVH3KVZXY7LKYGYBFWMWFJVKH5EKUH5VS2Z4DZXPONRD6YJOMUB", "rule": 2, "policies": "simple_threshold", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 6, "signers": 2}
+{"account": "CBKPMPVRDKSZWK4OXEROD25BJPRNJKX527QGHNHFMN5Y7FRPTPZNSN7Z", "rule": 1, "policies": "other", "pays": "pass", "fee": 109743, "err": null, "archived": 0, "signers": 1}
+{"account": "CBMOHJUNWYG2FSFL3RBQ4S2LJUYPLJGHEJWLOJFM4XDIWGC2IB36YJ77", "rule": 2, "policies": "other", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 8, "signers": 2}
+{"account": "CBOSVCG6BZJUNE3KRVWIZQK3SL4J45FKK4OQKGRAF4XZM2LYBVEW42E2", "rule": 3, "policies": "simple_threshold", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 4, "signers": 2}
+{"account": "CBQEIW7WKTTOK4QV2SCFZOUC6R3NLGVGZ5HDXU6E7LLKKSGQ2OXXLRQC", "rule": 1, "policies": "spending_limit", "pays": "pass", "fee": 106651, "err": null, "archived": 7, "signers": 1}
+{"account": "CBRC4P3AU54JNDI66CITP5GGYANGP7CS4YS5TOFEVOAMKCEDM7JMZWU3", "rule": 1, "policies": "other+other", "pays": "pass", "fee": 107044, "err": null, "archived": 13, "signers": 1}
+{"account": "CBXVINKOKNC6CL22R43LS3IDVBULIVGKFR77ZAVJQW5JAIAV5MVVAZU2", "rule": 2, "policies": "other", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 6, "signers": 2}
+{"account": "CC2SLQJWHP64SZC35K57OKGYEWUQQOA6BOSSTXLPNN7QLPGQ3HYAUYPG", "rule": 1, "policies": "simple_threshold+spending_limit", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 5, "signers": 2}
+{"account": "CC7ETPAWR672K2X3JZLYA3YELN4UMI3F4NGWYI3SBZNGZULGVPXFX6CZ", "rule": 2, "policies": "other", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 7, "signers": 2}
+{"account": "CC7ETPAWR672K2X3JZLYA3YELN4UMI3F4NGWYI3SBZNGZULGVPXFX6CZ", "rule": 3, "policies": "simple_threshold", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 5, "signers": 2}
+{"account": "CC7XVTROL2J2BLAFCKHO5ZWPQJHBOKVXSX4Z5H7V26MXV4HE5U6RTWGL", "rule": 1, "policies": "spending_limit+spending_limit", "pays": "pass", "fee": 106649, "err": null, "archived": 17, "signers": 1}
+{"account": "CCOS677DP4MP42BKUVZNBJQK2XONFZA53S522THICXTB4TOPH36SM726", "rule": 6, "policies": "other", "pays": "pass", "fee": 3221850, "err": null, "archived": 0, "signers": 1}
+{"account": "CCQXVTUB232Q5YVXKRSWNBMAB2EXVWTBCCB3SYBT2H567CCHYWZ67R4Z", "rule": 5, "policies": "spending_limit", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 5, "signers": 2}
+{"account": "CCUBRY3QVCQDITUMDKDSKN476P25JSSI4VRM4247Y6SGGRUQ3EZ3FHZ4", "rule": 1, "policies": "spending_limit", "pays": "pass", "fee": 106649, "err": null, "archived": 0, "signers": 1}
+{"account": "CCXEMNTCEL67THQVFGOGSXVDSMYPYMGYCB77EBH3IRFCGDGZA7FGLJXQ", "rule": 2, "policies": "spending_limit", "pays": "pass", "fee": 106653, "err": null, "archived": 0, "signers": 1}
+{"account": "CD54JDQDXMQYL76KJHLXALS2IXBTSKYYMJ4BZRJ2F2PLTNHZ54VLYJ2L", "rule": 1, "policies": "other", "pays": "pass", "fee": 109746, "err": null, "archived": 0, "signers": 1}
+{"account": "CDF4VXBCGUVT6NDKOWXIW2DVM5KBJZWY4GUVCSH2CKBUJHRKFPWVAAVD", "rule": 1, "policies": "spending_limit", "pays": "pass", "fee": 106651, "err": null, "archived": 7, "signers": 1}
+{"account": "CDJW4XKKMCEH2HFBL5NDXDXBQY5JUGVKC4SCQULRKVNVPF77RQE5IQNQ", "rule": 1, "policies": "spending_limit", "pays": "pass", "fee": 106672, "err": null, "archived": 0, "signers": 1}
+{"account": "CDMWBJFNXCVFBDA6BWUT4CG2KOPK2A4YYAZTTCLVGTIIIDOEQA2PM5MF", "rule": 1, "policies": "spending_limit", "pays": "pass", "fee": 106653, "err": null, "archived": 7, "signers": 1}
+{"account": "CDQKTQQBGUK2LHJWTX2PNDX5HC5L7V6DZO37QELUODEV6LJN3FDJK2F6", "rule": 2, "policies": "spending_limit", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 0, "signers": 2}
+{"account": "CDQNWGWLT722PUYXTNPQM7QLD7EWIORVB7O74D6T6BU3I7HODFBLEOV5", "rule": 3, "policies": "simple_threshold", "pays": "fail", "err": "Error(Auth, InvalidAction) <- Error(Contract, #4)", "archived": 5, "signers": 2}
+{"account": "CDSDPFFGRMITFM4IQUMJPOUZCDQQ4IDCZMHRXPU5DV6N3QZSDFTKBMNV", "rule": 1, "policies": "other", "pays": "pass", "fee": 109745, "err": null, "archived": 0, "signers": 1}

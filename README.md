@@ -147,9 +147,11 @@ and prints the diff and the owner's calls as unsigned XDR. It never signs or sub
 On the census: of the [453 sampled token-scoped rules that paid an unnamed address](report/census.json), **416 (91.8%)
 pass all four drain checks and both x402 checks after the proposed fix**, on a fork of Dec 30 testnet state, with the
 payment priced as after `keep-alive` ([`report/census-fix.json`](report/census-fix.json), `node scripts/census-fix.ts`).
-15 still refuse the payee's payment (7 keep a threshold policy that wants more signers than the one key the fork
-signs with; the other 8 are in the file), and
-22 still cost over x402's 50,000-stroop ceiling: keep-alive doesn't restore archived entries. x402's verdicts here are
+Of the other 37 ([`report/census-fix-unfixed.jsonl`](report/census-fix-unfixed.jsonl)): 15 still refuse
+the payee's payment, all with payee-cap's `MissingSignature`: each of those rules has two signers, payee-cap wants every
+signer of a rule, and the fork signs with one key. 22 still cost over x402's 50,000-stroop ceiling on the fork
+(106,621 to 3,221,850 stroops): 11 of them read archived entries, which keep-alive doesn't restore; the other 11 read
+none, and this run doesn't show where their cost comes from. x402's verdicts here are
 modelled on the fork, as in every `--fork` grade.
 
 ## The clock

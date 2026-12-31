@@ -724,6 +724,8 @@ fn main() {
             json!({ "ok": false, "error": format!("the balance ({balance}) is no larger than a normal payment, so there is nothing to cap") })
         },
         "fetched": source.cache.borrow().len(),
+        // Entries read from testnet whose lifetime had already ended: archived, so a payment must restore them first.
+        "archived": source.cache.borrow().values().filter(|e| matches!(e, Some((_, Some(live))) if *live < sequence)).count(),
         "signers": n,
         "funded": funded,
         "digest": if v08 { "0.8" } else { "0.7" },

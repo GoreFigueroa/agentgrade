@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>agentgrade: live on Stellar testnet</title>
-<meta name="description" content="4 in 10 agent-wallet rules we tested on Stellar let one key pay a stranger. agentgrade checks yours in one command, no keys needed. The latest live run on testnet.">
+<meta name="description" content="4 in 10 agent-wallet rules we sampled on Stellar let one key pay a stranger. Not another guard: agentgrade audits the agent wallets already on chain. Paste any smart account, no keys.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22#141622%22/%3E%3Cpath d=%22M16.00 4.50 A11.5 11.5 0 1 1 6.04 21.75%22 fill=%22none%22 stroke=%22#3BD37A%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M6.04 21.75 A11.5 11.5 0 0 1 4.84 18.78%22 fill=%22none%22 stroke=%22#f5b454%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cline x1=%2216%22 y1=%2216%22 x2=%226.78%22 y2=%2218.30%22 stroke=%22#f4f4f5%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%226.78%22 cy=%2218.30%22 r=%222.2%22 fill=%22#f87171%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%223.2%22 fill=%22#f4f4f5%22/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="agentgrade: 4 in 10 agent-wallet rules we tested on Stellar let one key pay a stranger">
@@ -242,13 +242,13 @@
     <div class="rails">
       <div class="hero-in pad">
         <span class="live" id="live"><i></i><span id="live-text">Loading the latest testnet run</span></span>
-        <h1><em>4 in 10</em> agent-wallet rules we tested on Stellar let one key pay a stranger. <span>agentgrade checks yours in one command. No keys needed.</span></h1>
+        <h1><em>4 in 10</em> agent-wallet rules we sampled on Stellar let one key pay a stranger. <span>Paste any smart account and see what its agent key can really do. No keys.</span></h1>
         <p class="hero-note"><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/STATE_OF_AGENT_WALLETS.md">453 of 1,062 token-scoped rules</a> · seeded random sample · Stellar testnet, Dec 30, 2026</p>
         <div class="hero-foot">
-          <div><p class="lead">agentgrade grades the rule that lets an AI agent spend from an OpenZeppelin smart account, with or without the agent's
-            key: can its key drain the account, will the unmodified x402 facilitator take its payments, and how many idle days are left
-            before rent pushes the fee past x402's ceiling.</p>
-          <p class="hero-cmd"><code>npm run check -- C…</code><span>every rule of an account · about 10 s · no keys</span></p></div>
+          <div><p class="lead">Not another guard: agentgrade audits the agent wallets already on chain. It reads every rule an AI agent holds
+            on an OpenZeppelin smart account, with or without the agent's key: can the key pay a stranger or empty the wallet, will x402 take
+            its payments, and when does rent stop them. When a rule fails, it proposes a fix the owner signs.</p>
+          <p class="hero-cmd"><a class="btn btn-light" href="#check">Check any account now <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span>testnet or mainnet · in your browser · about 10 s · no keys</span><code>npm run check -- C…</code></p></div>
           <span style="display:flex;flex-direction:column;gap:10px;align-items:flex-end"><a class="pointer" href="https://youtu.be/2Z-QgGpOwgA"><b>Watch the demo</b> 90 seconds <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pointer" href="#ci"><b>In CI</b> fails two weeks before rent <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
         </div>
       </div>

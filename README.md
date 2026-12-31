@@ -1,24 +1,55 @@
 # agentgrade
 
-**4 in 10 agent-wallet rules we tested on Stellar let one key pay a stranger. agentgrade checks yours in one command.
-No keys needed.**
+**You handed an AI agent a key to your Stellar wallet. Can that key pay a stranger? In 1,062 agent rules we sampled on
+testnet, 4 in 10 could.**
 
-AI agents are starting to hold keys to Stellar wallets and pay for things on their own. agentgrade checks what such a
-key can do: can it empty the wallet, and will its payments keep going through? When a rule fails, it proposes the fix.
+Not another guard: agentgrade audits the agent wallets already on chain. Paste any Stellar smart account and see what
+its agent key can really do. No keys.
 
-- **What it found:** in a random sample of 1,062 agent rules on Stellar testnet (rules that let a key spend one token),
-  453 (42.7%, 95% CI 39.7–45.7%) let one of the rule's keys pay an address the wallet never listed, and 123 (11.6%) let
-  it empty the wallet. Some of those keys may be a second device or a recovery key rather than an agent
-  ([census](docs/CENSUS.md#state-of-agent-wallets-on-stellar-testnet), Dec 30, 2026).
-- **Locking a key down has a catch:** x402, an HTTP payment protocol built for agents, refuses payments from wallets that use
-  OpenZeppelin's standard spending-limit or payee-list add-ons ([results](docs/RESULTS.md#results-testnet-dec-30-2026)). And a wallet
-  left unused for about two months owes storage fees ("rent") that push its next payment over x402's fee limit
-  ([the clock](docs/RENT_CLOCK.md#the-clock)).
-- **New for Stellar, as far as we found:** a census of 97,369 OpenZeppelin smart accounts; grading a rule without its
-  keys on a fork of live state; the rent clock that makes x402 refuse an idle agent; x402 refusing `recipient_guard`;
-  a fix generator that never widens what the owner allowed; and a post-quantum (ML-DSA-44) agent that pays through x402.
+### → [Check any account now, in your browser](https://gorefigueroa.github.io/agentgrade/#check) (testnet or mainnet, about 10 s, nothing to install)
 
-## Judge this in 5 minutes
+- **Measured, not asserted.** In a seeded random sample of 1,062 rules that let a key spend one token, 453 (42.7%,
+  95% CI 39.7–45.7%) let one key pay an address the wallet never listed, and 123 (11.6%) let it empty the wallet. Some
+  of those keys may be a second device or a recovery key rather than an agent ([census](docs/CENSUS.md) of 97,369
+  OpenZeppelin smart accounts, Dec 30, 2026).
+- **Keyless, on live state.** It reads public RPC; `--fork` runs all eight checks on a local fork of testnet with
+  throwaway keys. All 176 fork verdicts matched the grade signed with the real key
+  ([parity run](docs/fork-parity-2026-12-30.txt)).
+- **Fixes, not just flags.** `check --fix` proposes the smallest change that passes, proved on the fork, as unsigned XDR
+  the owner signs. It never widens what the owner allowed; 430 of the 453 pass every drain and x402 check after it
+  ([fix](docs/FIX.md)).
+
+**▶ [Watch the 90-second demo video](https://youtu.be/2Z-QgGpOwgA)** ·
+**[Live results, re-run on testnet every day](https://gorefigueroa.github.io/agentgrade/)** ·
+[![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)  
+112 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+
+## Who it's for
+
+- **Teams building agent wallets** on OpenZeppelin `stellar-accounts`: the GitHub Action (`action.yml`) fails the
+  build when an agent's rule fails a check, or when its rent comes due within 14 idle days.
+- **Owners handing an agent a key:** paste the account, see what the key can do today, sign the proposed fix.
+- **Auditors and ecosystem researchers:** the census scripts and data (`scripts/census-*.ts`, `report/`) re-run on
+  testnet or mainnet.
+
+## How it works
+
+agentgrade reads every context rule of a smart account from public RPC and recognises each policy by its code. Read
+only, it grades expiry, the rent clock and the policies. With `--fork` it copies live state locally, swaps in
+throwaway keys and signs as the agent: can it pay a stranger, approve a spender, send the whole balance, and will the
+unmodified x402 facilitator accept its payment? When a check fails, `--fix` proposes the smallest safe change.
+
+```mermaid
+flowchart LR
+  A["Smart account (C…)"] --> B["Its rules,<br/>read from testnet"]
+  B --> C["Local fork of live state,<br/>throwaway keys swapped in"]
+  C --> D["8 checks: drain, expiry,<br/>rent clock, x402"]
+  D --> E{"Grade"}
+  E -- "a check fails" --> F["--fix: smallest safe rule,<br/>proved on the fork"]
+  F --> G["Unsigned XDR:<br/>the owner reviews and signs"]
+```
+
+## How to run it yourself (5 minutes)
 
 Three commands from a fresh clone. Node 22.18+; no keys, no accounts, nothing to fund. The times and output below are
 from one run in a fresh clone on Dec 31, 2026 (macOS, warm npm cache).
@@ -63,9 +94,8 @@ All eight checks on a fork, no keys (--fork)            PASS    5 rules: 2 fully
 PASS: 5 passed, 0 skipped, 0 failed
 ```
 
-**No terminal?** The [live page](https://gorefigueroa.github.io/agentgrade/#check) runs step 2 in your browser, with
-the same code: paste any smart account on testnet or mainnet, or press "Try this one" for the account above. Step 2
-reads mainnet in the CLI too (an account not on testnet is looked up on mainnet). Both leave the drain and x402 checks
+**No terminal?** The [live page](https://gorefigueroa.github.io/agentgrade/#check) runs step 2 in your browser with
+the same code, on testnet or mainnet (the CLI also falls back to mainnet). Both leave the drain and x402 checks
 ungraded, because they sign as the agent; `--fork` runs them with throwaway keys, on testnet only.
 
 To see a real x402 payment as well, `npm run demo` (about 3 minutes) creates a throwaway account on testnet, grades five
@@ -77,10 +107,6 @@ Or open it in a GitHub Codespace (`.devcontainer/` installs Node 22 and the pinn
 
 [![agentgrade demo video, opening frame: "4 in 10 agent-wallet rules we tested on Stellar let one key pay a stranger." agentgrade checks yours in one command, no keys needed. 453 of 1,062 token-scoped rules, seeded random sample, Stellar testnet, Dec 30, 2026. Click to watch the demo video.](video/stills/hero.jpg)](https://youtu.be/2Z-QgGpOwgA)
 
-**▶ [Watch the 90-second demo video](https://youtu.be/2Z-QgGpOwgA)** ·
-**[Live results, re-run on testnet every day](https://gorefigueroa.github.io/agentgrade/)** ·
-[![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)  
-112 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 **Terms.** *Smart account*: a Stellar wallet that is a contract ([OpenZeppelin's](https://github.com/OpenZeppelin/stellar-contracts)).
 *Rule*: a setting on it that says which key may spend which token; a *policy* adds limits (a cap, a payee list).
@@ -99,22 +125,43 @@ Every number links to the committed file it comes from.
 | ... and where it sends the whole balance | 123 (11.6%, 95% CI 9.8–13.6%) | [`report/census.json`](report/census.json) |
 | Of those 453, passing all drain and x402 checks after `check --fix` (on a fork) | 430 (94.9%) | [`report/census-fix.json`](report/census-fix.json), [fix](docs/FIX.md) |
 | Keyless fork verdicts that matched the grade signed with the real key | all 176 (22 rules, 6 accounts) | [`docs/fork-parity-2026-12-30.txt`](docs/fork-parity-2026-12-30.txt) |
-| x402 refuses OpenZeppelin's `spending_limit` and `recipient_guard`; `payee-cap` passes 8/8 | 5 rules, one account, Dec 30 | [`docs/demo-run-2026-12-30-night.txt`](docs/demo-run-2026-12-30-night.txt), [results](docs/RESULTS.md) |
+| Five ways to give one agent a token, graded live on one account: rules that pass all 8 checks | 1 of 5 (`payee-cap`) | [`docs/demo-run-2026-12-30-night.txt`](docs/demo-run-2026-12-30-night.txt), [results](docs/RESULTS.md) |
 | Idle days before x402 refuses an agent's payment for rent (modelled) | 64 at Dec 25's rent price, 62 at Dec 31's | [`docs/demo-run-2026-12-31.txt`](docs/demo-run-2026-12-31.txt), [the clock](docs/RENT_CLOCK.md) |
 | Post-quantum (ML-DSA-44) agent vs Ed25519, fee per payment | 27,453 vs 18,638 stroops (+47%), both 8/8 | [`docs/demo-run-2026-12-30-pq.txt`](docs/demo-run-2026-12-30-pq.txt), [post-quantum](docs/POST_QUANTUM.md) |
 | Mainnet first look: OpenZeppelin smart accounts; graded token rules paying an unnamed address | 6,219; 15 of 38 (too few for a rate) | [`report/mainnet/census.json`](report/mainnet/census.json), [census](docs/CENSUS.md#mainnet-first-look-dec-30-2026-2347-cst-ledger-66280710) |
 
-## How it works
+## Contract IDs & transactions
 
-```mermaid
-flowchart LR
-  A["Smart account (C…)"] --> B["Its rules,<br/>read from testnet"]
-  B --> C["Local fork of live state,<br/>throwaway keys swapped in"]
-  C --> D["8 checks: drain, expiry,<br/>rent clock, x402"]
-  D --> E{"Grade"}
-  E -- "a check fails" --> F["--fix: smallest safe rule,<br/>proved on the fork"]
-  F --> G["Unsigned XDR:<br/>the owner reviews and signs"]
-```
+All on Stellar testnet; open any of them on the explorer. The contracts' wasm hashes are in
+[`deployments.json`](deployments.json), and CI rebuilds all six from source and compares them byte for byte.
+
+| What | ID or hash | Evidence |
+|---|---|---|
+| Demo smart account (the one `npm run check` reads above) | [`CDOKHZS2…UUMDL`](https://stellar.expert/explorer/testnet/contract/CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL) | [`docs/demo-run-2026-12-27.txt`](docs/demo-run-2026-12-27.txt) |
+| Its agent paying 0.1 XLM through x402, Dec 28 04:33 UTC | [`a5c52549…8e5911`](https://stellar.expert/explorer/testnet/tx/a5c52549b8035017e40ee397bb396f009dff5062de04e061787f3167038e5911) | same file |
+| Its `keep-alive` extending 7 entries' rent | [`71be7254…3b75e4`](https://stellar.expert/explorer/testnet/tx/71be7254ba286c0a8866d25ad45a9e500ae79f350c6d1ba4ab041c79ad3b75e4) | same file |
+| Post-quantum agent paying through x402, signed with ML-DSA-44 | [`5b9cf4c9…874eb7`](https://stellar.expert/explorer/testnet/tx/5b9cf4c9f1a23a89137e38a5d70a3bdc7eed2302512b3e1614b3269267874eb7) | [`docs/demo-run-2026-12-30-pq.txt`](docs/demo-run-2026-12-30-pq.txt) |
+| `payee-cap` policy (this repo) | [`CDDOVDMW…OFXM4`](https://stellar.expert/explorer/testnet/contract/CDDOVDMWJ2VFJGLEJPMXGNDGWKKJ36ZAZNEBLBKJGAY2EECCFIOOFXM4) | [`deployments.json`](deployments.json) |
+| ML-DSA-44 verifier (this repo) | [`CBORUGBS…4BEAY`](https://stellar.expert/explorer/testnet/contract/CBORUGBSGBUEIRUJLQ4EWHCHP2N3LSLSTPXRDKTO26IR3AGIB4R4BEAY) | same |
+| Ed25519 verifier (OpenZeppelin) | [`CAZ7NS6U…MRUM2D`](https://stellar.expert/explorer/testnet/contract/CAZ7NS6UOK3EFMJVHR4HIHOUZWOJGPGUUBOUSLIRP45GJUBT4CMRUM2D) | same |
+| OpenZeppelin `spending_limit` / `recipient_guard`, as graded | [`CAMFMIHZ…JNH3C`](https://stellar.expert/explorer/testnet/contract/CAMFMIHZGBG6WYPX53ARET3ZN3FZJW3VYG7T3K5LYNLK6QQACICJNH3C) / [`CCWCNPCR…LGPFGM`](https://stellar.expert/explorer/testnet/contract/CCWCNPCR2ZU667WY4N3PVRCDVPFDUBYGEMPWD6WXLHCXRVPAKJLGPFGM) | same |
+
+## What's mocked / limits
+
+- **Not mocked:** the full grade simulates on live testnet signed with the agent's real key, and the x402 checks run
+  the unmodified `@x402/stellar` facilitator in-process.
+- **Mocked or modelled:** `--fork` swaps the rule's signers with mocked authorization and models the x402 verdicts;
+  the rent clock after idle day 60 is modelled from live fee settings; keys and funds are throwaway Friendbot ones.
+- **Limits:** unaudited. The fork and the fix run on testnet only; mainnet is read-only. The facilitator runs with its
+  default 50,000-stroop fee ceiling. Full list: [what's mocked and limits](docs/HOW_IT_WORKS.md#whats-mocked).
+
+## Prior work
+
+Built on OpenZeppelin [`stellar-accounts`](https://github.com/OpenZeppelin/stellar-contracts) (the smart account, its
+`spending_limit` and `recipient_guard` policies and the Ed25519 verifier, unchanged inside thin deployable wrappers),
+`@x402/stellar`, `@stellar/stellar-sdk`, `soroban-sdk`, `soroban-env-host` (under the fork engine) and
+`@noble/post-quantum`. The rest (grader, fork engine, `--fix`, census, `payee-cap`, the ML-DSA-44 verifier, the site)
+was written for this hackathon; the first commit is Dec 16, 2026 (`git log --reverse`).
 
 ## Go deeper
 

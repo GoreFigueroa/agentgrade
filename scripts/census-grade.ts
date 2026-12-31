@@ -15,7 +15,7 @@ import { DAY, RPC_URL } from '../src/chain.ts';
 import { runFork, type ForkRun } from '../src/fork.ts';
 
 const { values } = parseArgs({ options: { sample: { type: 'string', default: '2600' }, limit: { type: 'string' }, workers: { type: 'string', default: '4' } } });
-const REPORT = new URL('../report/', import.meta.url).pathname;
+const REPORT = process.env.REPORT_DIR || new URL('../report/', import.meta.url).pathname;
 const deployed = JSON.parse(readFileSync(new URL('../deployments.json', import.meta.url), 'utf8'));
 const codes = JSON.parse(readFileSync(`${REPORT}census-codes.json`, 'utf8'));
 const [, ...lines] = readFileSync(`${REPORT}census-accounts.csv`, 'utf8').trim().split('\n');
@@ -168,7 +168,7 @@ async function forkWithRetry(account: string, rule: number, token: string): Prom
 await Promise.all(Array.from({ length: Number(values.workers) }, async () => {
   while (next < sample.length) {
     const r = sample[next++]!;
-    const token = r.context === 'Default' ? deployed.xlm : r.target!;
+    const token = r.context === 'Default' ? (process.env.XLM_SAC || deployed.xlm) : r.target!;
     const run = await forkWithRetry(r.account, r.id, token);
     graded.push({ account: r.account, rule: r.id, context: r.context, policies: r.policies.map(policyKind).sort().join('+'), asset: token, run });
     if (graded.length % 100 === 0) log(`fork: ${graded.length}/${sample.length}`);

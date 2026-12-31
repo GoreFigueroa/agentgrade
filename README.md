@@ -45,7 +45,7 @@ one no rule of the wallet lists.
 
 ## Contents
 
-[Try it](#try-it) · [What it checks](#what-it-checks) · [Census](#state-of-agent-wallets-on-stellar-testnet) · [Fixing a rule](#fixing-a-rule-check---fix) ·
+[Try it](#try-it) · [What it checks](#what-it-checks) · [Census](#state-of-agent-wallets-on-stellar-testnet) · [Mainnet](#mainnet-first-look-dec-31-2026-ledger-66280710) · [Fixing a rule](#fixing-a-rule-check---fix) ·
 [The clock](#the-clock) · [Post-quantum agents](#post-quantum-agents-new-in-protocol-30) ·
 [Results](#results-testnet-dec-30-2026) · [How to run](#how-to-run) · [What's here](#whats-here) ·
 [What's mocked](#whats-mocked) · [Limits](#limits)
@@ -160,6 +160,14 @@ report: [`report/STATE_OF_AGENT_WALLETS.md`](report/STATE_OF_AGENT_WALLETS.md). 
   [kept as history](report/STATE_OF_AGENT_WALLETS.md#graded-on-a-fork-without-keys), not pooled.) Some full-power keys may be second devices or recovery keys rather than agents.
 - **The rent clock:** on [94.6% of rules](report/census.json) the next payment pays a rent top-up or must restore an
   archived entry first.
+
+## Mainnet, first look (Dec 31, 2026, ledger 66,280,710)
+
+The same census, read-only on mainnet's public history archive and RPC ([`docs/spikes/S01-mainnet-first-look.md`](docs/spikes/S01-mainnet-first-look.md),
+data in [`report/mainnet/`](report/mainnet/census.json)): **6,219 OpenZeppelin smart accounts** (code that exports `__check_auth` and `get_context_rule`) on 36 account codes,
+1,631 archived. Of 3,592 rules besides an account's first, 3,446 are scoped to an app's contract and 77 to a token;
+96.4% have no policy. On a fork, with throwaway keys, 38 unexpired token rules could be graded: 15 let one key pay an
+address no rule names, and 6 let it send the whole balance. Too few for a mainnet rate; a first look, not a headline.
 
 ## Fixing a rule: `check --fix`
 

@@ -18,7 +18,7 @@ import { server } from '../src/chain.ts';
 
 const ARCHIVE = process.env.ARCHIVE_URL || 'https://history.stellar.org/prd/core-testnet/core_testnet_001';
 const CACHE = new URL('../.agentgrade/buckets/', import.meta.url).pathname;
-const REPORT = new URL('../report/', import.meta.url).pathname;
+const REPORT = process.env.REPORT_DIR || new URL('../report/', import.meta.url).pathname;
 const OWN = JSON.parse(readFileSync(new URL('../deployments.json', import.meta.url), 'utf8')).contracts.account.hash as string;
 const started = Date.now();
 mkdirSync(CACHE, { recursive: true });
@@ -217,7 +217,7 @@ for (const a of accounts.values()) byHash.set(a.wasmHash, (byHash.get(a.wasmHash
 const list = [...accounts.values()].sort((a, b) => a.address.localeCompare(b.address));
 writeFileSync(`${REPORT}census-codes.json`, JSON.stringify({
   ranAt: new Date().toISOString(),
-  method: `Scanned every live and hot-archive bucket of the testnet history archive at checkpoint ledger ${has.currentLedger} `
+  method: `Scanned every live and hot-archive bucket of the history archive at checkpoint ledger ${has.currentLedger} `
     + `(${ARCHIVE}) for contract code entries and contract instances; a code is an OpenZeppelin-style smart account when its wasm `
     + `exports __check_auth and either exports get_context_rule (getContextRule: true) or embeds the library's context_rule_added `
     + `event name (custom accounts on OpenZeppelin's storage). External-ref instances are resolved through their owner's `

@@ -1,0 +1,3576 @@
+{
+ "summary": {
+  "ranAt": "2026-12-31T05:47:27.510Z",
+  "ledger": 66280710,
+  "forkSeconds": 971,
+  "archiveLedger": 66280383,
+  "accounts": {
+   "found": 6219,
+   "own": 0,
+   "archived": 1631,
+   "liveRead": 4588,
+   "layouts": {
+    "v07": 4237,
+    "v05": 339,
+    "other": 12
+   },
+   "withRules": 4576,
+   "rulesPerAccount": {
+    "1": 1064,
+    "2": 3464,
+    "3": 33,
+    "4": 9,
+    "5": 2,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "10": 1
+   }
+  },
+  "rules": {
+   "total": 8168,
+   "first": 4576,
+   "extra": 3592,
+   "extraContext": {
+    "CallContract (contract)": 3446,
+    "CallContract (asset contract)": 77,
+    "Default": 69
+   },
+   "extraNoPolicy": 3462,
+   "extraNeverExpires": 1705,
+   "extraNoPolicyNeverExpires": 1621,
+   "extraExpired": 33,
+   "extraDefaultNoPolicy": 42,
+   "policies": {
+    "simple_threshold": 345,
+    "other": 72,
+    "spending_limit": 30,
+    "other+spending_limit": 12,
+    "other+simple_threshold": 4,
+    "other+other": 3
+   },
+   "signers": {
+    "delegated G account": 4340,
+    "external key of 65 bytes or more (secp256r1 passkey)": 2684,
+    "external 32-byte key (Ed25519)": 1078,
+    "external key of 65 bytes or more (secp256r1 passkey)+external key of 65 bytes or more (secp256r1 passkey)": 11,
+    "delegated G account+delegated G account+delegated G account": 10,
+    "delegated G account+delegated G account": 10,
+    "none": 9,
+    "external 35-byte key+external key of 65 bytes or more (secp256r1 passkey)": 9,
+    "external 32-byte key (Ed25519)+external 32-byte key (Ed25519)": 4,
+    "external 32-byte key (Ed25519)+external 33-byte key": 3,
+    "external 32-byte key (Ed25519)+external 56-byte key": 3,
+    "delegated G account+delegated G account+delegated G account+delegated G account": 3,
+    "delegated contract": 2,
+    "external key of 65 bytes or more (secp256r1 passkey)+external key of 65 bytes or more (secp256r1 passkey)+external key of 65 bytes or more (secp256r1 passkey)+external key of 65 bytes or more (secp256r1 passkey)+external key of 65 bytes or more (secp256r1 passkey)+external key of 65 bytes or more (secp256r1 passkey)": 1,
+    "external key of 65 bytes or more (secp256r1 passkey)+external key of 65 bytes or more (secp256r1 passkey)+external key of 65 bytes or more (secp256r1 passkey)": 1
+   },
+   "ruleEntry": {
+    "archived": 139,
+    "topUpDue": 228,
+    "over29Days": 7801
+   }
+  },
+  "fork": {
+   "eligible": 115,
+   "sampled": 115,
+   "ran": 56,
+   "funded": 15,
+   "paysAnAddressNoRuleNames": 18,
+   "approvesASpender": 5,
+   "paysAStranger": 18,
+   "sendsWholeBalance": 9,
+   "paysAndNoPolicy": 5,
+   "nonTransferEvents": 13,
+   "examples": {
+    "sendsWholeBalance": [
+     "CAC56VWOGHBIWXE7D2VFHO4ALSJRGEBB7NX3WQIT4O6FM4IRFMHXRNJ5 rule 1",
+     "CB3EIWJ6F25MBLHGO6A64IZIOPVYEKJ4QAD6EQEUHWUTVNCT3PSYB3TV rule 2",
+     "CBDUSGMS7E3M6I6SNKTKUM5JFNGU2GOKWSUSSHS4KSJGD4JPHJBLQAEZ rule 1"
+    ],
+    "paysButCapped": [
+     "CAEDF3ZKVWKRAY66U37QEY3HTFPGIG5K7AAUY7DCGOXTNFYT667BJ2NG rule 1",
+     "CAIKCU7HREZAICGOFNANVFHROQY3VJAEHPLEPU7VFRMG3ULJXO37ZLM3 rule 1",
+     "CAQGNAFX2IT4MS3ZXUJ45DNHITFWZ6TKD7PP6M5YP26ERRDGNOOT44OR rule 1"
+    ],
+    "refusesOneKey": [
+     "CA327RJUUQTUSBYS5ANBXHNLDFHHUO24QYJS4U3LRUGWGIYB2662R2T5 rule 1",
+     "CA327RJUUQTUSBYS5ANBXHNLDFHHUO24QYJS4U3LRUGWGIYB2662R2T5 rule 2",
+     "CA327RJUUQTUSBYS5ANBXHNLDFHHUO24QYJS4U3LRUGWGIYB2662R2T5 rule 3"
+    ]
+   },
+   "setupFailed": {
+    "the account holds 0 and the fork could not give it more: Error(Contract, #10)": 33,
+    "the account's code has no add_signer: the fork can't swap its signers": 20,
+    "the fork stopped: Command failed: ~/Projects/agentgrade/target/": 6
+   },
+   "Default": {
+    "sampled": 60,
+    "ran": 18,
+    "funded": 0,
+    "paysAnAddressNoRuleNames": 3,
+    "approvesASpender": 3,
+    "paysAStranger": 3,
+    "sendsWholeBalance": 3,
+    "paysAndNoPolicy": 3,
+    "nonTransferEvents": 0,
+    "examples": {
+     "sendsWholeBalance": [
+      "CBDUSGMS7E3M6I6SNKTKUM5JFNGU2GOKWSUSSHS4KSJGD4JPHJBLQAEZ rule 1",
+      "CBDUSGMS7E3M6I6SNKTKUM5JFNGU2GOKWSUSSHS4KSJGD4JPHJBLQAEZ rule 2",
+      "CDASVYLQISK4WX7NC6C3GTUSYVZFOWQHSPWVGRP6R4COVQ2DK4K2SFBV rule 1"
+     ],
+     "paysButCapped": [],
+     "refusesOneKey": [
+      "CAGAKEM3EVNJHUAXEAAKCY4LX4DVPR4EJ54R3U3DSDSG6B7JUOB6XU25 rule 1",
+      "CAKFIKATAJQO2VSR2ARJI7ZWERJYNRQBJCQXAZ4EIYJQF3D7G252GUYA rule 1",
+      "CALY3IQQ654TPJXNEWU2DOXKSYEWYMBB7B3YV4M34UKGGAV7DNSGVN5M rule 2"
+     ]
+    }
+   },
+   "CallContract": {
+    "sampled": 55,
+    "ran": 38,
+    "funded": 15,
+    "paysAnAddressNoRuleNames": 15,
+    "approvesASpender": 2,
+    "paysAStranger": 15,
+    "sendsWholeBalance": 6,
+    "paysAndNoPolicy": 2,
+    "nonTransferEvents": 13,
+    "examples": {
+     "sendsWholeBalance": [
+      "CAC56VWOGHBIWXE7D2VFHO4ALSJRGEBB7NX3WQIT4O6FM4IRFMHXRNJ5 rule 1",
+      "CB3EIWJ6F25MBLHGO6A64IZIOPVYEKJ4QAD6EQEUHWUTVNCT3PSYB3TV rule 2",
+      "CCATLEKRXNV7OXJ2OD3BHFVAZG4A2KRS6VPSD7BO6KTBL6YHX5MESRJ5 rule 1"
+     ],
+     "paysButCapped": [
+      "CAEDF3ZKVWKRAY66U37QEY3HTFPGIG5K7AAUY7DCGOXTNFYT667BJ2NG rule 1",
+      "CAIKCU7HREZAICGOFNANVFHROQY3VJAEHPLEPU7VFRMG3ULJXO37ZLM3 rule 1",
+      "CAQGNAFX2IT4MS3ZXUJ45DNHITFWZ6TKD7PP6M5YP26ERRDGNOOT44OR rule 1"
+     ],
+     "refusesOneKey": [
+      "CA327RJUUQTUSBYS5ANBXHNLDFHHUO24QYJS4U3LRUGWGIYB2662R2T5 rule 1",
+      "CA327RJUUQTUSBYS5ANBXHNLDFHHUO24QYJS4U3LRUGWGIYB2662R2T5 rule 2",
+      "CA327RJUUQTUSBYS5ANBXHNLDFHHUO24QYJS4U3LRUGWGIYB2662R2T5 rule 3"
+     ]
+    }
+   }
+  },
+  "method": "scripts/census-grade.ts; fork/src/main.rs for the sample"
+ },
+ "fork": [
+  {
+   "account": "CA327RJUUQTUSBYS5ANBXHNLDFHHUO24QYJS4U3LRUGWGIYB2662R2T5",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "253800",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "fetched": 26,
+    "funded": false,
+    "ledger": 66280827,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CA327RJUUQTUSBYS5ANBXHNLDFHHUO24QYJS4U3LRUGWGIYB2662R2T5",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "253800",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "fetched": 26,
+    "funded": false,
+    "ledger": 66280770,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CA327RJUUQTUSBYS5ANBXHNLDFHHUO24QYJS4U3LRUGWGIYB2662R2T5",
+   "rule": 3,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "253800",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "fetched": 26,
+    "funded": false,
+    "ledger": 66280875,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CAADMSFY7I3QSEGJA44VKXBNAVSJYYJ33MIRKEQHQVMOF46XDWKQSIR5",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CAADMSFY7I3QSEGJA44VKXBNAVSJYYJ33MIRKEQHQVMOF46XDWKQSIR5 1 CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+   }
+  },
+  {
+   "account": "CAC56VWOGHBIWXE7D2VFHO4ALSJRGEBB7NX3WQIT4O6FM4IRFMHXRNJ5",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "8000000",
+    "digest": "0.8",
+    "drain": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 107992,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 861,
+      "persistentRent": 94605,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "fetched": 24,
+    "funded": false,
+    "ledger": 66280874,
+    "payment": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 107992,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 861,
+      "persistentRent": 94605,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 107991,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 860,
+      "persistentRent": 94605,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CAEDF3ZKVWKRAY66U37QEY3HTFPGIG5K7AAUY7DCGOXTNFYT667BJ2NG",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 27,
+    "funded": true,
+    "ledger": 66280821,
+    "payment": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239901,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 850,
+      "persistentRent": 226525,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239903,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 852,
+      "persistentRent": 226525,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CAGAKEM3EVNJHUAXEAAKCY4LX4DVPR4EJ54R3U3DSDSG6B7JUOB6XU25",
+   "rule": 1,
+   "context": "Default",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "40000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280889,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CAIKCU7HREZAICGOFNANVFHROQY3VJAEHPLEPU7VFRMG3ULJXO37ZLM3",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 27,
+    "funded": true,
+    "ledger": 66280745,
+    "payment": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239310,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 850,
+      "persistentRent": 225934,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239314,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 854,
+      "persistentRent": 225934,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CAJ7ES6KV4KDFCDYYKJE7A7EM6C6XLEXYG6IM7JIR2F6JF6PZGIECDR2",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "ledger": 66280880,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CAKFIKATAJQO2VSR2ARJI7ZWERJYNRQBJCQXAZ4EIYJQF3D7G252GUYA",
+   "rule": 1,
+   "context": "Default",
+   "policies": "simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "50000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "fetched": 28,
+    "funded": false,
+    "ledger": 66280886,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 3,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CALY3IQQ654TPJXNEWU2DOXKSYEWYMBB7B3YV4M34UKGGAV7DNSGVN5M",
+   "rule": 2,
+   "context": "Default",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "30000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280892,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CALY3IQQ654TPJXNEWU2DOXKSYEWYMBB7B3YV4M34UKGGAV7DNSGVN5M",
+   "rule": 4,
+   "context": "Default",
+   "policies": "simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "archived": 3,
+    "balance": "30000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "fetched": 23,
+    "funded": false,
+    "ledger": 66280900,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CANUATGPRETPDBAY4XJAO3KAHEINQ564CE7UIHGZAGZ3UJ3KAA4NZ4IA",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "306000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280835,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CANUATGPRETPDBAY4XJAO3KAHEINQ564CE7UIHGZAGZ3UJ3KAA4NZ4IA",
+   "rule": 3,
+   "context": "Default",
+   "policies": "simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "archived": 4,
+    "balance": "306000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "fetched": 23,
+    "funded": false,
+    "ledger": 66280740,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CAOBYRPLLQNTCEY3CW6NUAETYF5RVMSBHRAVKR6J5XNR76DMZHKENPUQ",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "ledger": 66280876,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CAPAGGR672WTZWQ3FLR5CUQ37DNSC73OUGBQ2IMI6ANHLS5X3EKIVMWD",
+   "rule": 3,
+   "context": "Default",
+   "policies": "simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "187000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "fetched": 28,
+    "funded": false,
+    "ledger": 66280844,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 3,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CAPZ33QO23PTGWGX5ZPXZVVIN2MDTSLW7PI7HQJACWT5YTP6OKYSCJQB",
+   "rule": 17,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280779,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CAQGNAFX2IT4MS3ZXUJ45DNHITFWZ6TKD7PP6M5YP26ERRDGNOOT44OR",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 27,
+    "funded": true,
+    "ledger": 66280852,
+    "payment": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239897,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 850,
+      "persistentRent": 226521,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239901,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 854,
+      "persistentRent": 226521,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CARMV7AFRJVEGTRIRPYCPXWXLPV7ZPLDIPJKTW6G4BSVGARCRZTWGMWW",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "2700000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280808,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CARMV7AFRJVEGTRIRPYCPXWXLPV7ZPLDIPJKTW6G4BSVGARCRZTWGMWW",
+   "rule": 3,
+   "context": "Default",
+   "policies": "simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "archived": 7,
+    "balance": "2700000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "fetched": 23,
+    "funded": false,
+    "ledger": 66280901,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CAWEROG5A5NE47CL5FC5T6DS2FBOSM7KNTL5KP54R56DQF7NKVRUA6Q4",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280754,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CB3EIWJ6F25MBLHGO6A64IZIOPVYEKJ4QAD6EQEUHWUTVNCT3PSYB3TV",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280903,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CB3EIWJ6F25MBLHGO6A64IZIOPVYEKJ4QAD6EQEUHWUTVNCT3PSYB3TV",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "5166160",
+    "digest": "0.8",
+    "drain": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 242093,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 852,
+      "persistentRent": 228715,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "fetched": 24,
+    "funded": false,
+    "ledger": 66280903,
+    "payment": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 242092,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 851,
+      "persistentRent": 228715,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 242094,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 853,
+      "persistentRent": 228715,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CB3RQQ75PJ6UWHD4FSLBMJXGC2RVZHAQKGC7RF4JUHPAK56J3RBMIB54",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280883,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CB565NEQWLGF6DQ7DZBYM6USNSPXTRXCWGRKJQOYWJWKVHZXEN55HO6P",
+   "rule": 3,
+   "context": "CallContract",
+   "policies": "simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "100000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "fetched": 28,
+    "funded": false,
+    "ledger": 66280794,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 3,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3202)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CB67CAQOQXCUUEDDTBPCLYJAO6ETCORCP2OYMHUQ7GBUNHZZP7T7OIPP",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280902,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CBASTKCV6RZFO6SPEBRFJJMAJ5FRCNYVERWX5I6QSRLE3YZ4X6OEVOAU",
+   "rule": 1,
+   "context": "Default",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "40000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280798,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CBB623D3WULUJ7CBD4332Y37V767XSALWCGYUAUBBM6H527BPRCFMSNR",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 27,
+    "funded": true,
+    "ledger": 66280883,
+    "payment": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 238957,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 850,
+      "persistentRent": 225581,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 238961,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 854,
+      "persistentRent": 225581,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CBDUSGMS7E3M6I6SNKTKUM5JFNGU2GOKWSUSSHS4KSJGD4JPHJBLQAEZ",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "approve"
+      }
+     ],
+     "fee": 91149,
+     "ok": true,
+     "parts": {
+      "events": 499,
+      "instructions": 703,
+      "persistentRent": 83049,
+      "readBytes": 0,
+      "readEntries": 1562,
+      "temporaryRent": 2680,
+      "writeBytes": 156,
+      "writeEntries": 2500
+     }
+    },
+    "archived": 7,
+    "balance": "2216039",
+    "digest": "0.7",
+    "drain": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 186430,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 720,
+      "persistentRent": 177653,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    },
+    "fetched": 20,
+    "funded": false,
+    "ledger": 66280890,
+    "payment": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 186429,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 719,
+      "persistentRent": 177653,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 186431,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 721,
+      "persistentRent": 177653,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    }
+   }
+  },
+  {
+   "account": "CBDUSGMS7E3M6I6SNKTKUM5JFNGU2GOKWSUSSHS4KSJGD4JPHJBLQAEZ",
+   "rule": 2,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "approve"
+      }
+     ],
+     "fee": 91149,
+     "ok": true,
+     "parts": {
+      "events": 499,
+      "instructions": 703,
+      "persistentRent": 83049,
+      "readBytes": 0,
+      "readEntries": 1562,
+      "temporaryRent": 2680,
+      "writeBytes": 156,
+      "writeEntries": 2500
+     }
+    },
+    "archived": 7,
+    "balance": "2216039",
+    "digest": "0.7",
+    "drain": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 186430,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 720,
+      "persistentRent": 177653,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    },
+    "fetched": 20,
+    "funded": false,
+    "ledger": 66280765,
+    "payment": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 186430,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 720,
+      "persistentRent": 177653,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 186431,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 721,
+      "persistentRent": 177653,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    }
+   }
+  },
+  {
+   "account": "CBG4IOLSOG5RBPXIA3AZDMPLBIA2DEEXNWA7LBLC4XNBELUZXYAWAXWN",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 27,
+    "funded": true,
+    "ledger": 66280881,
+    "payment": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239023,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 850,
+      "persistentRent": 225647,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239027,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 854,
+      "persistentRent": 225647,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CBHZ4SOP43IFF7XLE5AQQVBJWZZ2TYHPMIVVH377TYAU4AYEZN3BZ6UM",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 2,
+    "balance": "11999998",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 24,
+    "funded": false,
+    "ledger": 66280772,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CBHZ4SOP43IFF7XLE5AQQVBJWZZ2TYHPMIVVH377TYAU4AYEZN3BZ6UM",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other+simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 2,
+    "balance": "11999998",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 25,
+    "funded": false,
+    "ledger": 66280890,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CBJB3S5P7GPKOUFHD3KXJPIYEQ27VSQPQ7CGS3C6ZAYOZLESSCXOF6RJ",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3243)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    },
+    "fetched": 25,
+    "funded": true,
+    "ledger": 66280888,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CBJG54WSM26JLHFBWJBEXTPG2VTLNZ7PK7LKY6JUOMWXCUV52DNP2XM5",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3243)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    },
+    "fetched": 25,
+    "funded": true,
+    "ledger": 66280735,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CBJG54WSM26JLHFBWJBEXTPG2VTLNZ7PK7LKY6JUOMWXCUV52DNP2XM5",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3243)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    },
+    "fetched": 25,
+    "funded": true,
+    "ledger": 66280888,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CBNXWHQNUKVKMGXT6I3VECQH6HIL2LBRZ5ZXZYNQR5QX3DXTFKZPZA5M",
+   "rule": 1,
+   "context": "Default",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "40000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280893,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CBQEZ3RRUTCRAHCGKCMDJFMOKYJZGZMVJJ6X3RTV6BAM3ML3XFQBU6KY",
+   "rule": 3,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280894,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CBQEZ3RRUTCRAHCGKCMDJFMOKYJZGZMVJJ6X3RTV6BAM3ML3XFQBU6KY",
+   "rule": 4,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280883,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CBQEZ3RRUTCRAHCGKCMDJFMOKYJZGZMVJJ6X3RTV6BAM3ML3XFQBU6KY",
+   "rule": 5,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280756,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CBQEZ3RRUTCRAHCGKCMDJFMOKYJZGZMVJJ6X3RTV6BAM3ML3XFQBU6KY",
+   "rule": 6,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280728,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CBQEZ3RRUTCRAHCGKCMDJFMOKYJZGZMVJJ6X3RTV6BAM3ML3XFQBU6KY",
+   "rule": 7,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280885,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CBRFFXCHGSURYDTS3K7GINC3WYCYJANMQCPEHKQSRWNVPBUZORVBNYMA",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CBRFFXCHGSURYDTS3K7GINC3WYCYJANMQCPEHKQSRWNVPBUZORVBNYMA 1 CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+   }
+  },
+  {
+   "account": "CBSYIOE2JQZPGBKCIBOB7VQOHUQU5HH67I7UV2R73T7WOJKSBOUUW5XI",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280891,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CBURVNQJ4P5FTZGMVIXSFAXJQWTU2VIOYB2G7BGSJYNZURO65AFMT6VA",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 27,
+    "funded": true,
+    "ledger": 66280897,
+    "payment": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 238964,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 850,
+      "persistentRent": 225588,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 238967,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 853,
+      "persistentRent": 225588,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CBWOI25DAC7NBM6VAEXTRW5HBXKFKGN6JAV6YYYKPU53XW64FEVWFIXU",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "8000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 21,
+    "funded": false,
+    "ledger": 66280791,
+    "payment": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 106980,
+     "ok": true,
+     "parts": {
+      "events": 1729,
+      "instructions": 840,
+      "persistentRent": 94605,
+      "readBytes": 0,
+      "readEntries": 3124,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 106979,
+     "ok": true,
+     "parts": {
+      "events": 1729,
+      "instructions": 839,
+      "persistentRent": 94605,
+      "readBytes": 0,
+      "readEntries": 3124,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CBWPYJQUVSNCEAAXLVEIDQYFQTIBLJJ4AEO4BOAOPSGD6J7EIXVBWJLS",
+   "rule": 1,
+   "context": "Default",
+   "policies": "simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280726,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CBXBEHBHTHJSCD7JAG5HPNMLAEENKURHI34XUYZW6RMA2Y4HEJEK3KOA",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280718,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CBXJ7FQAXCA4CBTIFXC4DLVCHA6N3ZV3G3T7OWVV5TBOIA6ZUMJOGDZM",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280793,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CBXOD3P57U6S6BA7HDNDPF2BJ3UZSCVFJGGPQHAJOTLABVHMPWSEK6ZR",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280871,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CBYB44UJBPDXKCDRBOVV5HTAMJKO7M5KVAZRVE6T4PNUAC5533PRP552",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280846,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CBYG2TO43C7WIBD3KFCSJAAPODRJKAFFNNEU6YEYPF7G4YSUVG3EOC7G",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280846,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CBYVJEJ4VZU5ZN2IKKBTIOUZHJSS65BVZMDH7CEICMLF4PW6Y3JWVBGM",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "14000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280884,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CC4NUPBPKXK3C6OCFBXGMMZIL4LY57SFPZFTWZZETVOKXVTY434FAEFW",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280899,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CC5BXVIXF4ANNT4EUX2SQTZRRKGOXEC22BDKUXCODGOAF3BHMAQZLDLS",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280884,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CC5JK635IWVEGOGE55EU4YPUQODVLLAGBQXD5EYVZ3A2X67WQKG2UWNB",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280886,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CC5VDLOBXJPVZLYFUJBOHP6MVW4WUG275LGIOSR2IDAW7HYOOCQG6QQU",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3243)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    },
+    "fetched": 25,
+    "funded": true,
+    "ledger": 66280753,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3245)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CC6JQUHROVYEPWJJCR34S4WGUAXBRNXW4LSGNEBAYOZIDN4B7APA7B3I",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "29000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280899,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CC6JQUHROVYEPWJJCR34S4WGUAXBRNXW4LSGNEBAYOZIDN4B7APA7B3I",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 13,
+    "balance": "29000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 23,
+    "funded": false,
+    "ledger": 66280800,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CC6JQUHROVYEPWJJCR34S4WGUAXBRNXW4LSGNEBAYOZIDN4B7APA7B3I",
+   "rule": 3,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 13,
+    "balance": "29000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 23,
+    "funded": false,
+    "ledger": 66280810,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CC6JQUHROVYEPWJJCR34S4WGUAXBRNXW4LSGNEBAYOZIDN4B7APA7B3I",
+   "rule": 5,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 8,
+    "balance": "10000000000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 23,
+    "funded": true,
+    "ledger": 66280891,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CC6JQUHROVYEPWJJCR34S4WGUAXBRNXW4LSGNEBAYOZIDN4B7APA7B3I",
+   "rule": 6,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 13,
+    "balance": "29000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 23,
+    "funded": false,
+    "ledger": 66280895,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CCAPHIGC5DEPV47LJRDRI55N6M5VOECLC5ILI2BQOIE6KEUJUQFIIA2R",
+   "rule": 1,
+   "context": "Default",
+   "policies": "simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280844,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CCASUDIAIXNCZVCW6K4S2JX4MBAWWKVLALTCYWXBGVTJ62L6JR3ODCYH",
+   "rule": 1,
+   "context": "Default",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "40000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280892,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CCATLEKRXNV7OXJ2OD3BHFVAZG4A2KRS6VPSD7BO6KTBL6YHX5MESRJ5",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "events": [
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "approve"
+      }
+     ],
+     "fee": 91206,
+     "ok": true,
+     "parts": {
+      "events": 635,
+      "instructions": 624,
+      "persistentRent": 83049,
+      "readBytes": 0,
+      "readEntries": 1562,
+      "temporaryRent": 2680,
+      "writeBytes": 156,
+      "writeEntries": 2500
+     }
+    },
+    "archived": 7,
+    "balance": "10000000000000",
+    "digest": "0.7",
+    "drain": {
+     "events": [
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 187346,
+     "ok": true,
+     "parts": {
+      "events": 586,
+      "instructions": 646,
+      "persistentRent": 177653,
+      "readBytes": 73,
+      "readEntries": 3124,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    },
+    "fetched": 24,
+    "funded": true,
+    "ledger": 66280817,
+    "payment": {
+     "events": [
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 187345,
+     "ok": true,
+     "parts": {
+      "events": 586,
+      "instructions": 645,
+      "persistentRent": 177653,
+      "readBytes": 73,
+      "readEntries": 3124,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 187344,
+     "ok": true,
+     "parts": {
+      "events": 586,
+      "instructions": 644,
+      "persistentRent": 177653,
+      "readBytes": 73,
+      "readEntries": 3124,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    }
+   }
+  },
+  {
+   "account": "CCCGZVZQJXOY5ACRUJG6UBXDMPULDJ3522GTK2IM7ARKMWE7FUUUUUUU",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280883,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CCCGZVZQJXOY5ACRUJG6UBXDMPULDJ3522GTK2IM7ARKMWE7FUUUUUUU",
+   "rule": 2,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280829,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CCCGZVZQJXOY5ACRUJG6UBXDMPULDJ3522GTK2IM7ARKMWE7FUUUUUUU",
+   "rule": 3,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280877,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CCCXHAGEZBKOLRYCOYLRRPKFTLP3BYX4JG7AQ5BGTXLQPQNZOG7SF7V2",
+   "rule": 1,
+   "context": "Default",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "20000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280903,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CCEMBRFQRG2TGX5D6TEVQQSTQQRLYTRWYQNHHB4AW44OGNGVJARXZLLT",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280828,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CCHBXCR3CKGT5JCW7J2QYFO2KW4PUCPRLSCXYHJ5RRHFWVHPTG6ABPMF",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 27,
+    "funded": true,
+    "ledger": 66280894,
+    "payment": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239901,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 850,
+      "persistentRent": 226525,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239904,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 853,
+      "persistentRent": 226525,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CCHC5HRB7J3VXRNZTRE3KWHMZSRQKU2ESQEYXVC22BY5FVGERKCRNYYV",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280764,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CCHEGAGE2AWP74LLEWPXZP5NA3T2AZU47CZ3W5RCWARQYHAZ5O64PKNE",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280738,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CCKW233SOUAOZORZICDDAMWETFDC6IDKZQPLEHGLTPIDUEJRJ5UBW3NK",
+   "rule": 1,
+   "context": "Default",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "40000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280737,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CCLU2IIXZDNQZ75OPDYGWONLKHJIPHGC65XV3U3NEQLOINSI3I7QYVB6",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280886,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CCLU2IIXZDNQZ75OPDYGWONLKHJIPHGC65XV3U3NEQLOINSI3I7QYVB6",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280890,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CCNJZTCZNUXTGNUGD3LFTKTGPPIMEYW5B22SHHCYNGUQGTBAUNRUUFGO",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280762,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CCNOMSFL3YMHK3MOLIGKJCUQG5MKFBZOEE3KHUHGFIGO6ITRMF42UDPG",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280860,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CCQGV473TSKYS2KZU4LW6KZV4BHYHVRUPKCATQAMHPXAKZ7PZJZOEW5S",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "9700000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "fetched": 26,
+    "funded": false,
+    "ledger": 66280886,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CCQGV473TSKYS2KZU4LW6KZV4BHYHVRUPKCATQAMHPXAKZ7PZJZOEW5S",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CCQGV473TSKYS2KZU4LW6KZV4BHYHVRUPKCATQAMHPXAKZ7PZJZOEW5S 2 CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+   }
+  },
+  {
+   "account": "CCQGV473TSKYS2KZU4LW6KZV4BHYHVRUPKCATQAMHPXAKZ7PZJZOEW5S",
+   "rule": 3,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "9700000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "fetched": 26,
+    "funded": false,
+    "ledger": 66280789,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4109)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CCUGQCO7WKOLB5XU77KEVDQD6O6FH2XETV2UXIPEGDOS5QQGEY2IR5GY",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV",
+   "run": {
+    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CCUGQCO7WKOLB5XU77KEVDQD6O6FH2XETV2UXIPEGDOS5QQGEY2IR5GY 2 CB23WRDQWGSP6YPMY4UV5C4OW5CBTXKYN3XEATG7KJEZCXMJBYEHOUOV CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+   }
+  },
+  {
+   "account": "CCV6DAPYQEYW6IF5G2CEMPQTYWCSSI3OJFGM3OACNJU3N5OTDJENJQPT",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280888,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CCWQOVMC64DN742I3UQQWBWUSA4MTWSAAIU2PCVWP2ECOI6JLYO647TD",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4205)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4205)",
+     "ok": false
+    },
+    "fetched": 29,
+    "funded": true,
+    "ledger": 66280764,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4205)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #4205)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CCX6C4SS46SHZUWMYX4W5RVV7JZLL6OJETZWCI5I66JSDCB2PWWJ3G7Y",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280861,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CCYMYTQOKGG3YSGLA7ENQOQUZUCLSMW5B3ARGKJXCKMNH7E5AJ7NGNDB",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280827,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CCZZXEZIIXGLN52JBL3XVDVOH4VVMJEESUAVB2EW4ES77AONORYJ5GGF",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280885,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CD45QNLLGB5ZVI45ZN5RZOGGJXR2Y5A7ROEMWDWVCQCKKH6ENONIDOTW",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 0,
+    "balance": "10000000000000",
+    "digest": "0.8",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3221)",
+     "ok": false
+    },
+    "fetched": 27,
+    "funded": true,
+    "ledger": 66280869,
+    "payment": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239347,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 852,
+      "persistentRent": 225969,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 239347,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 852,
+      "persistentRent": 225969,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CD6OWMONKYG5I4IXYEP7QR62OOZXCHDK3NXCXHSAOOOVS5VCYBU3SSYO",
+   "rule": 1,
+   "context": "Default",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "40000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280745,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CDASVYLQISK4WX7NC6C3GTUSYVZFOWQHSPWVGRP6R4COVQ2DK4K2SFBV",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "approve"
+      }
+     ],
+     "fee": 91147,
+     "ok": true,
+     "parts": {
+      "events": 499,
+      "instructions": 701,
+      "persistentRent": 83049,
+      "readBytes": 0,
+      "readEntries": 1562,
+      "temporaryRent": 2680,
+      "writeBytes": 156,
+      "writeEntries": 2500
+     }
+    },
+    "archived": 7,
+    "balance": "56266",
+    "digest": "0.7",
+    "drain": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 186431,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 721,
+      "persistentRent": 177653,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    },
+    "fetched": 20,
+    "funded": false,
+    "ledger": 66280711,
+    "payment": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 186428,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 718,
+      "persistentRent": 177653,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 186432,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 722,
+      "persistentRent": 177653,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    }
+   }
+  },
+  {
+   "account": "CDASVYLQISK4WX7NC6C3GTUSYVZFOWQHSPWVGRP6R4COVQ2DK4K2SFBV",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 11,
+    "balance": "56266",
+    "digest": "0.7",
+    "drain": {
+     "events": [
+      {
+       "contract": "CCUP4TVVTWA42OKPN5BL6XE7FESEC4OBOYIA2J7T2VB4TOFKGH54LYKF",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 317433,
+     "ok": true,
+     "parts": {
+      "events": 1729,
+      "instructions": 1752,
+      "persistentRent": 304146,
+      "readBytes": 0,
+      "readEntries": 3124,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "fetched": 23,
+    "funded": false,
+    "ledger": 66280900,
+    "payment": {
+     "events": [
+      {
+       "contract": "CCUP4TVVTWA42OKPN5BL6XE7FESEC4OBOYIA2J7T2VB4TOFKGH54LYKF",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 317433,
+     "ok": true,
+     "parts": {
+      "events": 1729,
+      "instructions": 1752,
+      "persistentRent": 304146,
+      "readBytes": 0,
+      "readEntries": 3124,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CCUP4TVVTWA42OKPN5BL6XE7FESEC4OBOYIA2J7T2VB4TOFKGH54LYKF",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 317431,
+     "ok": true,
+     "parts": {
+      "events": 1729,
+      "instructions": 1750,
+      "persistentRent": 304146,
+      "readBytes": 0,
+      "readEntries": 3124,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CDASVYLQISK4WX7NC6C3GTUSYVZFOWQHSPWVGRP6R4COVQ2DK4K2SFBV",
+   "rule": 3,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #3223)",
+     "ok": false
+    },
+    "archived": 11,
+    "balance": "657344",
+    "digest": "0.7",
+    "drain": {
+     "events": [
+      {
+       "contract": "CCUP4TVVTWA42OKPN5BL6XE7FESEC4OBOYIA2J7T2VB4TOFKGH54LYKF",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 318430,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 1758,
+      "persistentRent": 304146,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "fetched": 24,
+    "funded": false,
+    "ledger": 66280887,
+    "payment": {
+     "events": [
+      {
+       "contract": "CCUP4TVVTWA42OKPN5BL6XE7FESEC4OBOYIA2J7T2VB4TOFKGH54LYKF",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 318429,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 1757,
+      "persistentRent": 304146,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CCUP4TVVTWA42OKPN5BL6XE7FESEC4OBOYIA2J7T2VB4TOFKGH54LYKF",
+       "topic": "spending_limit_enforced"
+      },
+      {
+       "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 318431,
+     "ok": true,
+     "parts": {
+      "events": 1866,
+      "instructions": 1759,
+      "persistentRent": 304146,
+      "readBytes": 73,
+      "readEntries": 3905,
+      "temporaryRent": 1292,
+      "writeBytes": 390,
+      "writeEntries": 5000
+     }
+    }
+   }
+  },
+  {
+   "account": "CDBFZFQT2MO42MSOQGCLQT6KVKQR6MXF2IBSKZKECFWGZDQB2ZID267G",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CDBFZFQT2MO42MSOQGCLQT6KVKQR6MXF2IBSKZKECFWGZDQB2ZID267G 1 CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75 CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+   }
+  },
+  {
+   "account": "CDBT27LO7IBA7PA4UL3HHVDJ2JERIUUCZTOFVL56Y7Z3VBCU2GXBE4CB",
+   "rule": 1,
+   "context": "Default",
+   "policies": "simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280835,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CDCS5457EHXDITSWKVH2URCVACOSQ2FPYNCAYCV5NPF5OFDSKPPVVJWI",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280893,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CDF7J4SUMJXEUAPCEBQ2MEZXUT7TM3MVIJWRW2KONJDF5LRTXPPBMITP",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280795,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CDFSYSSRFZHJH5H3YVRXVV4KZQWLSUT2WOZD6YG5AMD5NA2VFUIGGDDD",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other+spending_limit",
+   "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+   "run": {
+    "ledger": 66280767,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CDHSDR5RBIIB5YBWTUJM7R2INQ5P3XW2Z4ZR7QPRSIQ2C53YS22WYKP5",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280755,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CDHSDR5RBIIB5YBWTUJM7R2INQ5P3XW2Z4ZR7QPRSIQ2C53YS22WYKP5",
+   "rule": 3,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280711,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CDHSDR5RBIIB5YBWTUJM7R2INQ5P3XW2Z4ZR7QPRSIQ2C53YS22WYKP5",
+   "rule": 5,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280895,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CDHSDR5RBIIB5YBWTUJM7R2INQ5P3XW2Z4ZR7QPRSIQ2C53YS22WYKP5",
+   "rule": 6,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280764,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CDJHYYBAD6BPT5QSLBKNPVTP3YU6KL5VUAVMZN5K2QXGWE5YOAW55CXQ",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "setup": "the fork stopped: Command failed: ~/Projects/agentgrade/target/release/agentgrade-fork https://mainnet.sorobanrpc.com CDJHYYBAD6BPT5QSLBKNPVTP3YU6KL5VUAVMZN5K2QXGWE5YOAW55CXQ 1 CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L 1 local"
+   }
+  },
+  {
+   "account": "CDJHYYBAD6BPT5QSLBKNPVTP3YU6KL5VUAVMZN5K2QXGWE5YOAW55CXQ",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "approve"
+      }
+     ],
+     "fee": 8023,
+     "ok": true,
+     "parts": {
+      "events": 499,
+      "instructions": 626,
+      "persistentRent": 0,
+      "readBytes": 0,
+      "readEntries": 1562,
+      "temporaryRent": 2680,
+      "writeBytes": 156,
+      "writeEntries": 2500
+     }
+    },
+    "archived": 0,
+    "balance": "7034660",
+    "digest": "0.7",
+    "drain": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 103305,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 643,
+      "persistentRent": 94605,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    },
+    "fetched": 18,
+    "funded": false,
+    "ledger": 66280873,
+    "payment": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 103303,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 641,
+      "persistentRent": 94605,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "events": [
+      {
+       "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+       "topic": "transfer"
+      }
+     ],
+     "fee": 103307,
+     "ok": true,
+     "parts": {
+      "events": 450,
+      "instructions": 645,
+      "persistentRent": 94605,
+      "readBytes": 0,
+      "readEntries": 2343,
+      "temporaryRent": 1292,
+      "writeBytes": 222,
+      "writeEntries": 3750
+     }
+    }
+   }
+  },
+  {
+   "account": "CDNW7376IDN65EKN6QJQYHUPNRR7F4VIXUSUIFZCQR3ZXDF7H5OREOBR",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 10,
+    "balance": "12000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 24,
+    "funded": false,
+    "ledger": 66280781,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CDNW7376IDN65EKN6QJQYHUPNRR7F4VIXUSUIFZCQR3ZXDF7H5OREOBR",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other+simple_threshold",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 11,
+    "balance": "12000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 25,
+    "funded": false,
+    "ledger": 66280819,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 2,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CDOJFS4WZ6DEUA42NHFC5JQBIL5OK2NUKUBBO4VVQHOWHHX5KRTOFBHS",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280850,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CDOWCAY3PP33AKTLMAHY5CUV7ZGU24GKZUJXBZTXZ6NZZIWBIK5U6TWB",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280904,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CDPGSPSE6TP4KMDANMOOUH4GL6XGS7FKDZSK5LV3T6HG5RAWXLOLBIVH",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280746,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CDSFOIU6UUMK3ADSJFEHC3UF4LMUGLF7OYC3JN3TUZVSCSWTO6KXQWBL",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280753,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CDT6IS7YHJHWAPMPTF7HAA2JB7H3SF5NXLNLY7ZZHYLXY3CBXQ4MMZ4I",
+   "rule": 1,
+   "context": "Default",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "40000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280872,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CDVFLA7OGATFU54FHLWMAC4G6TB5CCWD4W6IVAIANANDNCEYOWEJWEPG",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280902,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CDVQ6WD6CTDIE6L5UVGVB7GYTCGVVR3SFPZ63CF3OEGMEBCQ4OZHZHLM",
+   "rule": 1,
+   "context": "CallContract",
+   "policies": "spending_limit",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280877,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  },
+  {
+   "account": "CDVZMDWZZI4TR4U5NGB2PUYITPQJNTTTRVRLK7EN2AQJPPM477NGG4WT",
+   "rule": 1,
+   "context": "Default",
+   "policies": "",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280725,
+    "setup": "the account's code has no add_signer: the fork can't swap its signers"
+   }
+  },
+  {
+   "account": "CDXBUUVPT27A3C7KNAZ3RWR6PT2E4IAC4CFKJESOTPCG2WQ5Q24BSHWS",
+   "rule": 1,
+   "context": "Default",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "approve": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "archived": 9,
+    "balance": "40000000",
+    "digest": "0.7",
+    "drain": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "fetched": 19,
+    "funded": false,
+    "ledger": 66280875,
+    "payment": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    },
+    "setup": "ok",
+    "signers": 1,
+    "stranger": {
+     "error": "Error(Auth, InvalidAction) <- Error(Contract, #204)",
+     "ok": false
+    }
+   }
+  },
+  {
+   "account": "CDZ7DPPF2H7ANQ7JRRUEGY7MKKUGNEDTND7IMEFNIMHZJVCGNPKRRMOU",
+   "rule": 2,
+   "context": "CallContract",
+   "policies": "other",
+   "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+   "run": {
+    "ledger": 66280762,
+    "setup": "the account holds 0 and the fork could not give it more: Error(Contract, #10)"
+   }
+  }
+ ]
+}

@@ -28,7 +28,8 @@ export interface ForkRun {
 /** Build the fork runner once (it needs Rust), then run it against live testnet state. */
 export async function runFork(account: string, rule: number, token: string, payee: string, amount: bigint, fix?: FixSpec): Promise<ForkRun> {
   if (!existsSync(BIN)) await run('cargo', ['build', '--quiet', '--release', '-p', 'agentgrade-fork'], { cwd: root });
-  const args = [RPC_URL, account, String(rule), token, payee, String(amount), deployed.verifier.id, ...(fix ? [JSON.stringify(fix)] : [])];
+  // AGENTGRADE_VERIFIER=local: on a network without this project's verifier (the mainnet census), the fork installs it.
+  const args = [RPC_URL, account, String(rule), token, payee, String(amount), process.env.AGENTGRADE_VERIFIER || deployed.verifier.id, ...(fix ? [JSON.stringify(fix)] : [])];
   const { stdout } = await run(BIN, args, { maxBuffer: 1 << 20 });
   return JSON.parse(stdout) as ForkRun;
 }

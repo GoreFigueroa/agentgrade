@@ -69,8 +69,16 @@ pub enum StorageKey {
 /// Testnet's Friendbot account: on the fork only, the source of XLM for an account that holds too little to test.
 const FRIENDBOT: &str = "GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR";
 
-/// sha256("Test SDF Network ; September 2015"): this tool is testnet only.
+/// sha256("Test SDF Network ; September 2015"). AGENTGRADE_NETWORK_ID (hex) points the fork at another network's state
+/// for read-only work, such as the mainnet census: nothing is ever sent, so no network sees these signatures.
 const TESTNET_ID: &str = "cee0302d59844d32bdca915c8203dd44b33fbb7edc19051ea37abedf28ecd472";
+
+/// The Ed25519 verifier this project deployed on testnet, for `verifier = "local"`.
+const VERIFIER_WASM: &[u8] = include_bytes!("../../wasm/ed25519_verifier.wasm");
+
+fn network_id() -> [u8; 32] {
+    hex32(&std::env::var("AGENTGRADE_NETWORK_ID").unwrap_or_else(|_| TESTNET_ID.into()))
+}
 
 fn rpc(url: &str, method: &str, params: Json) -> Json {
     let body = json!({ "jsonrpc": "2.0", "id": 1, "method": method, "params": params }).to_string();
@@ -190,7 +198,7 @@ impl Fork {
             sub_invocations: Default::default(),
         };
         let preimage = HashIdPreimage::SorobanAuthorization(HashIdPreimageSorobanAuthorization {
-            network_id: Hash(hex32(TESTNET_ID)),
+            network_id: Hash(network_id()),
             nonce,
             signature_expiration_ledger: expiration,
             invocation: invocation.clone(),
@@ -344,7 +352,7 @@ fn swap(
     token: &str,
     amount: i128,
     fix: Option<&Json>,
-) -> Result<(u8, bool), std::string::String> {
+) -> Result<(u8, bool, std::string::String), std::string::String> {
     let e = Env::from_ledger_snapshot(SnapshotSourceInput {
         source: source.clone(),
         ledger_info: Some(info.clone()),
@@ -368,7 +376,13 @@ fn swap(
         );
     };
     let n = old.len().clamp(1, 15) as u8;
-    let added = signers(&e, verifier, n);
+    // "local": a network without this project's verifier (mainnet, read-only): the fork installs it from wasm/.
+    let verifier = if verifier == "local" {
+        e.register(VERIFIER_WASM, ()).to_string().to_string()
+    } else {
+        verifier.to_string()
+    };
+    let added = signers(&e, &verifier, n);
     e.mock_all_auths();
     let call = |f: &str, args: Vec<Val>| match e.try_invoke_contract::<Val, soroban_sdk::Error>(
         &account,
@@ -482,7 +496,7 @@ fn swap(
             .borrow_mut()
             .insert(k.to_xdr_base64(Limits::none()).unwrap(), v.clone());
     }
-    Ok((n, funded))
+    Ok((n, funded, verifier))
 }
 
 /// A call on the account with the owner's authorization mocked; `Err` says why the account refused.
@@ -600,7 +614,7 @@ fn main() {
             .parse::<u64>()
             .unwrap()
             + 5,
-        network_id: hex32(TESTNET_ID),
+        network_id: network_id(),
         base_reserve: 5_000_000,
         // Testnet's settings (stellar snapshot create, Dec 30, 2026).
         min_persistent_entry_ttl: 120_960,
@@ -617,7 +631,7 @@ fn main() {
             .filter(|f| f["keep_alive"] == true)
             .map(|_| (sequence, sequence + 90 * 17_280)),
     });
-    let (n, funded) = match swap(
+    let (n, funded, verifier) = match swap(
         &source,
         &info,
         account,
@@ -656,7 +670,7 @@ fn main() {
                 ))
                 .unwrap();
         }
-        let keys = signers(&e, verifier, n);
+        let keys = signers(&e, &verifier, n);
         Fork {
             account: Address::from_str(&e, account),
             token: Address::from_str(&e, token),

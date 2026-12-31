@@ -20,7 +20,7 @@ its agent key can really do. No keys.
   the owner signs. It never widens what the owner allowed; 430 of the 453 pass every drain and x402 check after it
   ([fix](docs/FIX.md)).
 
-**▶ [Watch the 90-second demo video](https://youtu.be/2Z-QgGpOwgA)** ·
+**▶ [Watch the 86-second demo video](https://youtu.be/qyDVgoRzIis)** ·
 **[Live results, re-run on testnet every day](https://gorefigueroa.github.io/agentgrade/)** ·
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)  
 112 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
@@ -107,7 +107,7 @@ rules and pays once ([what it prints](docs/HOW_IT_WORKS.md#try-it)).
 
 Or open it in a GitHub Codespace (`.devcontainer/` installs Node 22 and the pinned Rust toolchain) and run `npm run verify`.
 
-[![agentgrade demo video, opening frame: "4 in 10 agent-wallet rules we tested on Stellar let one key pay a stranger." agentgrade checks yours in one command, no keys needed. 453 of 1,062 token-scoped rules, seeded random sample, Stellar testnet, Dec 30, 2026. Click to watch the demo video.](video/stills/hero.jpg)](https://youtu.be/2Z-QgGpOwgA)
+[![agentgrade demo video: the live page grading an account, with "4 in 10 rules pay a stranger" (453 of 1,062 token-scoped rules, seeded random sample, Stellar testnet, Dec 30, 2026). Click to watch the demo video.](video/stills/hero.jpg)](https://youtu.be/qyDVgoRzIis)
 
 
 **Terms.** *Smart account*: a Stellar wallet that is a contract ([OpenZeppelin's](https://github.com/OpenZeppelin/stellar-contracts)).

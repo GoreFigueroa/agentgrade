@@ -1,0 +1,19 @@
+{
+  "name": "agentgrade",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "1.100.1",
+      "targets": "wasm32v1-none"
+    }
+  },
+  "postCreateCommand": "npm ci && rustup toolchain install 1.100.1 --profile minimal --target wasm32v1-none --component clippy,rustfmt",
+  "postAttachCommand": "echo 'Try: npm run verify   (or: npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL)'",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "README.md"
+      ]
+    }
+  }
+}

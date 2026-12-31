@@ -16,7 +16,8 @@
     "keep-alive": "node src/cli.ts keep-alive",
     "census": "node scripts/census-discover.ts && node scripts/census-grade.ts && node scripts/census-report.ts",
     "test": "node --test 'test/*.test.ts'",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "verify": "node scripts/verify.ts"
   },
   "dependencies": {
     "@noble/post-quantum": "0.8.1",

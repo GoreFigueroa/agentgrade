@@ -1,0 +1,48 @@
+/**
+ * npm run verify: everything a reviewer needs to trust the README, in one command, with a PASS/FAIL table at the end.
+ * Offline: the TypeScript tests, the typecheck and (when Rust is installed) the contract tests. Online, read-only: the
+ * keyless check of the demo account on testnet. A check that grades (exit 0 or 1) passes; exit 2 or 3 is not a grade.
+ */
+import { spawnSync } from 'node:child_process';
+import { dirname } from 'node:path';
+
+const DEMO = 'CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL';
+const root = new URL('..', import.meta.url).pathname;
+const which = (cmd: string, args: string[]) => spawnSync(cmd, args, { encoding: 'utf8' });
+
+// cargo on PATH, else the pinned toolchain through rustup (Homebrew's rustup has no ~/.cargo/bin proxies).
+let env = process.env;
+if (which('cargo', ['--version']).status !== 0) {
+  const r = which('rustup', ['which', '--toolchain', '1.100.1', 'cargo']);
+  if (r.status === 0) env = { ...process.env, PATH: `${dirname(r.stdout.trim())}:${process.env.PATH}` };
+}
+const hasCargo = spawnSync('cargo', ['--version'], { env }).status === 0;
+
+type Step = { name: string; cmd: string[]; ok: (code: number) => boolean; count?: (out: string) => string; skip?: string };
+const steps: Step[] = [
+  { name: 'TypeScript tests (offline)', cmd: ['npm', 'test', '--silent'], ok: (c) => c === 0, count: (o) => `${/ℹ pass (\d+)/.exec(o)?.[1] ?? '?'} passed, ${/ℹ fail (\d+)/.exec(o)?.[1] ?? '?'} failed` },
+  { name: 'Typecheck', cmd: ['npm', 'run', 'typecheck', '--silent'], ok: (c) => c === 0 },
+  { name: 'Contract tests (cargo test)', cmd: ['cargo', 'test', '--quiet'], ok: (c) => c === 0,
+    count: (o) => `${[...o.matchAll(/test result: ok\. (\d+) passed/g)].reduce((t, m) => t + Number(m[1]), 0)} passed`,
+    ...(hasCargo ? {} : { skip: 'Rust not installed (see How to run)' }) },
+  { name: 'Keyless check of the demo account (testnet, read-only)', cmd: ['node', 'src/cli.ts', 'check', DEMO], ok: (c) => c === 0 || c === 1,
+    count: (o) => `${(o.match(/^Rule \d+ \(/gm) ?? []).length} rules graded; ${/Saved: (\S+)/.exec(o)?.[1] ?? 'not saved'}` },
+];
+
+const rows: [string, string, string][] = [];
+for (const s of steps) {
+  if (s.skip) { rows.push([s.name, 'SKIP', s.skip]); continue; }
+  console.log(`\n▶ ${s.name}: ${s.cmd.join(' ')}`);
+  const r = spawnSync(s.cmd[0]!, s.cmd.slice(1), { cwd: root, env, encoding: 'utf8', maxBuffer: 64 << 20 });
+  const out = `${r.stdout ?? ''}${r.stderr ?? ''}`;
+  process.stdout.write(out.split('\n').slice(-6).join('\n'));
+  const pass = r.status !== null && s.ok(r.status);
+  const why = s.cmd[2] === 'check' && r.status === 1 ? ' (some of its rules fail checks, as the README shows)' : '';
+  rows.push([s.name, pass ? 'PASS' : 'FAIL', `${s.count ? s.count(out) : ''}${s.count ? '; ' : ''}exit ${r.status}${why}`]);
+}
+const w = Math.max(...rows.map((r) => r[0].length));
+console.log(`\n\n${'Step'.padEnd(w)}  Result  Detail\n${'-'.repeat(w)}  ------  ------`);
+for (const [n, res, d] of rows) console.log(`${n.padEnd(w)}  ${res.padEnd(6)}  ${d}`);
+const failed = rows.some((r) => r[1] === 'FAIL');
+console.log(`\n${failed ? 'FAIL' : 'PASS'}: ${rows.filter((r) => r[1] === 'PASS').length} passed, ${rows.filter((r) => r[1] === 'SKIP').length} skipped, ${rows.filter((r) => r[1] === 'FAIL').length} failed`);
+process.exitCode = failed ? 1 : 0;

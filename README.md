@@ -19,16 +19,20 @@ key can do: can it empty the wallet, and will its payments keep going through? I
 ```sh
 npm ci
 npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL   # reads a testnet wallet's agent rules; saves the output under .agentgrade/
+npm run verify                                                            # tests (70 TypeScript, 39 Rust if installed) + that check, PASS/FAIL table
 npm run demo                                                              # 3 min: a throwaway account, 5 rules, one real x402 payment
-npm test && cargo test                                                    # 69 TypeScript + 39 Rust tests (Rust: see How to run)
 ```
+
+![A terminal: npm run check on a testnet smart account, with no keys. It reads 6 rules and grades 5 of them: the rule with no policy fails ("the agent's key can approve, pay anyone and empty the account"), the payee-cap rule passes, and the rules with OpenZeppelin's spending_limit or recipient_guard fail because x402 refuses their events. Real output captured Dec 31, 2026 05:04 UTC; the 5-second wait for testnet is shortened.](docs/media/check-demo.gif)
+
+Or open it in a GitHub Codespace (`.devcontainer/` installs Node 22 and the pinned Rust toolchain) and run `npm run verify`.
 
 [![agentgrade demo video, opening frame: "4 in 10 agent-wallet rules we tested on Stellar let one key pay a stranger." agentgrade checks yours in one command, no keys needed. 453 of 1,062 token-scoped rules, seeded random sample, Stellar testnet, Dec 30, 2026. Click to watch the demo video.](video/stills/hero.jpg)](https://youtu.be/2Z-QgGpOwgA)
 
 **▶ [Watch the 90-second demo video](https://youtu.be/2Z-QgGpOwgA)** ·
 **[Live results, re-run on testnet every day](https://gorefigueroa.github.io/agentgrade/)** ·
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)  
-108 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+109 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 **Terms.** *Smart account*: a Stellar wallet that is a contract ([OpenZeppelin's](https://github.com/OpenZeppelin/stellar-contracts)).
 *Rule*: a setting on it that says which key may spend which token; a *policy* adds limits (a cap, a payee list).
@@ -56,6 +60,16 @@ agent's rule, signing as the agent (or, with no key, on a fork):
 
 It is for developers who give an AI agent a key on an [OpenZeppelin smart account](https://github.com/OpenZeppelin/stellar-contracts),
 and want one command in CI that fails before their agent does.
+
+```mermaid
+flowchart LR
+  A["Smart account (C…)"] --> B["Its rules,<br/>read from testnet"]
+  B --> C["Local fork of live state,<br/>throwaway keys swapped in"]
+  C --> D["8 checks: drain, expiry,<br/>rent clock, x402"]
+  D --> E{"Grade"}
+  E -- "a check fails" --> F["--fix: smallest safe rule,<br/>proved on the fork"]
+  F --> G["Unsigned XDR:<br/>the owner reviews and signs"]
+```
 
 **`npm run check -- <account>`** reads every rule of an account after its first (usually the owner's), with no keys: when
 it expires, how long payments stay rent-free, and its policies, recognised by their code. A run on Dec 30, 2026, on the
@@ -298,11 +312,12 @@ The first, three-rule run of Dec 25 and its evidence are in [`docs/results-2026-
 ## How to run
 
 Needs Node 22.18 or later (`nvm use` reads `.nvmrc`). No keys, accounts or environment variables.
-`npm test` runs the 69 TypeScript tests offline; `cargo test` the 39 contract tests. If `cargo` isn't found (Homebrew's
+`npm test` runs the 70 TypeScript tests offline; `cargo test` the 39 contract tests. If `cargo` isn't found (Homebrew's
 rustup), run `export PATH="$(dirname "$(rustup which --toolchain 1.100.1 cargo)"):$PATH"` first.
 
 | Command | What it does |
 |---|---|
+| `npm run verify` | the tests, the typecheck, `cargo test` if Rust is installed, and the keyless check; a PASS/FAIL table |
 | `npm run check -- <account C...> [--fork] [--payee <G...>]` | every rule of an account, no keys (about 10 s; `--fork` needs Rust) |
 | `npm run check -- <account C...> --payee <G...> --fix` | propose the smallest fix per failing rule, prove it on a fork, print unsigned XDR (never signs) |
 | `npm run demo [-- --usdc]` | a throwaway account, five rules, `keepAlive`, one real x402 payment (2–3 min) |

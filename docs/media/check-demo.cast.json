@@ -1,0 +1,150 @@
+[
+[
+5.36,
+"agentgrade check, 2026-12-31T05:04:19.167Z, Stellar testnet, read without the agents' keys"
+],
+[
+5.36,
+"account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee GDP4DTPEEK6PG4LQYWTC7JISUAOSFBXQRU4R7GLHD5RM7F3ANEWGHYDA (an address no rule names)"
+],
+[
+5.6,
+""
+],
+[
+5.6,
+"Rule 0: the account's first rule, usually the owner's; not graded (as in the census)"
+],
+[
+6.77,
+""
+],
+[
+6.77,
+"Rule 1 (token CDLZFC3S\u2026, 0 policies)"
+],
+[
+6.77,
+"  \u2714 Agent's rule expires                     in 26 days"
+],
+[
+6.77,
+"  \u2714 No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+],
+[
+6.77,
+"  \u2716 Policies on the rule                     no policy: the agent's key can approve, pay anyone and empty the account"
+],
+[
+6.77,
+"  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight"
+],
+[
+7.99,
+""
+],
+[
+7.99,
+"Rule 2 (token CDLZFC3S\u2026, 1 policy)"
+],
+[
+7.99,
+"  \u2714 Agent's rule expires                     in 26 days"
+],
+[
+7.99,
+"  \u2714 No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+],
+[
+7.99,
+"  \u2714 Policies on the rule                     payee-cap: emits no event; passed all eight checks live"
+],
+[
+7.99,
+"  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight"
+],
+[
+9.27,
+""
+],
+[
+9.27,
+"Rule 3 (token CDLZFC3S\u2026, 1 policy)"
+],
+[
+9.27,
+"  \u2714 Agent's rule expires                     in 26 days"
+],
+[
+9.27,
+"  \u2714 No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+],
+[
+9.27,
+"  \u2716 Policies on the rule                     OpenZeppelin's spending_limit: x402 refuses its event, and its fee is over the ceiling; it lets the agent pay anyone"
+],
+[
+9.27,
+"  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight"
+],
+[
+10.4,
+""
+],
+[
+10.4,
+"Rule 4 (token CDLZFC3S\u2026, 1 policy)"
+],
+[
+10.4,
+"  \u2714 Agent's rule expires                     in 26 days"
+],
+[
+10.4,
+"  \u2714 No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+],
+[
+10.4,
+"  \u2716 Policies on the rule                     OpenZeppelin's recipient_guard: x402 refuses its event; alone it doesn't cap the amount"
+],
+[
+10.4,
+"  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight"
+],
+[
+11.72,
+""
+],
+[
+11.72,
+"Rule 5 (token CDLZFC3S\u2026, 2 policies)"
+],
+[
+11.72,
+"  \u2714 Agent's rule expires                     in 26 days"
+],
+[
+11.72,
+"  \u2714 No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then"
+],
+[
+11.72,
+"  \u2716 Policies on the rule                     OpenZeppelin's spending_limit: x402 refuses its event, and its fee is over the ceiling; it lets the agent pay anyone; OpenZeppelin's recipient_guard: x402 refuses its event; alone it doesn't cap the amount"
+],
+[
+11.72,
+"  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight"
+],
+[
+11.72,
+""
+],
+[
+11.72,
+"Saved: .agentgrade/check-CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL-2026-12-31T050425.txt"
+],
+[
+11.74,
+"__exit__ 1"
+]
+]

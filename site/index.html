@@ -230,9 +230,10 @@
         <span class="live" id="live"><i></i><span id="live-text">Loading the latest testnet run</span></span>
         <h1>Your agent's Stellar wallet passes every check today. <span>Leave it idle for <em>about two months, and it can't pay.</em></span></h1>
         <div class="hero-foot">
-          <p class="lead">agentgrade signs as the agent on a live OpenZeppelin smart account: can its key drain the account, will the
-            unmodified x402 facilitator take its payments, and how many idle days are left before rent pushes the fee past x402's ceiling.</p>
-          <span style="display:flex;flex-direction:column;gap:10px;align-items:flex-end"><a class="pointer" href="https://youtu.be/2Z-QgGpOwgA"><b>Watch the demo</b> 97 seconds <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pointer" href="#ci"><b>npm run grade</b> fails your CI two weeks before <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+          <p class="lead">agentgrade grades the rule that lets an AI agent spend from an OpenZeppelin smart account, with or without the agent's
+            key: can its key drain the account, will the unmodified x402 facilitator take its payments, and how many idle days are left
+            before rent pushes the fee past x402's ceiling. On testnet, 453 of 1,062 sampled agent rules let one key pay an address no rule names.</p>
+          <span style="display:flex;flex-direction:column;gap:10px;align-items:flex-end"><a class="pointer" href="https://youtu.be/2Z-QgGpOwgA"><b>Watch the demo</b> 89 seconds <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pointer" href="#ci"><b>npm run grade</b> fails your CI two weeks before <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
         </div>
       </div>
       <div class="stage pad" aria-label="The latest run of npm run demo, replayed">
@@ -285,8 +286,8 @@
         <div><div class="eyebrow"><span>02</span>No key needed</div><h2 id="check-title">Check any agent's account, right here.</h2></div>
         <div class="claim"><p>Paste an OpenZeppelin smart account on testnet and the agent's rule. Your browser reads the chain directly: when the
           rule expires, the date its payments start paying rent, and its policies, recognised by their code. It's the same read as
-          <code>npm run grade -- --readonly</code>, which matched the full grade on 16 of 16 rules.</p>
-          <a class="more" href="https://github.com/GoreFigueroa/agentgrade#without-the-agents-key">How it reads without the key <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          <code>npm run grade -- --readonly</code>, which matched the full grade on 16 of 16 rules; <code>npm run check -- C…</code> runs it on every rule of an account.</p>
+          <a class="more" href="https://github.com/GoreFigueroa/agentgrade/blob/main/docs/USAGE.md#without-the-agents-key">How it reads without the key <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </div>
       <div class="figure">
         <figure class="win" style="margin:0">

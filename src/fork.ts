@@ -32,7 +32,7 @@ export async function runFork(account: string, rule: number, token: string, paye
 const X402_MAX_FEE = 50_000;
 /**
  * The fork's fee estimate ran 0.47-0.64 of the live simulation's resource fee on the 22 rules graded both ways
- * (README, "All eight checks without the key"), so a fork fee over the ceiling is over it live, and one under 1/2.2 of
+ * (docs/USAGE.md, "All eight checks without the key"), so a fork fee over the ceiling is over it live, and one under 1/2.2 of
  * it is under it.
  */
 const FORK_FEE_SHORTFALL = 2.2;

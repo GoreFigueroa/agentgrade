@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>agentgrade: live on Stellar testnet</title>
-<meta name="description" content="Your agent's Stellar wallet passes every check today. Leave it idle for about two months, and it can't pay. The latest live run on testnet.">
+<meta name="description" content="4 in 10 agent-wallet rules we tested on Stellar let one key pay a stranger. agentgrade checks yours in one command, no keys needed. The latest live run on testnet.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22#141622%22/%3E%3Cpath d=%22M16.00 4.50 A11.5 11.5 0 1 1 6.04 21.75%22 fill=%22none%22 stroke=%22#3BD37A%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M6.04 21.75 A11.5 11.5 0 0 1 4.84 18.78%22 fill=%22none%22 stroke=%22#f5b454%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cline x1=%2216%22 y1=%2216%22 x2=%226.78%22 y2=%2218.30%22 stroke=%22#f4f4f5%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%226.78%22 cy=%2218.30%22 r=%222.2%22 fill=%22#f87171%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%223.2%22 fill=%22#f4f4f5%22/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="agentgrade: your agent's Stellar wallet can't pay after about two months idle">
+<meta property="og:title" content="agentgrade: 4 in 10 agent-wallet rules we tested on Stellar let one key pay a stranger">
 <meta property="og:description" content="A preflight for agent wallets on Stellar: can the key drain the account, will x402 take its payments, and when does rent stop it. Re-run on testnet every day.">
 <meta property="og:url" content="https://gorefigueroa.github.io/agentgrade/">
 <meta property="og:image" content="https://gorefigueroa.github.io/agentgrade/og.jpg">
@@ -62,6 +62,9 @@
   h1 span { display: block; color: var(--dim); }
   h1 em { font-style: normal; color: var(--bad); }
   .hero-foot { margin-top: 32px; display: flex; gap: 20px 40px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+  .hero-note { margin: 14px 0 0; font: 400 12.5px/1.5 var(--mono); color: var(--dim); } .hero-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .hero-cmd { margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; color: var(--soft); }
+  .hero-cmd code { font: 500 14px var(--mono); color: var(--ink); padding: 8px 12px; border: 1px solid var(--line2); border-radius: 8px; background: rgba(16, 17, 19, .6); }
   .lead { max-width: 52ch; font-size: 17px; color: var(--soft); text-wrap: pretty; }
   .pointer { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); }
   .pointer b { font-weight: 500; color: var(--ink); }
@@ -228,12 +231,14 @@
     <div class="rails">
       <div class="hero-in pad">
         <span class="live" id="live"><i></i><span id="live-text">Loading the latest testnet run</span></span>
-        <h1>Your agent's Stellar wallet passes every check today. <span>Leave it idle for <em>about two months, and it can't pay.</em></span></h1>
+        <h1><em>4 in 10</em> agent-wallet rules we tested on Stellar let one key pay a stranger. <span>agentgrade checks yours in one command. No keys needed.</span></h1>
+        <p class="hero-note"><a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/STATE_OF_AGENT_WALLETS.md">453 of 1,062 token-scoped rules</a> · seeded random sample · Stellar testnet, Dec 30, 2026</p>
         <div class="hero-foot">
-          <p class="lead">agentgrade grades the rule that lets an AI agent spend from an OpenZeppelin smart account, with or without the agent's
+          <div><p class="lead">agentgrade grades the rule that lets an AI agent spend from an OpenZeppelin smart account, with or without the agent's
             key: can its key drain the account, will the unmodified x402 facilitator take its payments, and how many idle days are left
-            before rent pushes the fee past x402's ceiling. On testnet, 453 of 1,062 sampled agent rules let one key pay an address no rule names.</p>
-          <span style="display:flex;flex-direction:column;gap:10px;align-items:flex-end"><a class="pointer" href="https://youtu.be/2Z-QgGpOwgA"><b>Watch the demo</b> 89 seconds <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pointer" href="#ci"><b>npm run grade</b> fails your CI two weeks before <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+            before rent pushes the fee past x402's ceiling.</p>
+          <p class="hero-cmd"><code>npm run check -- C…</code><span>every rule of an account · about 10 s · no keys</span></p></div>
+          <span style="display:flex;flex-direction:column;gap:10px;align-items:flex-end"><a class="pointer" href="https://youtu.be/2Z-QgGpOwgA"><b>Watch the demo</b> 89 seconds <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="pointer" href="#ci"><b>In CI</b> fails two weeks before rent <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
         </div>
       </div>
       <div class="stage pad" aria-label="The latest run of npm run demo, replayed">
@@ -247,8 +252,9 @@
 
   <div class="rails">
     <section class="statement pad">
-      <p><b>An agent's payment is a contract call that pays rent.</b> Paid ahead, it is cheap. Left idle for two months, the same call costs
-        more than x402 will accept, and nothing in the agent's code has changed.</p>
+      <p><b>Your agent's Stellar wallet passes every check today. Leave it idle for about two months, and it can't pay.</b> An agent's payment
+        is a contract call that pays rent: x402 refuses it from idle day 64 at Dec 25's rent price, day 63 at Dec 30's.</p>
+      <p class="hero-note"><a href="https://github.com/GoreFigueroa/agentgrade#the-clock">Days 0 and 60 measured on testnet; day 61 on modelled from live fee settings</a></p>
     </section>
 
     <section class="chap" id="graded" aria-labelledby="graded-title">
@@ -393,7 +399,7 @@
           <ol class="steps">
             <li><b>46,483 accounts (47.7%) are archived</b><span>Their next transaction must restore them first. <a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/census.json">census.json</a></span></li>
             <li><b>24,341 extra rules: 78.3% never expire</b><span>18.7% have no policy; 4,062 have neither. <a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/census-rules.csv">One row per rule</a></span></li>
-            <li><b>One key on a token rule: pays anyone on 41.3%</b><span>And sends the whole balance on 11.6% of 1,062 sampled rules (95% CIs 39.7–45.7% and 9.8–13.6%). <a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/census.json">Every fork run</a></span></li>
+            <li><b>One key on a token rule: pays anyone on 42.7%</b><span>And sends the whole balance on 11.6% of 1,062 sampled rules (95% CIs 39.7–45.7% and 9.8–13.6%). <a href="https://github.com/GoreFigueroa/agentgrade/blob/main/report/census.json">Every fork run</a></span></li>
             <li><b>388 of the 453 that paid emit a policy event</b><span>x402's facilitator refuses those payments at any fee.</span></li>
             <li><b>94.6% of rules: the next payment pays rent or restores</b><span>Testnet, Dec 30, 2026. Reproduce: <code>npm run census</code></span></li>
           </ol>

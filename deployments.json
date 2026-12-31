@@ -13,8 +13,8 @@
     },
     "payeeCap": {
       "wasm": "payee_cap.wasm",
-      "hash": "f7181de28a26dcff70fc82fcdb03cb8238a2e0d5e6fdb01de0b2ecef4b1f25ee",
-      "id": "CCB76BGP2HLAIGJQFKRGQ3FKQFFHAOMY4YAEWXWRIQHR6LNY3IDKAQZY"
+      "hash": "883e4ea8562d79a2009c48107b1f4bbed86ccacd20933c65697eae3689e2a73b",
+      "id": "CDDOVDMWJ2VFJGLEJPMXGNDGWKKJ36ZAZNEBLBKJGAY2EECCFIOOFXM4"
     },
     "ozSpendingLimit": {
       "wasm": "oz_spending_limit.wasm",
@@ -36,5 +36,12 @@
     "sac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
     "code": "USDC",
     "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+  },
+  "retired": {
+    "payeeCap": {
+      "hash": "f7181de28a26dcff70fc82fcdb03cb8238a2e0d5e6fdb01de0b2ecef4b1f25ee",
+      "id": "CCB76BGP2HLAIGJQFKRGQ3FKQFFHAOMY4YAEWXWRIQHR6LNY3IDKAQZY",
+      "note": "payee-cap before signers_required (git history), used by the Dec 25-30 runs in docs/; still graded as payee-cap"
+    }
   }
 }

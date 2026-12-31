@@ -1,7 +1,7 @@
-# Voiceover (v8, English; ElevenLabs voice Eric, model eleven_v4: vo/generate.py)
+# Voiceover (v9, English; ElevenLabs voice Eric, model eleven_v4: vo/generate.py)
 
 Pronunciation: "x402" as "x four-oh-two"; "agentgrade" as "agent grade"; "ML-DSA-44" as "M L D S A forty-four". `vo/transcribe.py`
-reads every line back with speech-to-text (all 7 verbatim, Dec 30; v8 recorded only fix, and dropped rent); `vo/captions.py` writes `agentgrade-demo-v8.en.srt`.
+reads every line back with speech-to-text (all 7 verbatim, Dec 30; v9 re-recorded only fix, for its new number; v8 dropped rent); `vo/captions.py` writes `agentgrade-demo-v9.en.srt`.
 Numbers spoken rounded ("ninety-seven thousand") are shown exact on screen (97,369).
 
 | Scene | Line |
@@ -11,5 +11,5 @@ Numbers spoken rounded ("ninety-seven thousand") are shown exact on screen (97,3
 | fork | Give it any account. It forks live testnet on your machine, swaps the signers for throwaway keys, and runs all eight checks. This rule fails three. On our own accounts, the fork matched the signed grade on all one hundred seventy-six checks. |
 | census | Then we ran it across testnet. We found ninety-seven thousand OpenZeppelin smart accounts, and graded a random sample of over a thousand token rules. Four in ten let one key pay an address no rule names. More than one in ten let it send everything. And most of those would still be refused by x four-oh-two. |
 | pq | It grades post-quantum agents too. An M L D S A forty-four key passes all eight. The fee rises forty-seven percent, and stays under x four-oh-two's ceiling. |
-| fix | And it proposes the fix, proven on the fork. Four hundred sixteen of four hundred fifty-three pass after it. |
+| fix | And it proposes the fix, proven on the fork. Four hundred thirty of four hundred fifty-three pass after it. |
 | close | Safe and payable aren't the same test. Grade yours. No keys needed. |

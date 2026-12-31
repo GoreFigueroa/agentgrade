@@ -48,6 +48,9 @@ pub struct CapParams {
     pub per_payment: i128,
     pub per_window: i128,
     pub window_ledgers: u32,
+    /// How many of the rule's signers must sign a payment: 0, or more than the rule has, means all of them. A rule
+    /// that lets any one of its keys pay (1 of 2, say) keeps that; payee-cap then only narrows where and how much.
+    pub signers_required: u32,
 }
 
 /// Fixed size (always `SLOTS` totals): overwritten on each payment, so it never owes rent for growth.
@@ -111,17 +114,20 @@ impl Policy for PayeeCap {
     ) {
         smart_account.require_auth();
 
-        // OpenZeppelin leaves signer validation to the policy when a rule has one.
-        if authenticated_signers.is_empty()
-            || authenticated_signers.len() != context_rule.signers.len()
-        {
-            panic_with_error!(e, CapError::MissingSignature)
-        }
-
         let store = e.storage().persistent();
         let params: CapParams = store
             .get(&Key::Params(smart_account.clone(), context_rule.id))
             .unwrap_or_else(|| panic_with_error!(e, CapError::NotInstalled));
+
+        // OpenZeppelin leaves signer validation to the policy when a rule has one.
+        let all = context_rule.signers.len();
+        let required = match params.signers_required {
+            0 => all,
+            n => n.min(all),
+        };
+        if authenticated_signers.is_empty() || authenticated_signers.len() < required {
+            panic_with_error!(e, CapError::MissingSignature)
+        }
         let (payee, amount) = parse_transfer(e, context, &context_rule, &smart_account)
             .unwrap_or_else(|| panic_with_error!(e, CapError::NotATransfer));
 

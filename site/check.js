@@ -7,6 +7,9 @@ export const KNOWN = {
     note: 'x402 refuses its event, and its fee is over the ceiling; it lets the agent pay anyone' },
   'fd7628b3a5cf001facb8c7de1b7c3fa9fc82e9bdeedfb7e36edae717bad90f0d': { name: "OpenZeppelin's recipient_guard", x402: false,
     note: "x402 refuses its event; alone it doesn't cap the amount" },
+  '883e4ea8562d79a2009c48107b1f4bbed86ccacd20933c65697eae3689e2a73b': { name: 'payee-cap', x402: true,
+    note: 'emits no event; passed all eight checks live' },
+  // the same policy before signers_required (deployments.json "retired")
   'f7181de28a26dcff70fc82fcdb03cb8238a2e0d5e6fdb01de0b2ecef4b1f25ee': { name: 'payee-cap', x402: true,
     note: 'emits no event; passed all eight checks live' },
 };

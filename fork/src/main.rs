@@ -56,6 +56,7 @@ pub struct CapParams {
     pub per_payment: i128,
     pub per_window: i128,
     pub window_ledgers: u32,
+    pub signers_required: u32,
 }
 
 /// The two OpenZeppelin storage keys a signer swap creates (v0.8's SmartAccountStorageKey, same encoding).
@@ -264,7 +265,14 @@ impl Fork {
             })
             .collect();
         match result {
-            Ok(Ok(_)) => json!({ "ok": true, "fee": fee(e), "events": events }),
+            Ok(Ok(_)) => {
+                let f = fees(e);
+                // Where the fee goes, in stroops at testnet's settings.
+                let parts = json!({ "instructions": f.instructions, "readEntries": f.disk_read_entries, "writeEntries": f.write_entries,
+                    "readBytes": f.disk_read_bytes, "writeBytes": f.write_bytes, "events": f.contract_events,
+                    "persistentRent": f.persistent_entry_rent, "temporaryRent": f.temporary_entry_rent });
+                json!({ "ok": true, "fee": f.total, "parts": parts, "events": events })
+            }
             _ => json!({ "ok": false, "error": errors(e) }),
         }
     }
@@ -298,7 +306,7 @@ fn errors(e: &Env) -> std::string::String {
 
 /// The last call's resource fee, priced with testnet's fee settings (`stellar network settings`, Dec 2026) and the
 /// protocol's minimum rent, 1,000 stroops per KB, which testnet charged. It leaves out the transaction-size fee.
-fn fee(e: &Env) -> i64 {
+fn fees(e: &Env) -> soroban_env_host::FeeEstimate {
     let live = soroban_env_host::fees::FeeConfiguration {
         fee_per_instruction_increment: 3,
         fee_per_disk_read_entry: 781,
@@ -312,7 +320,6 @@ fn fee(e: &Env) -> i64 {
     e.cost_estimate()
         .resources()
         .estimate_fees(&live, 1_000, 1_215, 2_430)
-        .total
 }
 
 fn hex32(s: &str) -> [u8; 32] {
@@ -526,6 +533,7 @@ fn apply_fix(
             window_ledgers: add["window_ledgers"]
                 .as_u64()
                 .ok_or("fix: window_ledgers")? as u32,
+            signers_required: add["signers_required"].as_u64().unwrap_or(0) as u32,
         };
         let policy = Address::from_str(e, add["policy"].as_str().ok_or("fix: policy")?);
         let param: Val = params.into_val(e);

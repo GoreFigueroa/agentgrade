@@ -51,7 +51,8 @@ npm run check -- <account C...> --payee <the agent's payee> --fix [--source <G..
 - **What it does:** grades each rule on a fork, and for a rule that fails, proposes the smallest change
   ([`src/fix.ts`](../src/fix.ts)): remove each policy whose payment event x402 refuses (or stock code x402 refuses),
   add `payee-cap` allowing only `--payee` (at most 1,000,000 units per payment, 4,000,000 per day), and give a rule
-  with no expiry one 30 days ahead.
+  with no expiry one 30 days ahead. payee-cap checks the rule's signers itself: on a multi-signer rule one key could
+  already pay through, it requires 1 of them (`signers_required`), so the agent keeps signing alone; otherwise all.
 - **The proof:** it applies that change on a fresh fork, with the owner's authorization mocked
   ([`fork/src/main.rs`](../fork/src/main.rs), `apply_fix`), and grades the rule again: the payment to `--payee` still
   goes through and the drain and x402 checks run. The fork prices that payment as after `keep-alive` (every live entry

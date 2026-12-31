@@ -73,7 +73,7 @@ async function demo(args: string[]) {
   const rule = { token, agent, verifier, validDays: 30 };
   const bare = await addAgentRule(ownerSigner, payer, { ...rule, name: 'no policy', policies: [] });
   const capped = await addAgentRule(ownerSigner, payer, { ...rule, name: 'payee-cap', policies: [[deployed.payeeCap, struct({
-    payees: vec([addr(payee.publicKey())]), per_payment: i128(UNIT / 2n), per_window: i128(2n * UNIT), window_ledgers: u32(DAY),
+    payees: vec([addr(payee.publicKey())]), per_payment: i128(UNIT / 2n), per_window: i128(2n * UNIT), window_ledgers: u32(DAY), signers_required: u32(0),
   })]] });
   const limit = struct({ spending_limit: i128(2n * UNIT), period_ledgers: u32(DAY) });
   const allow = struct({ recipients: vec([addr(payee.publicKey())]) });
@@ -167,7 +167,7 @@ async function pqDemo() {
     contract: XLM_SAC, function: 'transfer', args: [addr(payer.publicKey()), addr(account), i128(10n * UNIT)],
   }));
   const ownerSigner: RuleSigner = { account, rule: 0, verifier: deployed.verifier, key: owner };
-  const cap = struct({ payees: vec([addr(payee.publicKey())]), per_payment: i128(UNIT / 2n), per_window: i128(2n * UNIT), window_ledgers: u32(DAY) });
+  const cap = struct({ payees: vec([addr(payee.publicKey())]), per_payment: i128(UNIT / 2n), per_window: i128(2n * UNIT), window_ledgers: u32(DAY), signers_required: u32(0) });
   const agents = [
     { title: 'Ed25519 agent, payee-cap', key: edAgent, verifier: deployed.verifier },
     { title: 'ML-DSA-44 agent (post-quantum), payee-cap', key: pqAgent, verifier: deployed.mlDsaVerifier },

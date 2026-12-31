@@ -10,7 +10,7 @@ export interface FixSpec {
   /** Policies to remove from the rule: each emitted an event x402 refuses, or is stock code x402 refuses. */
   remove: string[];
   /** payee-cap to add: only the intended payee, a per-payment and a per-day cap. */
-  add: { policy: string; payees: string[]; per_payment: string; per_window: string; window_ledgers: number }[];
+  add: { policy: string; payees: string[]; per_payment: string; per_window: string; window_ledgers: number; signers_required: number }[];
   /** Give a rule with no expiry (or an expired one) one this many ledgers ahead. */
   valid_for: number | null;
   /** On the fork only: price the attempts as after keep-alive (not an owner call; keep-alive needs no authorization). */
@@ -45,13 +45,16 @@ export function proposeFix(i: FixInput): { spec: FixSpec | null; diff: string[] 
   const hasCap = i.policies.some((p) => p.known?.x402 && !remove.includes(p.address));
   const open = [r.stranger, r.approve, r.drain].some((a) => a?.ok);
   const add = !hasCap && (open || remove.length > 0)
-    ? [{ policy: i.payeeCap, payees: [i.payee], per_payment: String(i.amount), per_window: String(4n * i.amount), window_ledgers: DAY }]
+    // payee-cap checks the rule's signers itself: a multi-signer rule one key could already pay through keeps that (1),
+    // anything else needs all of them (0).
+    ? [{ policy: i.payeeCap, payees: [i.payee], per_payment: String(i.amount), per_window: String(4n * i.amount), window_ledgers: DAY,
+      signers_required: (r.signers ?? 1) > 1 && r.payment?.ok ? 1 : 0 }]
     : [];
   const valid_for = i.expiresInDays === null || i.expiresInDays < 0 ? 30 * DAY : null;
   if (!remove.length && !add.length && valid_for === null) return { spec: null, diff: [] };
   const diff = [
     ...remove.map((p) => `- policy ${p.slice(0, 8)}…${named(p) ? ` (${named(p)})` : ''}: ${emitters.find((e) => e.contract === p)?.topic ? `emits ${emitters.find((e) => e.contract === p)!.topic}, which x402 refuses` : 'x402 refuses its payments'}`),
-    ...add.map((a) => `+ policy payee-cap ${a.policy.slice(0, 8)}…: pays only ${a.payees[0]!.slice(0, 8)}…, at most ${a.per_payment} units per payment and ${a.per_window} per day`),
+    ...add.map((a) => `+ policy payee-cap ${a.policy.slice(0, 8)}…: pays only ${a.payees[0]!.slice(0, 8)}…, at most ${a.per_payment} units per payment and ${a.per_window} per day${a.signers_required ? `, ${a.signers_required} of the rule's ${r.signers} signers` : ''}`),
     ...(valid_for ? [`~ valid_until: ${i.expiresInDays === null ? 'never' : 'expired'} → 30 days from now`] : []),
   ];
   return { spec: { remove, add, valid_for }, diff };
@@ -68,7 +71,7 @@ export function fixOperations(account: string, rule: number, spec: FixSpec, poli
   return [
     ...spec.remove.map((p) => call('remove_policy', [u32(rule), u32(policyIds.get(p)!)])),
     ...spec.add.map((a) => call('add_policy', [u32(rule), addr(a.policy), struct({
-      payees: vec(a.payees.map(addr)), per_payment: i128(BigInt(a.per_payment)), per_window: i128(BigInt(a.per_window)), window_ledgers: u32(a.window_ledgers),
+      payees: vec(a.payees.map(addr)), per_payment: i128(BigInt(a.per_payment)), per_window: i128(BigInt(a.per_window)), window_ledgers: u32(a.window_ledgers), signers_required: u32(a.signers_required),
     })])),
     ...(spec.valid_for ? [call('update_context_rule_valid_until', [u32(rule), u32(ledger + spec.valid_for)])] : []),
   ].map((op) => op.toXDR('base64'));

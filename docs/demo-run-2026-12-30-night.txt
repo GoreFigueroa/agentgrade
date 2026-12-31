@@ -1,0 +1,141 @@
+# npm run demo, local run, Dec 30, 2026 ~22:30 CST (Dec 31 04:30 UTC), Node v24.22.2, testnet, payee-cap with signers_required (deployments.json); the README's results table comes from this run
+
+> agentgrade@0.1.0 demo
+> node src/cli.ts demo --report ./out/demo-v2.json
+
+Creating a throwaway smart account on testnet, paying in XLM...
+  account https://stellar.expert/explorer/testnet/contract/CDSNK6X7J7FPRO76AVHGOLWFCUFLAPLIETMS67RMPDF7WHYTXULO7Z2Z
+
+New account: Token rule without a policy
+  ✔ Agent can pay its payee                  resource fee 453975 stroops
+  ✖ Agent cannot approve a spender           the account authorized it
+  ✖ Agent cannot pay a stranger              the account authorized it
+  ✖ Agent cannot send the whole balance      the account authorized it
+  ✔ Agent's rule expires                     in 29 days
+  ✖ No rent top-ups while idle               payments pay rent now; run keep-alive
+  ✔ x402 accepts the payment at any fee      only a transfer event
+  ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 454075 stroops exceeds ceiling 50000 stroops
+
+New account: The same rule with OpenZeppelin's stock spending_limit (stellar-accounts 0.8.0)
+  ✔ Agent can pay its payee                  resource fee 916479 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✖ Agent cannot pay a stranger              the account authorized it
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✖ No rent top-ups while idle               payments pay rent now; run keep-alive
+  ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+  ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 916579 stroops exceeds ceiling 50000 stroops
+
+New account: The same rule with OpenZeppelin's recipient_guard (stellar-contracts v0.9.0-rc.1)
+  ✔ Agent can pay its payee                  resource fee 749681 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✖ Agent cannot send the whole balance      the account authorized it
+  ✔ Agent's rule expires                     in 29 days
+  ✖ No rent top-ups while idle               payments pay rent now; run keep-alive
+  ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+  ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 749782 stroops exceeds ceiling 50000 stroops
+
+New account: The same rule with OpenZeppelin's recipient_guard and spending_limit together
+  ✔ Agent can pay its payee                  resource fee 1203372 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✖ No rent top-ups while idle               payments pay rent now; run keep-alive
+  ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+  ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 1203472 stroops exceeds ceiling 50000 stroops
+
+New account: The same rule with the payee-cap policy
+  ✔ Agent can pay its payee                  resource fee 602000 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✖ No rent top-ups while idle               payments pay rent now; run keep-alive
+  ✔ x402 accepts the payment at any fee      only a transfer event
+  ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 602100 stroops exceeds ceiling 50000 stroops
+
+keepAlive extended 7 entries: https://stellar.expert/explorer/testnet/tx/8e789a021b47e8125729b613658e7aa424881f768a08e7835d6b3b21587a0db9
+
+keepAlive extended 5 entries: https://stellar.expert/explorer/testnet/tx/f2830852dfdbe270ab566a8c5f348b877f572b66fbe9c1221b6d7dd2a3d26a9e
+
+keepAlive extended 11 entries: https://stellar.expert/explorer/testnet/tx/10685393e6685b7fd58eb56261f21b3da61fd6f35891db598547d45551385cb4
+
+keepAlive extended 6 entries: https://stellar.expert/explorer/testnet/tx/0a9456a95de66b7d02640d5c5aefb111966df5f960d9c55867accf766cf1eceb
+
+keepAlive extended 12 entries: https://stellar.expert/explorer/testnet/tx/cb09268ebc57cbc8a492581051eec690a43ff0a6b5edfe4d0c95d16208f4556d
+
+After keepAlive: Token rule without a policy
+  ✔ Agent can pay its payee                  resource fee 16090 stroops
+  ✖ Agent cannot approve a spender           the account authorized it
+  ✖ Agent cannot pay a stranger              the account authorized it
+  ✖ Agent cannot send the whole balance      the account authorized it
+  ✔ Agent's rule expires                     in 29 days
+  ✔ No rent top-ups while idle               until Mar 1, 2027 (60 days); run keep-alive before then
+  ✔ x402 accepts the payment at any fee      only a transfer event
+  ✔ x402 accepts it at the default fee cap   50,000 stroops
+
+After keepAlive: The same rule with OpenZeppelin's stock spending_limit (stellar-accounts 0.8.0)
+  ✔ Agent can pay its payee                  resource fee 249881 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✖ Agent cannot pay a stranger              the account authorized it
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✔ No rent top-ups while idle               until Mar 1, 2027 (60 days); run keep-alive before then
+  ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+  ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 249981 stroops exceeds ceiling 50000 stroops
+
+After keepAlive: The same rule with OpenZeppelin's recipient_guard (stellar-contracts v0.9.0-rc.1)
+  ✔ Agent can pay its payee                  resource fee 17919 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✖ Agent cannot send the whole balance      the account authorized it
+  ✔ Agent's rule expires                     in 29 days
+  ✔ No rent top-ups while idle               until Mar 1, 2027 (60 days); run keep-alive before then
+  ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+  ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_event_not_transfer
+
+After keepAlive: The same rule with OpenZeppelin's recipient_guard and spending_limit together
+  ✔ Agent can pay its payee                  resource fee 251714 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✔ No rent top-ups while idle               until Mar 1, 2027 (60 days); run keep-alive before then
+  ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
+  ✖ x402 accepts it at the default fee cap   invalid_exact_stellar_payload_fee_exceeds_maximum: simulation-derived fee 251814 stroops exceeds ceiling 50000 stroops
+
+After keepAlive: The same rule with the payee-cap policy
+  ✔ Agent can pay its payee                  resource fee 18643 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✔ No rent top-ups while idle               until Mar 1, 2027 (60 days); run keep-alive before then
+  ✔ x402 accepts the payment at any fee      only a transfer event
+  ✔ x402 accepts it at the default fee cap   50,000 stroops
+
+Paid 0.1 XLM through x402: https://stellar.expert/explorer/testnet/tx/3b186b0fff4ad6a3f2ae54fcd1a62cf2e9368d66a433fef595bd22576d816e7a
+
+payee-cap on the next payment
+  ✔ Agent can pay its payee                  resource fee 18643 stroops
+  ✔ Agent cannot approve a spender           HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot pay a stranger              HostError: Error(Auth, InvalidAction)
+  ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
+  ✔ Agent's rule expires                     in 29 days
+  ✔ No rent top-ups while idle               until Mar 1, 2027 (60 days); run keep-alive before then
+  ✔ x402 accepts the payment at any fee      only a transfer event
+  ✔ x402 accepts it at the default fee cap   50,000 stroops
+
+Wrote the run to ./out/demo-v2.json
+
+The clock is running. These payments are rent-free for 60 idle days. From day 61 every payment pays rent again,
+and after about two months idle (day 62–65, depending on testnet's rent price) the fee passes x402's ceiling (contracts/agent-account/src/test.rs).
+
+Grade a rule again by address (1 no policy, 3 OZ spending_limit, 4 OZ recipient_guard, 5 both, 2 payee-cap); add
+--min-runway 14 to fail two weeks before rent starts:
+  AGENT_SECRET=$(cat .agentgrade/agent-CDSNK6X7J7FPRO76AVHGOLWFCUFLAPLIETMS67RMPDF7WHYTXULO7Z2Z.secret) npm run grade -- CDSNK6X7J7FPRO76AVHGOLWFCUFLAPLIETMS67RMPDF7WHYTXULO7Z2Z --rule 2 --payee GC5UR7HH3PVXG3WMFOKTRNNE4L2ZSANVBCPBUPTNXRLMMOU3M5MLXF3L
+Reset the clock (anyone can pay for this; the key only signs a simulation):
+  AGENT_SECRET=$(cat .agentgrade/agent-CDSNK6X7J7FPRO76AVHGOLWFCUFLAPLIETMS67RMPDF7WHYTXULO7Z2Z.secret) npm run keep-alive -- CDSNK6X7J7FPRO76AVHGOLWFCUFLAPLIETMS67RMPDF7WHYTXULO7Z2Z --rule 2 --payee GC5UR7HH3PVXG3WMFOKTRNNE4L2ZSANVBCPBUPTNXRLMMOU3M5MLXF3L
+exit=0

@@ -1,4 +1,4 @@
-"""Assert that the video (v8) shows only what the real runs, the census and the README say. Run: python3 -I verify_text.py
+"""Assert that the video (v9) shows only what the real runs, the census and the README say. Run: python3 -I verify_text.py
 Every number, hash and address in the visible text of each scene must appear in a source; the terminal rows must be
 real log lines; the chart's bars must be the census's own fractions; every headline count must also be what the README
 says today. v8 (Dec 30): + the fix scene (docs/fix-run-2026-12-30.txt, report/census-fix.json), - the rent scene."""
@@ -103,4 +103,4 @@ for n in SCENES:
         num = num.rstrip(".,")
         if num in ALLOW: continue
         assert num in CORPUS or num.replace(",", "") in FLAT, (n, num)
-print("ok: v8 on-screen numbers, rows and codes match census.json, census-fix.json, the --fork and --fix runs, the parity log, the PQ run and the README")
+print("ok: v9 on-screen numbers, rows and codes match census.json, census-fix.json, the --fork and --fix runs, the parity log, the PQ run and the README")

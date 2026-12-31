@@ -1,4 +1,4 @@
-agentgrade check, 2026-12-31T03:30:14.881Z, Stellar testnet, on a fork with throwaway keys
+agentgrade check, 2026-12-31T04:07:29.104Z, Stellar testnet, on a fork with throwaway keys
 account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee GAIH3ULLFQ4DGSECF2AR555KZ4KNDGEKN4AFI4SU2M7B43MGK3QJZNSR
 
 Rule 0: the account's first rule, usually the owner's; not graded (as in the census)
@@ -14,10 +14,10 @@ Rule 1 (token CDLZFC3S…, 0 policies), as it is
   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
 
   Proposed fix (the owner reviews and signs it; agentgrade never signs or submits):
-    + policy payee-cap CCB76BGP…: pays only GAIH3ULL…, at most 1000000 units per payment and 4000000 per day
+    + policy payee-cap CDDOVDMW…: pays only GAIH3ULL…, at most 1000000 units per payment and 4000000 per day
 
 Rule 1 (token CDLZFC3S…, 0 policies), after the fix, on a fork
-  ✔ Agent can pay its payee                  fork estimate 11857 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
+  ✔ Agent can pay its payee                  fork estimate 11858 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #5)
   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #6)
   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #7)
@@ -27,7 +27,7 @@ Rule 1 (token CDLZFC3S…, 0 policies), after the fix, on a fork
   ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
 
   The owner's calls, unsigned InvokeHostFunction operations (--source G… wraps them in unsigned transactions):
-    AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAACmFkZF9wb2xpY3kAAAAAAAMAAAADAAAAAQAAABIAAAABg/8Ez9HWBBkwKqJobKqBSnA5mOYAS17RRA8fLbjaBqAAAAARAAAAAQAAAAQAAAAPAAAABnBheWVlcwAAAAAAEAAAAAEAAAABAAAAEgAAAAAAAAAAEH3Rayw4M0iCLoEe96rPFNGYim8AVHJU0z4ebYZW4JwAAAAPAAAAC3Blcl9wYXltZW50AAAAAAoAAAAAAAAAAAAAAAAAD0JAAAAADwAAAApwZXJfd2luZG93AAAAAAAKAAAAAAAAAAAAAAAAAD0JAAAAAA8AAAAOd2luZG93X2xlZGdlcnMAAAAAAAMAAEOAAAAAAA==
+    AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAACmFkZF9wb2xpY3kAAAAAAAMAAAADAAAAAQAAABIAAAABxuqNlk6qVJlkS9lzNGaylJ37IMtIFYVJMDGiEEIqHOIAAAARAAAAAQAAAAUAAAAPAAAABnBheWVlcwAAAAAAEAAAAAEAAAABAAAAEgAAAAAAAAAAEH3Rayw4M0iCLoEe96rPFNGYim8AVHJU0z4ebYZW4JwAAAAPAAAAC3Blcl9wYXltZW50AAAAAAoAAAAAAAAAAAAAAAAAD0JAAAAADwAAAApwZXJfd2luZG93AAAAAAAKAAAAAAAAAAAAAAAAAD0JAAAAAA8AAAAQc2lnbmVyc19yZXF1aXJlZAAAAAMAAAAAAAAADwAAAA53aW5kb3dfbGVkZ2VycwAAAAAAAwAAQ4AAAAAA
   Saved: .agentgrade/fix-CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL-rule1.json
 
 Rule 2 (token CDLZFC3S…, 1 policies), as it is
@@ -42,7 +42,7 @@ Rule 2 (token CDLZFC3S…, 1 policies), as it is
   No fix proposed: this rule refuses the payment to --payee and has no policy to replace; if the agent should pay it, add it to the rule's payee list.
 
 Rule 3 (token CDLZFC3S…, 1 policies), as it is
-  ✔ Agent can pay its payee                  fork estimate 111141 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
+  ✔ Agent can pay its payee                  fork estimate 111112 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3223)
   ✖ Agent cannot pay a stranger              the account authorized it
   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #3221)
@@ -53,10 +53,10 @@ Rule 3 (token CDLZFC3S…, 1 policies), as it is
 
   Proposed fix (the owner reviews and signs it; agentgrade never signs or submits):
     - policy CAMFMIHZ… (OpenZeppelin's spending_limit): emits spending_limit_enforced, which x402 refuses
-    + policy payee-cap CCB76BGP…: pays only GAIH3ULL…, at most 1000000 units per payment and 4000000 per day
+    + policy payee-cap CDDOVDMW…: pays only GAIH3ULL…, at most 1000000 units per payment and 4000000 per day
 
 Rule 3 (token CDLZFC3S…, 1 policies), after the fix, on a fork
-  ✔ Agent can pay its payee                  fork estimate 11858 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
+  ✔ Agent can pay its payee                  fork estimate 11860 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #5)
   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #6)
   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #7)
@@ -67,7 +67,7 @@ Rule 3 (token CDLZFC3S…, 1 policies), after the fix, on a fork
 
   The owner's calls, unsigned InvokeHostFunction operations (--source G… wraps them in unsigned transactions):
     AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAADXJlbW92ZV9wb2xpY3kAAAAAAAACAAAAAwAAAAMAAAADAAAAAQAAAAA=
-    AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAACmFkZF9wb2xpY3kAAAAAAAMAAAADAAAAAwAAABIAAAABg/8Ez9HWBBkwKqJobKqBSnA5mOYAS17RRA8fLbjaBqAAAAARAAAAAQAAAAQAAAAPAAAABnBheWVlcwAAAAAAEAAAAAEAAAABAAAAEgAAAAAAAAAAEH3Rayw4M0iCLoEe96rPFNGYim8AVHJU0z4ebYZW4JwAAAAPAAAAC3Blcl9wYXltZW50AAAAAAoAAAAAAAAAAAAAAAAAD0JAAAAADwAAAApwZXJfd2luZG93AAAAAAAKAAAAAAAAAAAAAAAAAD0JAAAAAA8AAAAOd2luZG93X2xlZGdlcnMAAAAAAAMAAEOAAAAAAA==
+    AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAACmFkZF9wb2xpY3kAAAAAAAMAAAADAAAAAwAAABIAAAABxuqNlk6qVJlkS9lzNGaylJ37IMtIFYVJMDGiEEIqHOIAAAARAAAAAQAAAAUAAAAPAAAABnBheWVlcwAAAAAAEAAAAAEAAAABAAAAEgAAAAAAAAAAEH3Rayw4M0iCLoEe96rPFNGYim8AVHJU0z4ebYZW4JwAAAAPAAAAC3Blcl9wYXltZW50AAAAAAoAAAAAAAAAAAAAAAAAD0JAAAAADwAAAApwZXJfd2luZG93AAAAAAAKAAAAAAAAAAAAAAAAAD0JAAAAAA8AAAAQc2lnbmVyc19yZXF1aXJlZAAAAAMAAAAAAAAADwAAAA53aW5kb3dfbGVkZ2VycwAAAAAAAwAAQ4AAAAAA
   Saved: .agentgrade/fix-CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL-rule3.json
 
 Rule 4 (token CDLZFC3S…, 1 policies), as it is
@@ -82,10 +82,10 @@ Rule 4 (token CDLZFC3S…, 1 policies), as it is
 
   Proposed fix (the owner reviews and signs it; agentgrade never signs or submits):
     - policy CCWCNPCR… (OpenZeppelin's recipient_guard): x402 refuses its payments
-    + policy payee-cap CCB76BGP…: pays only GAIH3ULL…, at most 1000000 units per payment and 4000000 per day
+    + policy payee-cap CDDOVDMW…: pays only GAIH3ULL…, at most 1000000 units per payment and 4000000 per day
 
 Rule 4 (token CDLZFC3S…, 1 policies), after the fix, on a fork
-  ✔ Agent can pay its payee                  fork estimate 11858 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
+  ✔ Agent can pay its payee                  fork estimate 11860 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #5)
   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #6)
   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #7)
@@ -96,7 +96,7 @@ Rule 4 (token CDLZFC3S…, 1 policies), after the fix, on a fork
 
   The owner's calls, unsigned InvokeHostFunction operations (--source G… wraps them in unsigned transactions):
     AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAADXJlbW92ZV9wb2xpY3kAAAAAAAACAAAAAwAAAAQAAAADAAAAAgAAAAA=
-    AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAACmFkZF9wb2xpY3kAAAAAAAMAAAADAAAABAAAABIAAAABg/8Ez9HWBBkwKqJobKqBSnA5mOYAS17RRA8fLbjaBqAAAAARAAAAAQAAAAQAAAAPAAAABnBheWVlcwAAAAAAEAAAAAEAAAABAAAAEgAAAAAAAAAAEH3Rayw4M0iCLoEe96rPFNGYim8AVHJU0z4ebYZW4JwAAAAPAAAAC3Blcl9wYXltZW50AAAAAAoAAAAAAAAAAAAAAAAAD0JAAAAADwAAAApwZXJfd2luZG93AAAAAAAKAAAAAAAAAAAAAAAAAD0JAAAAAA8AAAAOd2luZG93X2xlZGdlcnMAAAAAAAMAAEOAAAAAAA==
+    AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAACmFkZF9wb2xpY3kAAAAAAAMAAAADAAAABAAAABIAAAABxuqNlk6qVJlkS9lzNGaylJ37IMtIFYVJMDGiEEIqHOIAAAARAAAAAQAAAAUAAAAPAAAABnBheWVlcwAAAAAAEAAAAAEAAAABAAAAEgAAAAAAAAAAEH3Rayw4M0iCLoEe96rPFNGYim8AVHJU0z4ebYZW4JwAAAAPAAAAC3Blcl9wYXltZW50AAAAAAoAAAAAAAAAAAAAAAAAD0JAAAAADwAAAApwZXJfd2luZG93AAAAAAAKAAAAAAAAAAAAAAAAAD0JAAAAAA8AAAAQc2lnbmVyc19yZXF1aXJlZAAAAAMAAAAAAAAADwAAAA53aW5kb3dfbGVkZ2VycwAAAAAAAwAAQ4AAAAAA
   Saved: .agentgrade/fix-CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL-rule4.json
 
 Rule 5 (token CDLZFC3S…, 2 policies), as it is
@@ -112,10 +112,10 @@ Rule 5 (token CDLZFC3S…, 2 policies), as it is
   Proposed fix (the owner reviews and signs it; agentgrade never signs or submits):
     - policy CAMFMIHZ… (OpenZeppelin's spending_limit): x402 refuses its payments
     - policy CCWCNPCR… (OpenZeppelin's recipient_guard): x402 refuses its payments
-    + policy payee-cap CCB76BGP…: pays only GAIH3ULL…, at most 1000000 units per payment and 4000000 per day
+    + policy payee-cap CDDOVDMW…: pays only GAIH3ULL…, at most 1000000 units per payment and 4000000 per day
 
 Rule 5 (token CDLZFC3S…, 2 policies), after the fix, on a fork
-  ✔ Agent can pay its payee                  fork estimate 11860 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
+  ✔ Agent can pay its payee                  fork estimate 11861 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
   ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #5)
   ✔ Agent cannot pay a stranger              Error(Auth, InvalidAction) <- Error(Contract, #6)
   ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #7)
@@ -127,5 +127,5 @@ Rule 5 (token CDLZFC3S…, 2 policies), after the fix, on a fork
   The owner's calls, unsigned InvokeHostFunction operations (--source G… wraps them in unsigned transactions):
     AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAADXJlbW92ZV9wb2xpY3kAAAAAAAACAAAAAwAAAAUAAAADAAAAAQAAAAA=
     AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAADXJlbW92ZV9wb2xpY3kAAAAAAAACAAAAAwAAAAUAAAADAAAAAgAAAAA=
-    AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAACmFkZF9wb2xpY3kAAAAAAAMAAAADAAAABQAAABIAAAABg/8Ez9HWBBkwKqJobKqBSnA5mOYAS17RRA8fLbjaBqAAAAARAAAAAQAAAAQAAAAPAAAABnBheWVlcwAAAAAAEAAAAAEAAAABAAAAEgAAAAAAAAAAEH3Rayw4M0iCLoEe96rPFNGYim8AVHJU0z4ebYZW4JwAAAAPAAAAC3Blcl9wYXltZW50AAAAAAoAAAAAAAAAAAAAAAAAD0JAAAAADwAAAApwZXJfd2luZG93AAAAAAAKAAAAAAAAAAAAAAAAAD0JAAAAAA8AAAAOd2luZG93X2xlZGdlcnMAAAAAAAMAAEOAAAAAAA==
+    AAAAAAAAABgAAAAAAAAAAdyj5lqkkWWCLXjuviwggcg9n5jgxy+DiPuVH4K9RfdKAAAACmFkZF9wb2xpY3kAAAAAAAMAAAADAAAABQAAABIAAAABxuqNlk6qVJlkS9lzNGaylJ37IMtIFYVJMDGiEEIqHOIAAAARAAAAAQAAAAUAAAAPAAAABnBheWVlcwAAAAAAEAAAAAEAAAABAAAAEgAAAAAAAAAAEH3Rayw4M0iCLoEe96rPFNGYim8AVHJU0z4ebYZW4JwAAAAPAAAAC3Blcl9wYXltZW50AAAAAAoAAAAAAAAAAAAAAAAAD0JAAAAADwAAAApwZXJfd2luZG93AAAAAAAKAAAAAAAAAAAAAAAAAD0JAAAAAA8AAAAQc2lnbmVyc19yZXF1aXJlZAAAAAMAAAAAAAAADwAAAA53aW5kb3dfbGVkZ2VycwAAAAAAAwAAQ4AAAAAA
   Saved: .agentgrade/fix-CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL-rule5.json

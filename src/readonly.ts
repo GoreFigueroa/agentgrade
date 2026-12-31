@@ -8,13 +8,14 @@ import { type GradeTarget, type RuleView, UsageError } from './target.ts';
 
 /** Policy code graded live in this repo, by wasm hash, with what x402 made of it (docs/demo-run-2026-12-27.txt). */
 export interface Known { name: string; x402: boolean; note: string }
-const deployed = JSON.parse(readFileSync(new URL('../deployments.json', import.meta.url), 'utf8')).contracts;
+const { contracts: deployed, retired } = JSON.parse(readFileSync(new URL('../deployments.json', import.meta.url), 'utf8'));
 const KNOWN: Record<string, Known> = {
   [deployed.ozSpendingLimit.hash]: { name: "OpenZeppelin's spending_limit", x402: false,
     note: 'x402 refuses its event, and its fee is over the ceiling; it lets the agent pay anyone' },
   [deployed.ozRecipientGuard.hash]: { name: "OpenZeppelin's recipient_guard", x402: false,
     note: "x402 refuses its event; alone it doesn't cap the amount" },
-  [deployed.payeeCap.hash]: { name: 'payee-cap', x402: true, note: 'emits no event; passed all eight checks live' },
+  [deployed.payeeCap.hash]: { name: 'payee-cap', x402: true, note: 'emits no event; passed all eight checks live' },  // The same policy before signers_required, on the Dec 25-30 demo accounts.
+  [retired.payeeCap.hash]: { name: 'payee-cap', x402: true, note: 'emits no event; passed all eight checks live' },
 };
 export const knownCode = (wasmHash: string): Known | undefined => KNOWN[wasmHash];
 

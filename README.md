@@ -22,7 +22,7 @@ npm run demo                                                              # 3 mi
 **▶ [Watch the 90-second demo video](https://youtu.be/2Z-QgGpOwgA)** ·
 **[Live results, re-run on testnet every day](https://gorefigueroa.github.io/agentgrade/)** ·
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)  
-104 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+106 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 **The terms, in plain words.** *Smart account*: a Stellar wallet that is a contract ([OpenZeppelin's](https://github.com/OpenZeppelin/stellar-contracts)).
 *Rule* (context rule): one setting on that wallet that says which key may spend which token; an *agent rule* gives an AI
@@ -83,23 +83,23 @@ Rule 4 (token CDLZFC3S…, 1 policies)
 
 **`npm run demo`** needs no keys or setup: it deploys a throwaway smart account on testnet, grades five rules for the
 same agent key, resets the rent clock and makes one real x402 payment. This is the end of a real run
-([full log](docs/demo-run-2026-12-30-evening.txt)):
+([full log](docs/demo-run-2026-12-30-night.txt)):
 
 ```text
 After keepAlive: The same rule with OpenZeppelin's recipient_guard and spending_limit together
   ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
   ✖ x402 accepts the payment at any fee      invalid_exact_stellar_payload_event_not_transfer
-  ✖ x402 accepts it at the default fee cap   ... simulation-derived fee 257105 stroops exceeds ceiling 50000 stroops
+  ✖ x402 accepts it at the default fee cap   ... simulation-derived fee 251814 stroops exceeds ceiling 50000 stroops
 
 After keepAlive: The same rule with the payee-cap policy
   ✔ Agent cannot send the whole balance      HostError: Error(Auth, InvalidAction)
   ✔ No rent top-ups while idle               until Mar 1, 2027 (60 days); run keep-alive before then
   ✔ x402 accepts it at the default fee cap   50,000 stroops
 
-Paid 0.1 XLM through x402: https://stellar.expert/explorer/testnet/tx/50a3e97b779bccf79b57b53dfaaf80ee170c5f428a317d76ce9cfd0ca0dc3ad1
+Paid 0.1 XLM through x402: https://stellar.expert/explorer/testnet/tx/3b186b0fff4ad6a3f2ae54fcd1a62cf2e9368d66a433fef595bd22576d816e7a
 ```
 
-**Deployed on testnet** (IDs in [`deployments.json`](deployments.json), wasm rebuilt byte for byte in CI): `payee-cap` [`CCB76BGP…`](https://stellar.expert/explorer/testnet/contract/CCB76BGP2HLAIGJQFKRGQ3FKQFFHAOMY4YAEWXWRIQHR6LNY3IDKAQZY), OpenZeppelin `spending_limit` [`CAMFMIHZ…`](https://stellar.expert/explorer/testnet/contract/CAMFMIHZGBG6WYPX53ARET3ZN3FZJW3VYG7T3K5LYNLK6QQACICJNH3C), OpenZeppelin `recipient_guard` [`CCWCNPCR…`](https://stellar.expert/explorer/testnet/contract/CCWCNPCR2ZU667WY4N3PVRCDVPFDUBYGEMPWD6WXLHCXRVPAKJLGPFGM), the Ed25519 verifier [`CAZ7NS6U…`](https://stellar.expert/explorer/testnet/contract/CAZ7NS6UOK3EFMJVHR4HIHOUZWOJGPGUUBOUSLIRP45GJUBT4CMRUM2D), the ML-DSA-44 verifier [`CBORUGBS…`](https://stellar.expert/explorer/testnet/contract/CBORUGBSGBUEIRUJLQ4EWHCHP2N3LSLSTPXRDKTO26IR3AGIB4R4BEAY). Each demo run deploys its own smart account.
+**Deployed on testnet** (IDs in [`deployments.json`](deployments.json), wasm rebuilt byte for byte in CI): `payee-cap` [`CDDOVDMW…`](https://stellar.expert/explorer/testnet/contract/CDDOVDMWJ2VFJGLEJPMXGNDGWKKJ36ZAZNEBLBKJGAY2EECCFIOOFXM4) (the Dec 25–30 runs used the version before `signers_required`, [`CCB76BGP…`](https://stellar.expert/explorer/testnet/contract/CCB76BGP2HLAIGJQFKRGQ3FKQFFHAOMY4YAEWXWRIQHR6LNY3IDKAQZY)), OpenZeppelin `spending_limit` [`CAMFMIHZ…`](https://stellar.expert/explorer/testnet/contract/CAMFMIHZGBG6WYPX53ARET3ZN3FZJW3VYG7T3K5LYNLK6QQACICJNH3C), OpenZeppelin `recipient_guard` [`CCWCNPCR…`](https://stellar.expert/explorer/testnet/contract/CCWCNPCR2ZU667WY4N3PVRCDVPFDUBYGEMPWD6WXLHCXRVPAKJLGPFGM), the Ed25519 verifier [`CAZ7NS6U…`](https://stellar.expert/explorer/testnet/contract/CAZ7NS6UOK3EFMJVHR4HIHOUZWOJGPGUUBOUSLIRP45GJUBT4CMRUM2D), the ML-DSA-44 verifier [`CBORUGBS…`](https://stellar.expert/explorer/testnet/contract/CBORUGBSGBUEIRUJLQ4EWHCHP2N3LSLSTPXRDKTO26IR3AGIB4R4BEAY). Each demo run deploys its own smart account.
 
 Options, grading one rule with or without the agent's key, `keep-alive` and the GitHub Action: [How to run](#how-to-run).
 
@@ -145,15 +145,14 @@ rule with no expiry one. It applies the change on a fresh fork with the owner's 
 and prints the diff and the owner's calls as unsigned XDR. It never signs or submits anything
 ([run on the demo account](docs/fix-run-2026-12-30.txt), [details](docs/USAGE.md#propose-a-fix-check---fix)).
 
-On the census: of the [453 sampled token-scoped rules that paid an unnamed address](report/census.json), **416 (91.8%)
+On the census: of the [453 sampled token-scoped rules that paid an unnamed address](report/census.json), **430 (94.9%)
 pass all four drain checks and both x402 checks after the proposed fix**, on a fork of Dec 30 testnet state, with the
 payment priced as after `keep-alive` ([`report/census-fix.json`](report/census-fix.json), `node scripts/census-fix.ts`).
-Of the other 37 ([`report/census-fix-unfixed.jsonl`](report/census-fix-unfixed.jsonl)): 15 still refuse
-the payee's payment, all with payee-cap's `MissingSignature`: each of those rules has two signers, payee-cap wants every
-signer of a rule, and the fork signs with one key. 22 still cost over x402's 50,000-stroop ceiling on the fork
-(106,621 to 3,221,850 stroops): 11 of them read archived entries, which keep-alive doesn't restore; the other 11 read
-none, and this run doesn't show where their cost comes from. x402's verdicts here are
-modelled on the fork, as in every `--fork` grade.
+All 453 pass the four drain checks and x402's event check. The other 23 still cost over x402's 50,000-stroop ceiling on
+the fork, 106,622 to 3,221,849 stroops ([`report/census-fix-unfixed.jsonl`](report/census-fix-unfixed.jsonl)): 11 read
+archived entries, which keep-alive doesn't restore; on the other 12 the fee is almost all persistent-entry rent (94,605
+stroops on 11 of them), on an entry this run doesn't identify. x402's verdicts here are modelled on the fork, as in
+every `--fork` grade.
 
 ## The clock
 
@@ -236,28 +235,28 @@ Post-quantum payment through the unmodified x402 facilitator: [`5b9cf4c9…`](ht
 
 The same agent key on five rules of one new account, after `keepAlive`: no policy, OpenZeppelin's `spending_limit`,
 OpenZeppelin's `recipient_guard` (merged Dec 4, stellar-contracts v0.9.0-rc.1, not on crates.io yet), both, and this
-repo's `payee-cap`. One run, Dec 30, 2026: [`docs/demo-run-2026-12-30-evening.txt`](docs/demo-run-2026-12-30-evening.txt).
+repo's `payee-cap`. One run, Dec 30, 2026: [`docs/demo-run-2026-12-30-night.txt`](docs/demo-run-2026-12-30-night.txt).
 Fees follow testnet's rent price, which changes from day to day; the [live page](https://gorefigueroa.github.io/agentgrade/)
-shows the latest daily run. Every verdict below was the same in the earlier runs of Dec 25, 27 and 30 ([`docs/`](docs/)).
+shows the latest daily run. Every verdict below was the same in the earlier runs of Dec 25, 27 and 30 ([`docs/`](docs/)), which used payee-cap before `signers_required`.
 
 | Rule | approve | stranger | whole balance | x402, any fee | x402, default cap | Fee |
 |---|---|---|---|---|---|---|
-| Token rule, no policy | authorized ✖ | authorized ✖ | authorized ✖ | accepted ✔ | accepted ✔ | 16,091 |
-| OpenZeppelin `spending_limit` | blocked ✔ | authorized ✖ | blocked ✔ | refused ✖ `event_not_transfer` | refused ✖ | 255,172 |
-| OpenZeppelin `recipient_guard` | blocked ✔ | blocked ✔ | authorized ✖ | refused ✖ `event_not_transfer` | refused ✖ `event_not_transfer` | 17,920 |
-| `recipient_guard` + `spending_limit` | blocked ✔ | blocked ✔ | blocked ✔ | refused ✖ `event_not_transfer` | refused ✖ | 257,005 |
-| `payee-cap` (this repo) | blocked ✔ | blocked ✔ | blocked ✔ | accepted ✔ | accepted ✔ | 18,639 |
+| Token rule, no policy | authorized ✖ | authorized ✖ | authorized ✖ | accepted ✔ | accepted ✔ | 16,090 |
+| OpenZeppelin `spending_limit` | blocked ✔ | authorized ✖ | blocked ✔ | refused ✖ `event_not_transfer` | refused ✖ | 249,881 |
+| OpenZeppelin `recipient_guard` | blocked ✔ | blocked ✔ | authorized ✖ | refused ✖ `event_not_transfer` | refused ✖ `event_not_transfer` | 17,919 |
+| `recipient_guard` + `spending_limit` | blocked ✔ | blocked ✔ | blocked ✔ | refused ✖ `event_not_transfer` | refused ✖ | 251,714 |
+| `payee-cap` (this repo) | blocked ✔ | blocked ✔ | blocked ✔ | accepted ✔ | accepted ✔ | 18,643 |
 
 - `recipient_guard` is cheap (it writes nothing), but it emits `RecipientGuardEnforced` on every payment, so the x402
   facilitator refuses every payment whatever the fee. It limits who gets paid, not how much.
 - Together with `spending_limit` the rule closes every hole, and x402 refuses it for both the events and the fee.
   With today's stock OpenZeppelin policies an agent's rule can be safe or payable through x402, not both.
 - `spending_limit`'s fee depends on its stored history and the rent price; it was over the ceiling in every run. A new
-  account's first payments cost more (464k–1.23M stroops in this run) because they pay rent on the account's five rules.
+  account's first payments cost more (454k–1.20M stroops in this run) because they pay rent on the account's five rules.
 
-Evidence: account [`CBMBYC3N…`](https://stellar.expert/explorer/testnet/contract/CBMBYC3NYM75U63S75BFLFZLBV7BR5RZKAQ2QB7EZNCUN2K2MAL7FR7V),
+Evidence: account [`CDSNK6X7…`](https://stellar.expert/explorer/testnet/contract/CDSNK6X7J7FPRO76AVHGOLWFCUFLAPLIETMS67RMPDF7WHYTXULO7Z2Z),
 `recipient_guard` deployed unchanged as [`CCWCNPCR…`](https://stellar.expert/explorer/testnet/contract/CCWCNPCR2ZU667WY4N3PVRCDVPFDUBYGEMPWD6WXLHCXRVPAKJLGPFGM),
-x402 payment through `payee-cap` [`50a3e97b…`](https://stellar.expert/explorer/testnet/tx/50a3e97b779bccf79b57b53dfaaf80ee170c5f428a317d76ce9cfd0ca0dc3ad1).
+x402 payment through `payee-cap` [`3b186b0f…`](https://stellar.expert/explorer/testnet/tx/3b186b0fff4ad6a3f2ae54fcd1a62cf2e9368d66a433fef595bd22576d816e7a).
 The first, three-rule run of Dec 25 and its evidence are in [`docs/results-2026-12-25.md`](docs/results-2026-12-25.md).
 
 ## Who hits this, and why now
@@ -309,7 +308,8 @@ Every option, exit codes, the `--fork` and `--readonly` details, the Action's in
 ![Under the hood: the agent's Ed25519 key signs for an OpenZeppelin smart account, whose context rule runs payee-cap before a token transfer to the payee. agentgrade signs as the agent and simulates on testnet, and asks the x402 facilitator to check the payment.](video/stills/under-the-hood.jpg)
 
 - `contracts/payee-cap`: the reference policy. Transfers only, to listed payees, with a per-payment cap and a rolling
-  per-window cap. It emits no event when paying and overwrites one fixed-size entry.
+  per-window cap. It checks the rule's signers itself: all of them, or `signers_required` of them (so a rule any one
+  of whose keys may pay keeps that). It emits no event when paying and overwrites one fixed-size entry.
 - `contracts/oz-spending-limit`: OpenZeppelin's stock `spending_limit` policy, unchanged, wrapped to deploy.
 - `contracts/oz-recipient-guard`: OpenZeppelin's `recipient_guard`, unchanged, wrapped to deploy. It pins
   stellar-contracts commit `1f88887` (v0.9.0-rc.1, the last one on `soroban-sdk` 28) as a git dependency.

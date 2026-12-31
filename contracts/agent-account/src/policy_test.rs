@@ -63,6 +63,7 @@ fn setup(policy: Policy) -> Setup {
                 per_payment: 1_000,
                 per_window: 10_000,
                 window_ledgers: 17_280,
+                signers_required: 0,
             }
             .into_val(&e),
         ),

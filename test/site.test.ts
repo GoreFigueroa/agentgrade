@@ -6,14 +6,15 @@ import { judgeReadonly, knownCode } from '../src/readonly.ts';
 // @ts-expect-error: plain JS for the browser, no types
 import { KNOWN, verdicts } from '../site/check.js';
 
-const deployed = JSON.parse(readFileSync(new URL('../deployments.json', import.meta.url), 'utf8')).contracts;
+const { contracts: deployed, retired } = JSON.parse(readFileSync(new URL('../deployments.json', import.meta.url), 'utf8'));
 
 test("the page's policy hashes are the deployed ones, with the CLI's verdicts", () => {
   for (const name of ['ozSpendingLimit', 'ozRecipientGuard', 'payeeCap']) {
     const h = deployed[name].hash;
     assert.deepEqual(KNOWN[h], knownCode(h), name);
   }
-  assert.equal(Object.keys(KNOWN).length, 3);
+  assert.deepEqual(KNOWN[retired.payeeCap.hash], knownCode(retired.payeeCap.hash), 'retired payeeCap');
+  assert.equal(Object.keys(KNOWN).length, 4);
 });
 
 test('the page words the four verdicts like the CLI', () => {

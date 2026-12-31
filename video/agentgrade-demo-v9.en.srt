@@ -4,7 +4,7 @@
 
 2
 00:00:06,060 --> 00:00:08,630
-agentgrade checks yours in one command.
+Agentgrade checks yours in one command.
 
 3
 00:00:08,680 --> 00:00:09,780
@@ -75,20 +75,20 @@ and most of those would still be refused by x402.
 It grades post-quantum agents too.
 
 20
-00:01:05,500 --> 00:01:09,290
-An ML-DSA-44 key passes all eight.
+00:01:05,500 --> 00:01:09,310
+An ML-DSA 44 key passes all eight.
 
 21
-00:01:09,340 --> 00:01:13,820
+00:01:09,360 --> 00:01:13,820
 The fee rises 47% and stays under x402's ceiling.
 
 22
-00:01:14,680 --> 00:01:18,250
+00:01:14,680 --> 00:01:18,330
 And it proposes the fix, proven on the fork.
 
 23
-00:01:18,300 --> 00:01:22,060
-416 of 453 pass after it.
+00:01:18,380 --> 00:01:21,860
+430 of 453 pass after it.
 
 24
 00:01:22,820 --> 00:01:25,590

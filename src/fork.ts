@@ -20,6 +20,8 @@ export interface ForkRun {
   setup: string;
   balance?: string;
   payment?: Attempt; approve?: Attempt; stranger?: Attempt; drain?: Attempt;
+  /** How many signers the rule has (each swapped for a throwaway key; attempts sign with one). */
+  signers?: number;
 }
 
 /** Build the fork runner once (it needs Rust), then run it against live testnet state. */

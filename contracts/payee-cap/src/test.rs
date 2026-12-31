@@ -27,6 +27,7 @@ impl Setup {
             per_payment: 60,
             per_window: 100,
             window_ledgers: WINDOW,
+            signers_required: 0,
         }
     }
 
@@ -272,6 +273,58 @@ fn requires_every_rule_signer() {
         err.unwrap_err().unwrap(),
         Error::from_contract_error(CapError::MissingSignature as u32)
     );
+}
+
+#[test]
+fn signers_required_keeps_a_rule_any_one_of_whose_keys_may_pay() {
+    let mut s = Setup::uninstalled();
+    let (a, b) = (
+        Signer::Delegated(Address::generate(&s.e)),
+        Signer::Delegated(Address::generate(&s.e)),
+    );
+    s.rule.signers = vec![&s.e, a.clone(), b];
+    s.rule.signer_ids = vec![&s.e, 0, 1];
+    let one = vec![&s.e, a];
+    let pay_with = |s: &Setup, signers: &Vec<Signer>| {
+        s.policy
+            .try_enforce(&s.transfer(&s.payee, 1), signers, &s.rule, &s.account)
+            .map(|_| ())
+            .map_err(|e| e.unwrap())
+    };
+    // 0 means every signer: one of two is refused.
+    s.policy.install(&s.params(), &s.rule, &s.account);
+    assert_eq!(pay_with(&s, &one), denied(CapError::MissingSignature));
+    assert_eq!(pay_with(&s, &s.rule.signers.clone()), Ok(()));
+    // 1 of 2: one key pays, still only to the payee and under the caps.
+    s.policy.uninstall(&s.rule, &s.account);
+    s.policy.install(
+        &CapParams {
+            signers_required: 1,
+            ..s.params()
+        },
+        &s.rule,
+        &s.account,
+    );
+    assert_eq!(pay_with(&s, &one), Ok(()));
+    let stranger = Address::generate(&s.e);
+    assert_eq!(
+        s.policy
+            .try_enforce(&s.transfer(&stranger, 1), &one, &s.rule, &s.account)
+            .map(|_| ())
+            .map_err(|e| e.unwrap()),
+        denied(CapError::PayeeNotAllowed)
+    );
+    // More than the rule has means all of them.
+    s.policy.uninstall(&s.rule, &s.account);
+    s.policy.install(
+        &CapParams {
+            signers_required: 5,
+            ..s.params()
+        },
+        &s.rule,
+        &s.account,
+    );
+    assert_eq!(pay_with(&s, &one), denied(CapError::MissingSignature));
 }
 
 #[test]

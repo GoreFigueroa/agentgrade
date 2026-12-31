@@ -17,14 +17,54 @@ key can do: can it empty the wallet, and will its payments keep going through? W
 - **New for Stellar, as far as we found:** a census of 97,369 OpenZeppelin smart accounts; grading a rule without its
   keys on a fork of live state; the rent clock that makes x402 refuse an idle agent; x402 refusing `recipient_guard`;
   a fix generator that never widens what the owner allowed; and a post-quantum (ML-DSA-44) agent that pays through x402.
-- **Try it in about 10 seconds** (Node 22.18+, no keys):
+
+## Judge this in 5 minutes
+
+Three commands from a fresh clone. Node 22.18+; no keys, no accounts, nothing to fund. The times and output below are
+from one run in a fresh clone on Dec 31, 2026 (macOS, warm npm cache).
 
 ```sh
 npm ci
-npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL   # reads a testnet wallet's agent rules; saves the output under .agentgrade/
-npm run verify                                                            # tests (71 TypeScript, 39 Rust if installed) + that check, PASS/FAIL table
-npm run demo                                                              # 3 min: a throwaway account, 5 rules, one real x402 payment
+npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL
+npm run verify
 ```
+
+**1. `npm ci`** (1.5 s). Ends with `added 49 packages`.
+
+**2. `npm run check -- C…`** (8 s). Reads every rule of the
+account the demo created on Dec 27 from testnet's public RPC, without its keys, and saves the output under
+`.agentgrade/`. It exits 1 because some rules fail a check; that is the finding, not an error. Excerpt (the day counts
+drop by one each day):
+
+```text
+account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee GB4I… (an address no rule names)
+
+Rule 1 (token CDLZFC3S…, 0 policies)
+  ✔ Agent's rule expires                     in 26 days
+  ✔ No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then
+  ✖ Policies on the rule                     no policy: the agent's key can approve, pay anyone and empty the account
+Rule 2 (token CDLZFC3S…, 1 policy)
+  ✔ Policies on the rule                     payee-cap: emits no event; passed all eight checks live
+Rule 3 (token CDLZFC3S…, 1 policy)
+  ✖ Policies on the rule                     OpenZeppelin's spending_limit: x402 refuses its event, and its fee is over the ceiling; it lets the agent pay anyone
+```
+
+**3. `npm run verify`** (2 min 4 s with Rust installed, most of it building the fork engine). Runs the TypeScript
+tests, the typecheck, the contract tests, the check above, and the same check with all eight checks on a fork. Without
+Rust the two Rust steps print SKIP. It ends with:
+
+```text
+TypeScript tests (offline)                              PASS    71 passed, 0 failed; exit 0
+Typecheck                                               PASS    exit 0
+Contract tests (cargo test)                             PASS    39 passed; exit 0
+Keyless check of the demo account (testnet, read-only)  PASS    5 rules graded; .agentgrade/check-CDOKHZS2…-2026-12-31T145129.txt; exit 1 (some of its rules fail checks, as the README shows)
+All eight checks on a fork, no keys (--fork)            PASS    5 rules graded; 2 pay an unnamed address; exit 1 (some of its rules fail checks, as the README shows)
+
+PASS: 5 passed, 0 skipped, 0 failed
+```
+
+To see a real x402 payment as well, `npm run demo` (about 3 minutes) creates a throwaway account on testnet, grades five
+rules and pays once ([what it prints](#try-it)).
 
 ![A terminal: npm run check --fork on a testnet smart account, with no keys. On a local fork with throwaway keys it grades 5 rules: the rule with no policy lets one key pay an unnamed address, approve a spender, pay a stranger and send the whole balance; the spending_limit rule lets it pay a stranger and x402 refuses its event; the payee-cap and recipient_guard rules refuse the unnamed address. Real output captured Dec 31, 2026 06:02 UTC (Dec 31, 00:02 CST), played 2x faster](docs/media/check-demo.gif)
 
@@ -45,7 +85,7 @@ one no rule of the wallet lists.
 
 ## Contents
 
-[Try it](#try-it) · [What it checks](#what-it-checks) · [Census](#state-of-agent-wallets-on-stellar-testnet) · [Mainnet](#mainnet-first-look-dec-30-2026-2347-cst-ledger-66280710) · [Fixing a rule](#fixing-a-rule-check---fix) ·
+[Judge this in 5 minutes](#judge-this-in-5-minutes) · [Try it](#try-it) · [What it checks](#what-it-checks) · [Census](#state-of-agent-wallets-on-stellar-testnet) · [Mainnet](#mainnet-first-look-dec-30-2026-2347-cst-ledger-66280710) · [Fixing a rule](#fixing-a-rule-check---fix) ·
 [The clock](#the-clock) · [Post-quantum agents](#post-quantum-agents-new-in-protocol-30) ·
 [Results](#results-testnet-dec-30-2026) · [How to run](#how-to-run) · [What's here](#whats-here) ·
 [What's mocked](#whats-mocked) · [Limits](#limits)

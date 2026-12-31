@@ -7,6 +7,8 @@ import { spawnSync } from 'node:child_process';
 import { cargoEnv } from '../src/fork.ts';
 
 const DEMO = 'CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL';
+// The demo agent's payee, which its payee-cap and recipient_guard rules allow, so --fork grades all eight checks on every rule.
+const DEMO_PAYEE = 'GAJFHGYMWNSFVY6WTQS3GRDQXTTUE3OQG6XLM6H5KM5AO3URUGJENU3P';
 const root = new URL('..', import.meta.url).pathname;
 
 const env = cargoEnv();
@@ -21,11 +23,11 @@ const steps: Step[] = [
     ...(hasCargo ? {} : { skip: 'Rust not installed (see How to run)' }) },
   { name: 'Keyless check of the demo account (testnet, read-only)', cmd: ['node', 'src/cli.ts', 'check', DEMO], ok: (c) => c === 0 || c === 1,
     count: (o) => `${(o.match(/^Rule \d+ \(/gm) ?? []).length} rules read (expiry, rent, policies); ${/Saved: (\S+)/.exec(o)?.[1] ?? 'not saved'}` },
-  { name: 'All eight checks on a fork, no keys (--fork)', cmd: ['node', 'src/cli.ts', 'check', DEMO, '--fork'], ok: (c) => c === 0 || c === 1,
+  { name: 'All eight checks on a fork, no keys (--fork)', cmd: ['node', 'src/cli.ts', 'check', DEMO, '--fork', '--payee', DEMO_PAYEE], ok: (c) => c === 0 || c === 1,
     count: (o) => {
       const rules = o.split(/^(?=Rule \d+ \()/m).slice(1);
       const partial = rules.filter((r) => r.includes('need a payment the rule allows')).length;
-      return `${rules.length} rules: ${rules.length - partial} fully graded, ${partial} need --payee for drain and x402; ${(o.match(/✖ Agent cannot pay an unnamed address/g) ?? []).length} pay an unnamed address`;
+      return `${rules.length} rules: ${rules.length - partial} fully graded; ${(o.match(/✖ Agent cannot pay a stranger/g) ?? []).length} pay a stranger`;
     },
     ...(hasCargo ? {} : { skip: 'Rust not installed: --fork builds its engine with cargo (see How to run)' }) },
 ];

@@ -80,16 +80,17 @@ Rule 3 (token CDLZFC3S…, 1 policy)
   ✖ Policies on the rule                     OpenZeppelin's spending_limit: x402 refuses its event, and its fee is over the ceiling; it lets the agent pay anyone
 ```
 
-**3. `npm run verify`** (2 min 4 s with Rust installed, most of it building the fork engine). Runs the TypeScript
-tests, the typecheck, the contract tests, the check above, and the same check with all eight checks on a fork. Without
+**3. `npm run verify`** (about 2–2.5 min the first time with Rust installed, most of it building the fork engine;
+under a minute after that). Runs the TypeScript tests, the typecheck, the contract tests, the check above, and the
+same check with all eight checks on a fork, paying the demo agent's own payee so every rule is fully graded. Without
 Rust the two Rust steps print SKIP. It ends with:
 
 ```text
 TypeScript tests (offline)                              PASS    73 passed, 0 failed; exit 0
 Typecheck                                               PASS    exit 0
 Contract tests (cargo test)                             PASS    39 passed; exit 0
-Keyless check of the demo account (testnet, read-only)  PASS    5 rules read (expiry, rent, policies); .agentgrade/check-CDOKHZS2…-2026-12-31T153531.txt; exit 1 (some of its rules fail checks, as the README shows)
-All eight checks on a fork, no keys (--fork)            PASS    5 rules: 2 fully graded, 3 need --payee for drain and x402; 2 pay an unnamed address; exit 1 (some of its rules fail checks, as the README shows)
+Keyless check of the demo account (testnet, read-only)  PASS    5 rules read (expiry, rent, policies); .agentgrade/check-CDOKHZS2…-2026-12-31T191736.txt; exit 1 (some of its rules fail checks, as the README shows)
+All eight checks on a fork, no keys (--fork)            PASS    5 rules: 5 fully graded; 2 pay a stranger; exit 1 (some of its rules fail checks, as the README shows)
 
 PASS: 5 passed, 0 skipped, 0 failed
 ```

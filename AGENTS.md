@@ -18,7 +18,7 @@ print SKIP.
 | `npm run typecheck` | ~5 s | exit 0, no output |
 | `npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL` | ~8 s | 6 context rules read; rule 1 `✖ … no policy: the agent's key can approve, pay anyone and empty the account`; **exit 1 is expected** (some rules fail checks). Output is saved under `.agentgrade/` |
 | `npm run check -- CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL --fork` | ~1–2 min first build | all eight checks on a local fork; exit 1 expected |
-| `npm run verify` | ~2 min | runs all of the above; ends with `PASS: 5 passed, 0 skipped, 0 failed` |
+| `npm run verify` | about 2–2.5 min first run, under 1 min after | runs all of the above (the `--fork` step pays the demo agent's payee, so `5 rules: 5 fully graded; 2 pay a stranger`); ends with `PASS: 5 passed, 0 skipped, 0 failed` |
 
 Day counts in the check output (expiry, rent) drop by one each day; verdicts don't change. A testnet RPC hiccup shows as
 an RPC error, not a grade: re-run.

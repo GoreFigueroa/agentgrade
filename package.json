@@ -17,7 +17,8 @@
     "census": "node scripts/census-discover.ts && node scripts/census-grade.ts && node scripts/census-report.ts",
     "test": "node --test 'test/*.test.ts'",
     "typecheck": "tsc",
-    "verify": "node scripts/verify.ts"
+    "verify": "node scripts/verify.ts",
+    "build:site": "npx -y esbuild@0.28.2 src/browser.ts --bundle --format=esm --platform=browser --alias:@stellar/stellar-sdk=./scripts/sdk-global.js --banner:js=\"// Generated from src/browser.ts and src/readonly.ts by npm run build:site; do not edit.\" --outfile=site/agentgrade.js"
   },
   "dependencies": {
     "@noble/post-quantum": "0.8.1",

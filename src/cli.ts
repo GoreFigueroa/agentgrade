@@ -1,13 +1,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { Address, Asset, Keypair, Networks, Operation, rpc, TransactionBuilder, xdr } from '@stellar/stellar-sdk';
 import { addAgentRule, addr, externalSigner, i128, SimulationError, struct, u32, vec, type RuleSigner } from './account.ts';
-import { DAY, keepAlive, server, submit, submitClassic } from './chain.ts';
+import { DAY, keepAlive, net, server, submit, submitClassic } from './chain.ts';
 import { ensureDeployed, USDC, XLM_SAC } from './deploy.ts';
 import { grade, read, runway, simulatePayment, type Subject, x402 } from './grade.ts';
 import { agentSigner, type GradeTarget, parseCheckArgs, parseGradeArgs, type RuleView, UsageError } from './target.ts';
 import type { Result } from './judge.ts';
 import { parseDemoArgs, Recorder } from './report.ts';
-import { gradeReadonly } from './readonly.ts';
+import { checkReadonly, contextRules, gradeReadonly, ruleTarget, ruleTitle, unnamedPayee } from './readonly.ts';
 import { asUnnamedPayee, gradeAndFix, gradeFork } from './fork.ts';
 import { fixOperations } from './fix.ts';
 import { mlDsa44Key } from './pq.ts';
@@ -230,7 +230,7 @@ async function gradeByAddress(args: string[]) {
   if (t.readonly) {
     const payer = Keypair.random();
     await fund(payer); // the simulations' source; it pays nothing
-    const results = t.fork ? await gradeFork(t, payer.publicKey()) : await gradeReadonly(t, payer.publicKey());
+    const results = t.fork ? await gradeFork(t, payer.publicKey()) : await gradeReadonly(t, payer.publicKey(), net);
     print(`Rule ${t.rule} of ${t.account}, ${t.fork ? 'on a fork of testnet with throwaway keys' : "read without the agent's key"}`, results);
     if (results.some((r) => r.status === 'fail')) process.exitCode = 1;
     return;
@@ -270,50 +270,44 @@ async function keepAliveByAddress(args: string[]) {
 async function checkAccount(args: string[]) {
   const c = parseCheckArgs(args);
   const payer = Keypair.random();
-  await fund(payer); // the simulations' source; it pays nothing, and stands in for an address no rule names
+  await fund(payer); // the simulations' source; it pays nothing, and on the fork stands in for an address no rule names
   const source = payer.publicKey();
-  const payee = c.payee ?? source;
-  const count = Number(await read(source, c.account, 'get_context_rules_count', []).catch((e: Error) => {
-    throw /MissingValue|non-existent|HostError/.test(e.message) ? new UsageError(`account: ${c.account} is not a live OpenZeppelin smart account on testnet`) : e;
-  }));
+  const payee = c.payee ?? (c.fork ? source : unnamedPayee());
+  const { count, rules } = await contextRules(net, c.account, source);
   const out = [`agentgrade check, ${new Date().toISOString()}, Stellar testnet, ${c.fork ? 'on a fork with throwaway keys' : "read without the agents' keys"}`,
     `account ${c.account}: ${count} context rules; payee ${payee}${c.payee ? '' : ' (an address no rule names)'}`];
   console.log(out.join('\n'));
-  const MAX_ID = 256; // shortcut: rule ids past 256 aren't read; raise it if an account reports fewer rules than its count
-  let first = true;
   let failed = false;
   let notGraded = 0;
-  for (let id = 0, found = 0; found < count && id < MAX_ID; id++) {
-    const rule: RuleView | null = await read(source, c.account, 'get_context_rule', [u32(id)]).catch((e: Error) => {
-      if (e.message.includes('Error(Contract, #3000)')) return null; // a removed rule's id
-      throw e;
-    });
-    if (!rule) continue;
-    found++;
-    if (first) {
-      first = false;
-      const line = `\nRule ${id}: the account's first rule, usually the owner's; not graded (as in the census)`;
-      console.log(line);
-      out.push(line);
-      continue;
+  const say = (line: string) => { console.log(line); out.push(line); };
+  const report = (title: string, results: Result[]) => {
+    out.push(...print(title, results));
+    if (results.some((r) => r.detail.startsWith('the fork did not run'))) notGraded++;
+    else if (results.some((r) => r.status === 'fail')) failed = true;
+  };
+  const skipFirst = (id: number) => say(`\nRule ${id}: the account's first rule, usually the owner's; not graded (as in the census)`);
+  const notGradedLine = (title: string, message: string) => { say(`\n${title}\n  ? not graded: ${message}`); notGraded++; };
+  if (!c.fork) {
+    // The same generator site/agentgrade.js runs in the browser.
+    for await (const g of checkReadonly(net, c.account, rules, payee, source)) {
+      if ('first' in g) skipFirst(g.id);
+      else if ('error' in g) notGradedLine(g.title, g.error);
+      else report(g.title, g.results);
     }
-    const scoped = rule.context_type[0] === 'CallContract';
-    const t: GradeTarget = { account: c.account, rule: id, payee, token: scoped ? undefined : XLM_SAC, amount: c.fix ? 1_000_000n : 1n, agent: undefined, readonly: true, fork: c.fork, minRunwayDays: 7 };
-    const title = `Rule ${id} (${scoped ? `token ${String(rule.context_type[1]).slice(0, 8)}…` : 'any contract, graded with XLM'}, ${(rule.policies ?? []).length} ${(rule.policies ?? []).length === 1 ? 'policy' : 'policies'})`;
-    try {
-      if (c.fix) {
-        out.push(...await fixRule(t, title, source, c.source));
-        continue;
+  } else {
+    for (const [i, { id, rule }] of rules.entries()) {
+      if (i === 0) { skipFirst(id); continue; }
+      const t = ruleTarget(net, c.account, id, rule, payee, { amount: c.fix ? 1_000_000n : 1n, fork: true });
+      const title = ruleTitle(id, rule);
+      try {
+        if (c.fix) {
+          out.push(...await fixRule(t, title, source, c.source));
+          continue;
+        }
+        report(title, c.payee ? await gradeFork(t, source) : asUnnamedPayee(await gradeFork(t, source)));
+      } catch (e) {
+        notGradedLine(title, (e instanceof Error ? e.message : String(e)).split('\n')[0]!);
       }
-      const results = !c.fork ? await gradeReadonly(t, source) : c.payee ? await gradeFork(t, source) : asUnnamedPayee(await gradeFork(t, source));
-      out.push(...print(title, results));
-      if (results.some((r) => r.detail.startsWith('the fork did not run'))) notGraded++;
-      else if (results.some((r) => r.status === 'fail')) failed = true;
-    } catch (e) {
-      const line = `\n${title}\n  ? not graded: ${(e instanceof Error ? e.message : String(e)).split('\n')[0]}`;
-      console.log(line);
-      out.push(line);
-      notGraded++;
     }
   }
   mkdirSync(new URL('../.agentgrade/', import.meta.url), { recursive: true });

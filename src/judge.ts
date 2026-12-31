@@ -68,3 +68,14 @@ export function judge({ payment, approve, stranger, drain, expiresInDays, runway
       detail: x402.isValid ? '50,000 stroops' : reason(x402) },
   ];
 }
+
+/** OpenZeppelin's account tops up an entry it reads once it has fewer than this many days left. */
+const TOP_UP_BELOW_DAYS = 29;
+const DAY = 17_280; // ledgers
+
+/** Whole days before the shortest-lived entry falls under the top-up threshold; null when none has a lifetime. */
+export function runwayFrom(entries: { liveUntilLedgerSeq?: number | undefined }[], latestLedger: number) {
+  const left = entries.flatMap((e) => (e.liveUntilLedgerSeq === undefined ? [] : [(e.liveUntilLedgerSeq - latestLedger) / DAY]));
+  if (left.length === 0) return null;
+  return Math.max(0, Math.floor(Math.min(...left) - TOP_UP_BELOW_DAYS));
+}

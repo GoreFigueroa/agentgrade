@@ -3,7 +3,7 @@ import { dirname } from 'node:path';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { RPC_URL, server } from './chain.ts';
+import { net, RPC_URL, server } from './chain.ts';
 import { judge, type Result, type Sim } from './judge.ts';
 import { policyStateKeys, readFacts } from './readonly.ts';
 import { scValToNative, type xdr } from '@stellar/stellar-sdk';
@@ -92,7 +92,7 @@ export function judgeFork(f: ForkRun, token: string, facts: { expiresInDays: num
 
 /** Grade a rule with no key: the drain and x402 checks run on a fork of live testnet state, with throwaway signers. */
 export async function gradeFork(t: GradeTarget, source: string): Promise<Result[]> {
-  const facts = await readFacts(t, source);
+  const facts = await readFacts(t, source, net);
   const f = await runFork(t.account, t.rule, facts.token, t.payee, t.amount);
   return judgeFork(f, facts.token, facts, t.minRunwayDays, new Date());
 }
@@ -128,7 +128,7 @@ async function spendingLimit(t: GradeTarget, policies: { address: string; known?
  * sent: the fix comes back as a spec and a diff for the owner to review.
  */
 export async function gradeAndFix(t: GradeTarget, source: string) {
-  const facts = await readFacts(t, source);
+  const facts = await readFacts(t, source, net);
   const before = await runFork(t.account, t.rule, facts.token, t.payee, t.amount);
   const results = judgeFork(before, facts.token, facts, t.minRunwayDays, new Date());
   if (before.setup !== 'ok' || results.every((r) => r.status === 'pass')) return { facts, results, fix: null };

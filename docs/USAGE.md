@@ -34,7 +34,9 @@ npm run check -- <account C...> [--payee <address>] [--fork]
 - **What it grades:** each rule of the account after its first (usually the owner's), as the census does. It reads
   the rule count with `get_context_rules_count` and skips removed rule ids.
 - **Without `--fork`:** the keyless `--readonly` grade below on every rule (expiry, rent clock, policies), about
-  10 seconds for five rules.
+  10 seconds for five rules. Without `--payee` it pays a fresh contract address, which any token can pay without a
+  trustline. The live page runs this same code in the browser, on testnet or mainnet (`site/agentgrade.js`, rebuilt
+  with `npm run build:site`).
 - **With `--fork`:** all eight checks on a fork (below). Without `--payee` the payee is an address no rule names, so
   the payment going through is the failure (`Agent cannot pay an unnamed address`); when the rule blocks it, the drain
   and x402 checks need a payment the rule allows, so run again with `--payee <the agent's payee>`.

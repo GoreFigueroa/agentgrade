@@ -1,0 +1,8 @@
+# The default rules, plus one exception: recorded public Stellar RPC answers used by test/browser.test.ts. Their
+# "key" fields are base64 ledger keys (public chain addresses), which the generic-api-key rule mistakes for secrets.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "recorded public RPC answers (ledger keys)"
+paths = ['''^test/fixtures/rpc-C[A-Z2-7]{55}\.json$''']

@@ -21,8 +21,8 @@ export interface GradeTarget {
   minRunwayDays: number;
 }
 
-/** Bad input from the user: the CLI prints usage and exits 2. Anything else is the network or the chain. */
-export class UsageError extends Error {}
+import { UsageError } from './errors.ts';
+export { UsageError };
 const U32_MAX = 4_294_967_295;
 
 const isAddress = (a: string) => StrKey.isValidEd25519PublicKey(a) || StrKey.isValidContract(a) || StrKey.isValidMed25519PublicKey(a);

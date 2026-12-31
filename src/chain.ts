@@ -5,6 +5,8 @@ export const NETWORK = Networks.TESTNET;
 export const RPC_URL = process.env.RPC_URL || 'https://soroban-testnet.stellar.org';
 export const server = new rpc.Server(RPC_URL, { allowHttp: RPC_URL.startsWith('http://') });
 export const DAY = 17_280; // ledgers
+/** For the browser-safe readers in readonly.ts. */
+export const net = { server, passphrase: NETWORK };
 
 export async function build(source: string, op: xdr.Operation, data?: xdr.SorobanTransactionData, fee = BASE_FEE) {
   const b = new TransactionBuilder(await server.getAccount(source), { fee, networkPassphrase: NETWORK });

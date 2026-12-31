@@ -37,7 +37,7 @@ account the demo created on Dec 27 from testnet's public RPC, without its keys, 
 drop by one each day):
 
 ```text
-account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee GB4I… (an address no rule names)
+account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee CDPYTZCK… (an address no rule names)
 
 Rule 1 (token CDLZFC3S…, 0 policies)
   ✔ Agent's rule expires                     in 26 days
@@ -54,7 +54,7 @@ tests, the typecheck, the contract tests, the check above, and the same check wi
 Rust the two Rust steps print SKIP. It ends with:
 
 ```text
-TypeScript tests (offline)                              PASS    71 passed, 0 failed; exit 0
+TypeScript tests (offline)                              PASS    73 passed, 0 failed; exit 0
 Typecheck                                               PASS    exit 0
 Contract tests (cargo test)                             PASS    39 passed; exit 0
 Keyless check of the demo account (testnet, read-only)  PASS    5 rules graded; .agentgrade/check-CDOKHZS2…-2026-12-31T145129.txt; exit 1 (some of its rules fail checks, as the README shows)
@@ -62,6 +62,10 @@ All eight checks on a fork, no keys (--fork)            PASS    5 rules graded; 
 
 PASS: 5 passed, 0 skipped, 0 failed
 ```
+
+**No terminal?** The [live page](https://gorefigueroa.github.io/agentgrade/#check) runs step 2 in your browser, with
+the same code: paste any smart account on testnet or mainnet, or press "Try this one" for the account above. It shows
+the drain and x402 checks as ungraded in the browser, because they sign as the agent (run `--fork` for those).
 
 To see a real x402 payment as well, `npm run demo` (about 3 minutes) creates a throwaway account on testnet, grades five
 rules and pays once ([what it prints](#try-it)).
@@ -75,7 +79,7 @@ Or open it in a GitHub Codespace (`.devcontainer/` installs Node 22 and the pinn
 **▶ [Watch the 90-second demo video](https://youtu.be/2Z-QgGpOwgA)** ·
 **[Live results, re-run on testnet every day](https://gorefigueroa.github.io/agentgrade/)** ·
 [![ci](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml/badge.svg)](https://github.com/GoreFigueroa/agentgrade/actions/workflows/ci.yml)  
-110 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
+112 tests (TypeScript + Rust) · all 6 contracts rebuilt from source and compared byte for byte in CI · Apache-2.0
 
 **Terms.** *Smart account*: a Stellar wallet that is a contract ([OpenZeppelin's](https://github.com/OpenZeppelin/stellar-contracts)).
 *Rule*: a setting on it that says which key may spend which token; a *policy* adds limits (a cap, a payee list).
@@ -363,7 +367,7 @@ The first, three-rule run of Dec 25 and its evidence are in [`docs/results-2026-
 ## How to run
 
 Needs Node 22.18 or later (`nvm use` reads `.nvmrc`). No keys, accounts or environment variables.
-`npm test` runs the 71 TypeScript tests offline; `cargo test` the 39 contract tests. If `cargo` isn't found (Homebrew's
+`npm test` runs the 73 TypeScript tests offline; `cargo test` the 39 contract tests. If `cargo` isn't found (Homebrew's
 rustup), run `export PATH="$(dirname "$(rustup which --toolchain 1.100.1 cargo)"):$PATH"` first.
 
 | Command | What it does |
@@ -405,9 +409,9 @@ Every option, exit codes, the `--fork` and `--readonly` details, the Action's in
   `scripts/census-fix.ts` applies the proposed fix to the census's failing rules.
 - `src/fix.ts`: the fix generator and the owner's unsigned calls.
 - `docs/`: the demo logs the numbers above come from, and [`USAGE.md`](docs/USAGE.md), every command and option.
-- `site/`: the live page, including a box that runs the keyless grade in the browser against testnet
-  (`site/check.js`, the same reads as `src/readonly.ts`; `test/site.test.ts` keeps their verdicts and policy hashes
-  equal). `.github/workflows/site.yml` runs `npm run demo -- --report site/latest.json` every day and
+- `site/`: the live page, including a box that runs `npm run check` (without `--fork`) in the browser, on testnet or
+  mainnet: `site/agentgrade.js` is `src/browser.ts` and `src/readonly.ts` bundled by `npm run build:site`, and
+  `test/browser.test.ts` checks that it and the CLI give the same grades on recorded RPC answers for three accounts. `.github/workflows/site.yml` runs `npm run demo -- --report site/latest.json` every day and
   publishes it with GitHub Pages; if testnet fails, the page keeps the last good run and shows its date.
 
 ## What's mocked

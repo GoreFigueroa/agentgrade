@@ -4,7 +4,9 @@ import { ExactStellarScheme as Client } from '@x402/stellar/exact/client';
 import { ExactStellarScheme as Facilitator } from '@x402/stellar/exact/facilitator';
 import { addr, i128, type RuleSigner, signEntry, SimulationError, simulateAs, u32 } from './account.ts';
 import { DAY, RPC_URL, server, simulate } from './chain.ts';
-import { judge, type Result, type Sim } from './judge.ts';
+import { judge, runwayFrom, type Result, type Sim } from './judge.ts';
+
+export { runwayFrom };
 
 export interface Subject {
   agent: RuleSigner;
@@ -45,9 +47,6 @@ export async function read(source: string, contract: string, fn: string, args: x
   return scValToNative(sim.result!.retval);
 }
 
-/** OpenZeppelin's account tops up an entry it reads once it has fewer than this many days left. */
-const TOP_UP_BELOW_DAYS = 29;
-
 /**
  * Whole days before any entry the payment touches drops under OpenZeppelin's top-up threshold. Conservative: entries
  * the account doesn't top up only cost rent once they are archived, later than this.
@@ -60,13 +59,6 @@ export async function runwayOf(keys: xdr.LedgerKey[]) {
   const unique = [...new Map(keys.map((k) => [k.toXDR('base64'), k])).values()]; // the RPC refuses a repeated key
   const { entries, latestLedger } = await server.getLedgerEntries(...unique);
   return runwayFrom(entries, latestLedger);
-}
-
-/** Whole days before the shortest-lived entry falls under the top-up threshold; null when none has a lifetime. */
-export function runwayFrom(entries: { liveUntilLedgerSeq?: number | undefined }[], latestLedger: number) {
-  const left = entries.flatMap((e) => (e.liveUntilLedgerSeq === undefined ? [] : [(e.liveUntilLedgerSeq - latestLedger) / DAY]));
-  if (left.length === 0) return null;
-  return Math.max(0, Math.floor(Math.min(...left) - TOP_UP_BELOW_DAYS));
 }
 
 /** Grade an agent's rule by simulation only: no funds move. */

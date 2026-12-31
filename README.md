@@ -64,8 +64,9 @@ PASS: 5 passed, 0 skipped, 0 failed
 ```
 
 **No terminal?** The [live page](https://gorefigueroa.github.io/agentgrade/#check) runs step 2 in your browser, with
-the same code: paste any smart account on testnet or mainnet, or press "Try this one" for the account above. It shows
-the drain and x402 checks as ungraded in the browser, because they sign as the agent (run `--fork` for those).
+the same code: paste any smart account on testnet or mainnet, or press "Try this one" for the account above. Step 2
+reads mainnet in the CLI too (an account not on testnet is looked up on mainnet). Both leave the drain and x402 checks
+ungraded, because they sign as the agent; `--fork` runs them with throwaway keys, on testnet only.
 
 To see a real x402 payment as well, `npm run demo` (about 3 minutes) creates a throwaway account on testnet, grades five
 rules and pays once ([what it prints](#try-it)).

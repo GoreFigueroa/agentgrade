@@ -11,6 +11,7 @@ import { checkReadonly, contextRules, gradeReadonly, ruleTarget, ruleTitle, unna
 import { asUnnamedPayee, gradeAndFix, gradeFork } from './fork.ts';
 import { fixOperations } from './fix.ts';
 import { mlDsa44Key } from './pq.ts';
+import { NETWORKS } from './browser.ts';
 import { randomBytes } from 'node:crypto';
 
 const UNIT = 10_000_000n; // XLM and testnet USDC both have 7 decimals
@@ -270,11 +271,23 @@ async function keepAliveByAddress(args: string[]) {
 async function checkAccount(args: string[]) {
   const c = parseCheckArgs(args);
   const payer = Keypair.random();
-  await fund(payer); // the simulations' source; it pays nothing, and on the fork stands in for an address no rule names
-  const source = payer.publicKey();
+  const source = payer.publicKey(); // the simulations' source; it pays nothing, and on the fork stands in for an address no rule names
   const payee = c.payee ?? (c.fork ? source : unnamedPayee());
-  const { count, rules } = await contextRules(net, c.account, source);
-  const out = [`agentgrade check, ${new Date().toISOString()}, Stellar testnet, ${c.fork ? 'on a fork with throwaway keys' : "read without the agents' keys"}`,
+  // Testnet first; an account only on mainnet gets the read-only check (as on the page), since the fork is testnet-only.
+  let on = { net, name: 'testnet' };
+  const listed = await contextRules(net, c.account, source).catch(async (e: unknown) => {
+    if (!(e instanceof UsageError)) throw e;
+    const m = NETWORKS.find((n) => n.name === 'mainnet')!;
+    on = { net: { server: new rpc.Server(m.url), passphrase: m.passphrase }, name: 'mainnet' };
+    const got = await contextRules(on.net, c.account, source).catch((e2: unknown) => {
+      throw e2 instanceof UsageError ? new UsageError(`account: ${c.account} is not a live OpenZeppelin smart account on testnet or mainnet`) : e2;
+    });
+    if (c.fork) throw new UsageError(`account: ${c.account} is on mainnet, and --fork forks testnet only. Run without --fork for the read-only check, which reads mainnet.`);
+    return got;
+  });
+  if (on.name === 'testnet') await fund(payer);
+  const { count, rules } = listed;
+  const out = [`agentgrade check, ${new Date().toISOString()}, Stellar ${on.name}, ${c.fork ? 'on a fork with throwaway keys' : "read without the agents' keys"}`,
     `account ${c.account}: ${count} context rules; payee ${payee}${c.payee ? '' : ' (an address no rule names)'}`];
   console.log(out.join('\n'));
   let failed = false;
@@ -289,7 +302,7 @@ async function checkAccount(args: string[]) {
   const notGradedLine = (title: string, message: string) => { say(`\n${title}\n  ? not graded: ${message}`); notGraded++; };
   if (!c.fork) {
     // The same generator site/agentgrade.js runs in the browser.
-    for await (const g of checkReadonly(net, c.account, rules, payee, source)) {
+    for await (const g of checkReadonly(on.net, c.account, rules, payee, source)) {
       if ('first' in g) skipFirst(g.id);
       else if ('error' in g) notGradedLine(g.title, g.error);
       else report(g.title, g.results);
@@ -357,7 +370,7 @@ async function fixRule(t: GradeTarget, title: string, source: string, feeSource:
 }
 
 const usage = `usage:
-  npm run check -- <account C...> [--payee <address>] [--fork]   (every rule, no keys; --fork runs all eight checks, needs Rust)
+  npm run check -- <account C...> [--payee <address>] [--fork]   (every rule, no keys, testnet or mainnet; --fork runs all eight checks on testnet, needs Rust)
   npm run check -- <account C...> --payee <address> --fix [--source <G...>]   (propose the smallest fix per rule, prove it on the fork; never signs)
   npm run demo [-- --usdc] [--report <file.json>]
   npm run pq   (an Ed25519 agent and a post-quantum ML-DSA-44 agent, graded side by side)

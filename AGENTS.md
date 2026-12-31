@@ -35,7 +35,7 @@ an RPC error, not a grade: re-run.
 | Claim | Check |
 |---|---|
 | 97,369 OpenZeppelin smart accounts | `node -e 'console.log(require("./report/census.json").summary.accounts.found)'` and `wc -l report/census-accounts.csv` (97,370 with the header) |
-| 453 of 1,062 sampled token rules pay an unlisted address; 123 send the whole balance | `node -e 'const f=require("./report/census.json").summary.fork.CallContract; console.log(f.ran, f.paysAnAddressNoRuleNames, f.sendsWholeBalance)'` → `1062 453 123` |
+| 453 of 1,062 sampled token rules pay an unlisted address; 123 send the whole balance (some of those keys may be a second device or a recovery key, not an agent) | `node -e 'const f=require("./report/census.json").summary.fork.CallContract; console.log(f.ran, f.paysAnAddressNoRuleNames, f.sendsWholeBalance)'` → `1062 453 123` |
 | 430 of 453 pass after `--fix` | `node -e 'const s=require("./report/census-fix.json").summary; console.log(s.rules, s.passAllSix)'` → `453 430` |
 | All 176 fork verdicts matched the signed grade | `grep -c '^  same' docs/fork-parity-2026-12-30.txt` → `176` (no line marks a difference) |
 | Contract IDs and transactions in the README | open them on https://stellar.expert/explorer/testnet; each is also in the cited `docs/` run file |

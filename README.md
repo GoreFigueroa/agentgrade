@@ -1,7 +1,8 @@
 # agentgrade
 
-**You handed an AI agent a key to your Stellar wallet. Can that key pay a stranger? In 1,062 agent rules we sampled on
-testnet, 4 in 10 could.**
+**You handed an AI agent a key to your Stellar wallet. Can that key pay a stranger? In 1,062 token rules we sampled on
+testnet, 4 in 10 let one key pay a stranger.** Some of those keys may be a second device or a recovery key rather than
+an agent.
 
 Not another guard: agentgrade audits the agent wallets already on chain. Paste any Stellar smart account and see what
 its agent key can really do. No keys.

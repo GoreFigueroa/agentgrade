@@ -1,4 +1,4 @@
-"""Assert that the video (v9) shows only what the real runs, the census and the README say. Run: python3 -I verify_text.py
+"""Assert that the video (v10) shows only what the real runs, the census and the README say. Run: python3 -I verify_text.py
 Every number, hash and address in the visible text of each scene must appear in a source; the terminal rows must be
 real log lines; the chart's bars must be the census's own fractions; every headline count must also be what the README
 says today. v8 (Dec 30): + the fix scene (docs/fix-run-2026-12-30.txt, report/census-fix.json), - the rent scene."""
@@ -80,7 +80,7 @@ fixlines = [l.strip() for l in FIXLOG.splitlines()]
 for i in ["l1", "l2", "l3", "l4", "r1", "r2", "r3", "r4"]:
     shown = re.sub(r"<[^>]+>", "", re.search(rf'<div class="fl[^"]*" id="fx-{i}">(.*?)</div>', fx)[1]).replace("&lt;", "<").replace("&gt;", ">").strip()
     assert any(l == shown or (shown.endswith("…") and l.startswith(shown.rstrip(" …"))) for l in fixlines), (i, shown)
-assert "Rule 3 (token CDLZFC3S…, 1 policies), after the fix, on a fork" in FIXLOG and "agentgrade never signs or submits" in FIXLOG
+assert "Rule 3 (token CDLZFC3S…, 1 policy), after the fix, on a fork" in FIXLOG and "agentgrade never signs or submits" in FIXLOG
 assert "CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL" in FIXLOG and "--fix" in fx
 ok, rules = FIXED["passAllSix"], FIXED["rules"]
 assert rules == CC["paysAnAddressNoRuleNames"] == 453  # the 453 that paid, the same rules as the census scene
@@ -103,4 +103,4 @@ for n in SCENES:
         num = num.rstrip(".,")
         if num in ALLOW: continue
         assert num in CORPUS or num.replace(",", "") in FLAT, (n, num)
-print("ok: v9 on-screen numbers, rows and codes match census.json, census-fix.json, the --fork and --fix runs, the parity log, the PQ run and the README")
+print("ok: v10 on-screen numbers, rows and codes match census.json, census-fix.json, the --fork and --fix runs, the parity log, the PQ run and the README")

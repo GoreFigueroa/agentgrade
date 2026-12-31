@@ -2,9 +2,10 @@ import { execFile } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { RPC_URL } from './chain.ts';
+import { RPC_URL, server } from './chain.ts';
 import { judge, type Result, type Sim } from './judge.ts';
-import { readFacts } from './readonly.ts';
+import { policyStateKeys, readFacts } from './readonly.ts';
+import { scValToNative, type xdr } from '@stellar/stellar-sdk';
 import type { GradeTarget } from './target.ts';
 import { type FixSpec, proposeFix } from './fix.ts';
 
@@ -92,6 +93,16 @@ export function asUnnamedPayee(results: Result[]): Result[] {
   ];
 }
 
+/** The smallest OpenZeppelin spending_limit on the rule (its AccountContext entry), so a fix can stay within it. */
+async function spendingLimit(t: GradeTarget, policies: { address: string; known?: { name: string } | undefined }[]) {
+  const keys = policies.filter((p) => p.known?.name === "OpenZeppelin's spending_limit").map((p) => policyStateKeys(p.address, t.account, t.rule)[2]!);
+  if (!keys.length) return undefined;
+  const { entries } = await server.getLedgerEntries(...keys);
+  const limits = entries.map((e) => scValToNative((e.val as unknown as { contractData: { val: xdr.ScVal } }).contractData.val) as { spending_limit: bigint; period_ledgers: number })
+    .map((l) => ({ amount: BigInt(l.spending_limit), periodLedgers: Number(l.period_ledgers) }));
+  return limits.sort((a, b) => (a.amount < b.amount ? -1 : 1))[0];
+}
+
 /**
  * Grade a rule on the fork, propose the smallest fix, apply it on a fresh fork and grade again. Nothing is signed or
  * sent: the fix comes back as a spec and a diff for the owner to review.
@@ -101,7 +112,8 @@ export async function gradeAndFix(t: GradeTarget, source: string) {
   const before = await runFork(t.account, t.rule, facts.token, t.payee, t.amount);
   const results = judgeFork(before, facts.token, facts, t.minRunwayDays, new Date());
   if (before.setup !== 'ok' || results.every((r) => r.status === 'pass')) return { facts, results, fix: null };
-  const { spec, diff } = proposeFix({ run: before, token: facts.token, policies: facts.policies, expiresInDays: facts.expiresInDays, payee: t.payee, amount: t.amount, payeeCap: deployed.payeeCap.id });
+  const { spec, diff } = proposeFix({ run: before, token: facts.token, policies: facts.policies, expiresInDays: facts.expiresInDays, payee: t.payee, amount: t.amount, payeeCap: deployed.payeeCap.id,
+    limit: await spendingLimit(t, facts.policies) });
   if (!spec) return { facts, results, fix: null };
   const run = await runFork(t.account, t.rule, facts.token, t.payee, t.amount, { ...spec, keep_alive: true });
   const after = judgeFork(run, facts.token, { expiresInDays: spec.valid_for ? 30 : facts.expiresInDays, runwayDays: facts.runwayDays }, t.minRunwayDays, new Date())

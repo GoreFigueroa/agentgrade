@@ -27,15 +27,19 @@ export interface FixInput {
   payee: string;
   amount: bigint;
   payeeCap: string;
+  /** The smallest spending_limit among the policies the fix removes, if known: payee-cap's caps stay within it. */
+  limit?: { amount: bigint; periodLedgers: number } | undefined;
 }
 
 /**
  * The smallest change that should make the rule pass all eight checks: drop the policies x402 refuses, add payee-cap
  * for the intended payee when the key can pay a stranger, approve or drain (or lost its cap), and set an expiry if
- * there is none. Null when the run shows nothing to fix.
+ * there is none. Null when the run shows nothing to fix, and when the rule refuses the payment to the payee: a fix
+ * never widens what the owner allowed (who may be paid, or how much).
  */
 export function proposeFix(i: FixInput): { spec: FixSpec | null; diff: string[] } {
   const r = i.run;
+  if (!r.payment?.ok) return { spec: null, diff: [] };
   const emitters = r.payment?.ok ? r.payment.events.filter((e) => e.contract !== i.token || e.topic !== 'transfer') : [];
   const named = (a: string) => i.policies.find((p) => p.address === a)?.known?.name;
   const remove = [...new Set([
@@ -47,14 +51,18 @@ export function proposeFix(i: FixInput): { spec: FixSpec | null; diff: string[] 
   const add = !hasCap && (open || remove.length > 0)
     // payee-cap checks the rule's signers itself: a multi-signer rule one key could already pay through keeps that (1),
     // anything else needs all of them (0).
-    ? [{ policy: i.payeeCap, payees: [i.payee], per_payment: String(i.amount), per_window: String(4n * i.amount), window_ledgers: DAY,
-      signers_required: (r.signers ?? 1) > 1 && r.payment?.ok ? 1 : 0 }]
+    // The caps stay within a removed spending_limit: no more per payment, and no more per its period.
+    ? [{ policy: i.payeeCap, payees: [i.payee],
+      per_payment: String(i.limit && i.limit.amount < i.amount ? i.limit.amount : i.amount),
+      per_window: String(i.limit && i.limit.amount < 4n * i.amount ? i.limit.amount : 4n * i.amount),
+      window_ledgers: i.limit ? i.limit.periodLedgers : DAY,
+      signers_required: (r.signers ?? 1) > 1 ? 1 : 0 }]
     : [];
   const valid_for = i.expiresInDays === null || i.expiresInDays < 0 ? 30 * DAY : null;
   if (!remove.length && !add.length && valid_for === null) return { spec: null, diff: [] };
   const diff = [
     ...remove.map((p) => `- policy ${p.slice(0, 8)}…${named(p) ? ` (${named(p)})` : ''}: ${emitters.find((e) => e.contract === p)?.topic ? `emits ${emitters.find((e) => e.contract === p)!.topic}, which x402 refuses` : 'x402 refuses its payments'}`),
-    ...add.map((a) => `+ policy payee-cap ${a.policy.slice(0, 8)}…: pays only ${a.payees[0]!.slice(0, 8)}…, at most ${a.per_payment} units per payment and ${a.per_window} per day${a.signers_required ? `, ${a.signers_required} of the rule's ${r.signers} signers` : ''}`),
+    ...add.map((a) => `+ policy payee-cap ${a.policy.slice(0, 8)}…: pays only ${a.payees[0]!.slice(0, 8)}…, at most ${a.per_payment} units per payment and ${a.per_window} per ${a.window_ledgers === DAY ? 'day' : `${a.window_ledgers} ledgers`}${a.signers_required ? `, ${a.signers_required} of the rule's ${r.signers} signers` : ''}`),
     ...(valid_for ? [`~ valid_until: ${i.expiresInDays === null ? 'never' : 'expired'} → 30 days from now`] : []),
   ];
   return { spec: { remove, add, valid_for }, diff };

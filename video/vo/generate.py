@@ -1,12 +1,10 @@
-"""agentgrade demo VO (v6, Dec 30). One narrator (Eric; Isabel voiced the Dec 28 v5 render), one file per scene; ElevenLabs text-to-speech, previous/next text for continuity.
+"""agentgrade demo voiceover: one narrator (ElevenLabs voice Eric), one file per scene; text-to-speech with previous/next text for continuity.
 Run from video/: zsh -ic 'python3 -I vo/generate.py [scene ...]' (reads ELEVENLABS_API_KEY; never prints it).
-Text mirrors ../script.md; "x402" and "agentgrade" are spelled the way they should be spoken."""
+"x402" and "agentgrade" are spelled the way they should be spoken."""
 import json, os, sys, urllib.request
 H = os.path.dirname(os.path.abspath(__file__))
-ERIC = "cjVigY5qzO86Huf0OWal"  # v4-v5 narrator
-ISABEL = "rixsIpPlTphvsJd2mI03"
-VOICE = ERIC  # v6: back to Eric, the brief's narrator
-ORDER = [  # v8 (Dec 30): + fix, - rent; v7: census of 1,062 token rules
+VOICE = "cjVigY5qzO86Huf0OWal"  # Eric
+ORDER = [
     ("hook", "Four in ten agent wallet rules we tested on Stellar let one key pay a stranger. Agent grade checks yours in one command. No keys needed."),
     ("modes", "An agent wallet fails in two ways. Drained: one key can approve a spender, or send the whole balance. Or it can't pay: x four-oh-two refuses the policy's event, and its fee."),
     ("fork", "Give it any account. It forks live testnet on your machine, swaps the signers for throwaway keys, and runs all eight checks. This rule fails three. On our own accounts, the fork matched the signed grade on all one hundred seventy-six checks."),

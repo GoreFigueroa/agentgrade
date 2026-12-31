@@ -34,8 +34,20 @@ test('a two-signer rule that one key could pay through keeps that: payee-cap req
   const { spec, diff } = proposeFix({ ...base, run, policies: [] });
   assert.equal(spec!.add[0]!.signers_required, 1);
   assert.match(diff[0]!, /1 of the rule's 2 signers/);
-  const blocked: ForkRun = { ...run, payment: refused };
-  assert.equal(proposeFix({ ...base, run: blocked, policies: [] }).spec!.add[0]!.signers_required, 0); // no evidence one key may pay: all
+});
+
+test("a fix never widens the owner's allowlist: a rule that refuses the payee gets no fix", () => {
+  const guard = { address: c(5), known: { name: "OpenZeppelin's recipient_guard", x402: false, note: '' } };
+  const run: ForkRun = { ledger: 1, setup: 'ok', payment: { ok: false, error: 'Error(Auth, InvalidAction) <- Error(Contract, #3245)' }, approve: refused, stranger: refused, drain: open };
+  assert.deepEqual(proposeFix({ ...base, run, policies: [guard] }), { spec: null, diff: [] });
+});
+
+test("nor the owner's amount: payee-cap's caps stay within a removed spending_limit, over its period", () => {
+  const run: ForkRun = { ledger: 1, setup: 'ok', payment: { ok: true, fee: 9_500, events: [{ contract: limit, topic: 'spending_limit_enforced' }, transfer] }, approve: refused, stranger: open, drain: refused };
+  const add = proposeFix({ ...base, run, policies: [{ address: limit, known: stock }], limit: { amount: 2_500_000n, periodLedgers: 100 } }).spec!.add[0]!;
+  assert.deepEqual([add.per_payment, add.per_window, add.window_ledgers], ['1000000', '2500000', 100]);
+  const tight = proposeFix({ ...base, run, policies: [{ address: limit, known: stock }], limit: { amount: 400n, periodLedgers: 100 } }).spec!.add[0]!;
+  assert.deepEqual([tight.per_payment, tight.per_window], ['400', '400']);
 });
 
 test('a rule that already passes, or keeps its payee-cap, gets no change', () => {

@@ -1,11 +1,11 @@
 [0s] 453 token-scoped rules paid an address no rule names in the census (ledger 6527891); fixing each on a fork
-[62s] 50/453
-[124s] 100/453
-[189s] 150/453
-[259s] 200/453
-[328s] 250/453
-[401s] 300/453
-[468s] 350/453
-[537s] 400/453
-[608s] 450/453
-[613s] 453 of 453 pass the four drain checks and x402's shape check after the fix, and 430 also x402's fee check after keep-alive; the fix could not be applied on 0; still failing by check: {"pays-payee":0,"blocks-approve":0,"blocks-stranger":0,"caps-amount":0,"x402-shape":0,"x402-payable":23}
+[55s] 50/453
+[103s] 100/453
+[158s] 150/453
+[211s] 200/453
+[266s] 250/453
+[319s] 300/453
+[376s] 350/453
+[428s] 400/453
+[486s] 450/453
+[489s] 453 of 453 pass the four drain checks and x402's shape check after the fix, and 430 also x402's fee check after keep-alive; the fix could not be applied on 0; still failing by check: {"pays-payee":0,"blocks-approve":0,"blocks-stranger":0,"caps-amount":0,"x402-shape":0,"x402-payable":23}

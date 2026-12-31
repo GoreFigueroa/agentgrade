@@ -297,7 +297,7 @@ async function checkAccount(args: string[]) {
     }
     const scoped = rule.context_type[0] === 'CallContract';
     const t: GradeTarget = { account: c.account, rule: id, payee, token: scoped ? undefined : XLM_SAC, amount: c.fix ? 1_000_000n : 1n, agent: undefined, readonly: true, fork: c.fork, minRunwayDays: 7 };
-    const title = `Rule ${id} (${scoped ? `token ${String(rule.context_type[1]).slice(0, 8)}…` : 'any contract, graded with XLM'}, ${(rule.policies ?? []).length} policies)`;
+    const title = `Rule ${id} (${scoped ? `token ${String(rule.context_type[1]).slice(0, 8)}…` : 'any contract, graded with XLM'}, ${(rule.policies ?? []).length} ${(rule.policies ?? []).length === 1 ? 'policy' : 'policies'})`;
     try {
       if (c.fix) {
         out.push(...await fixRule(t, title, source, c.source));
@@ -331,7 +331,7 @@ async function fixRule(t: GradeTarget, title: string, source: string, feeSource:
   if (!fix) {
     const pays = results.find((r) => r.id === 'pays-payee')?.status === 'pass';
     say(results.every((r) => r.status === 'pass') ? '  Nothing to fix.'
-      : !pays ? "  No fix proposed: this rule refuses the payment to --payee and has no policy to replace; if the agent should pay it, add it to the rule's payee list."
+      : !pays ? "  No fix proposed: the owner's rule doesn't allow paying --payee, and a fix never widens what the owner allowed."
         : '  No fix proposed for what fails here (the rent clock is reset by keep-alive, not by a rule change).');
     return out;
   }

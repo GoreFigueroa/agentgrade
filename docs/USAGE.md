@@ -62,8 +62,9 @@ npm run check -- <account C...> --payee <the agent's payee> --fix [--source <G..
   `add_policy`, `update_context_rule_valid_until`) in base64 XDR; with `--source`, unsigned and unsimulated
   transactions with that account as the fee source. The owner simulates, signs with the owner rule's key and submits.
   agentgrade never signs or submits anything. Each rule's fix is saved to `.agentgrade/fix-<account>-rule<id>.json`.
-- **A rule that refuses `--payee`** and has no policy to replace gets no fix: add the payee to its list if the agent
-  should pay it.
+- **It never widens what the owner allowed.** A rule that refuses `--payee` (a payee list without it, say) gets no fix:
+  the owner adds the payee if the agent should pay it. When the fix removes OpenZeppelin's `spending_limit`, payee-cap's
+  caps stay within its limit and period.
 
 ## Grade one rule by address
 
@@ -175,7 +176,8 @@ jobs:
   OpenZeppelin's account verifies, the runway arithmetic, which entries keep-alive extends, the keyless grade's key
   shapes and policy matching, the ML-DSA-44 key and signature layout, and that `wasm/` matches the hashes in `deployments.json`. Offline.
 - `cargo test`: the contracts, including the rent measurements above. Needs Rust;
-  `rust-toolchain.toml` pins Rust 1.100.1 with the `wasm32v1-none` target. If `cargo` isn't found after installing rustup, add
-  `~/.cargo/bin` to your `PATH` (`export PATH="$HOME/.cargo/bin:$PATH"`), or run `rustup run 1.100.1 cargo test`.
+  `rust-toolchain.toml` pins Rust 1.100.1 with the `wasm32v1-none` target. If `cargo` isn't found (Homebrew's rustup doesn't
+  install the `~/.cargo/bin` proxies), put the pinned toolchain on your `PATH`:
+  `rustup toolchain install 1.100.1 --target wasm32v1-none && export PATH="$(dirname "$(rustup which --toolchain 1.100.1 cargo)"):$PATH"`.
 - `scripts/check-wasm.sh` rebuilds the contracts with `stellar contract build` (stellar CLI 30.0.1) and checks they
   match `wasm/` byte for byte.

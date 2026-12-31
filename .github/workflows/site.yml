@@ -1,5 +1,5 @@
 # The live page: runs the full testnet demo every day and publishes its results with GitHub Pages.
-# If testnet or Friendbot fails, the page keeps the last good run (site/latest.json in git) and shows its date.
+# If testnet or Friendbot fails, the page keeps the newest good run (the published one, or git's if newer) and shows its date and age.
 name: site
 
 on:
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,10 +31,26 @@ jobs:
       - name: Live demo on testnet
         id: demo
         continue-on-error: true
-        run: npm run demo -- --report site/latest.json
-      - name: Note a failed run
+        # Up to 3 tries, only for testnet hiccups: a dropped transaction (NOT_FOUND) or a busy RPC (-32004, preflight queue full).
+        # The demo writes site/latest.json only when it finishes, so a failed try leaves the file untouched.
+        run: |
+          for try in 1 2 3; do
+            npm run demo -- --report site/latest.json 2>&1 | tee demo.log && exit 0
+            grep -qE 'NOT_FOUND|-32004|preflight queue full|TRY_AGAIN_LATER' demo.log || exit 1
+            [ "$try" = 3 ] || { echo "::warning::Transient testnet error, retrying in $((try * 90)) s"; sleep $((try * 90)); }
+          done
+          exit 1
+        shell: bash -o pipefail {0}
+      - name: Keep the last good published run
         if: steps.demo.outcome == 'failure'
-        run: echo "::warning::The testnet demo failed; publishing the last good run from git."
+        # The page shows the run's own date and age, so an older run never reads as today's.
+        run: |
+          echo "::warning::The testnet demo failed; publishing the newest good run, not today's."
+          curl -fsS --retry 3 https://gorefigueroa.github.io/agentgrade/latest.json -o published.json || exit 0
+          node -e '
+            const fs = require("fs"), at = (f) => Date.parse(JSON.parse(fs.readFileSync(f)).ranAt);
+            if (at("published.json") > at("site/latest.json")) { fs.copyFileSync("published.json", "site/latest.json"); console.log("Kept the published run"); }
+          '
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

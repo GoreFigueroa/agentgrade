@@ -412,7 +412,7 @@ Every option, exit codes, the `--fork` and `--readonly` details, the Action's in
 - `site/`: the live page, including a box that runs `npm run check` (without `--fork`) in the browser, on testnet or
   mainnet: `site/agentgrade.js` is `src/browser.ts` and `src/readonly.ts` bundled by `npm run build:site`, and
   `test/browser.test.ts` checks that it and the CLI give the same grades on recorded RPC answers for three accounts. `.github/workflows/site.yml` runs `npm run demo -- --report site/latest.json` every day and
-  publishes it with GitHub Pages; if testnet fails, the page keeps the last good run and shows its date.
+  publishes it with GitHub Pages. It retries a dropped transaction or a busy RPC up to twice; if the run still fails, the page keeps the newest good run and shows its date and age.
 
 ## What's mocked
 

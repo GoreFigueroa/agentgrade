@@ -627,8 +627,8 @@
 
   fetch('latest.json', { cache: 'no-store' }).then((res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); }).then((r) => {
     const when = new Date(r.ranAt), age = (Date.now() - when) / 864e5, stamp = when.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
-    document.getElementById('live-text').textContent = `Live on Stellar ${r.network} · ${stamp}${age > 3 ? ` · ${Math.floor(age)} days ago` : ''}`;
-    if (age > 3) document.getElementById('live').classList.add('stale');
+    document.getElementById('live-text').textContent = `Live on Stellar ${r.network} · ${stamp}${age >= 1 ? ` · not today's: ${Math.floor(age)} day${age >= 2 ? 's' : ''} old` : ''}`;
+    if (age > 1.5) document.getElementById('live').classList.add('stale');
     window.__latest = r;
     document.getElementById('term-meta').textContent = `${r.symbol} · ${stamp}`;
     document.getElementById('matrix-meta').textContent = `${r.symbol} · ${stamp}`;

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { StrKey } from '@stellar/stellar-sdk';
-import { judgeFork, type ForkRun } from '../src/fork.ts';
+import { asUnnamedPayee, judgeFork, type ForkRun } from '../src/fork.ts';
 import { parseGradeArgs } from '../src/target.ts';
 
 const token = StrKey.encodeContract(Buffer.alloc(32, 2));
@@ -46,4 +46,15 @@ test('an open rule fails the drain checks; a fork that could not set up is a fai
   const broken = status({ ledger: 1, setup: 'the account refused add_signer' });
   assert.equal(broken['pays-payee'], 'fail');
   assert.equal(broken['blocks-stranger'], 'inconclusive');
+});
+
+test('check without a payee: paying an address no rule names is the failure; a refusal skips the checks that need a payment', () => {
+  const open = { ok: true as const, fee: 9_500, events: [transfer] };
+  const paid = asUnnamedPayee(judgeFork({ ledger: 1, setup: 'ok', payment: open, approve: open, stranger: open, drain: open }, token, facts, 7, today));
+  assert.equal(paid.find((r) => r.id === 'blocks-unnamed')!.status, 'fail');
+  assert.equal(paid.length, 8);
+  const guarded = asUnnamedPayee(judgeFork({ ledger: 1, setup: 'ok', payment: refused, approve: refused, stranger: refused, drain: refused }, token, facts, 7, today));
+  assert.deepEqual(guarded.map((r) => [r.id, r.status]), [['blocks-unnamed', 'pass'], ['rule-expires', 'pass'], ['idle-runway', 'pass'], ['needs-payee', 'inconclusive']]);
+  const broken = asUnnamedPayee(judgeFork({ ledger: 1, setup: 'the account refused add_signer' }, token, facts, 7, today));
+  assert.equal(broken[0]!.status, 'inconclusive');
 });

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Keypair, StrKey } from '@stellar/stellar-sdk';
-import { agentSigner, parseGradeArgs, UsageError } from '../src/target.ts';
+import { agentSigner, parseCheckArgs, parseGradeArgs, UsageError } from '../src/target.ts';
 
 const account = StrKey.encodeContract(Buffer.alloc(32, 1));
 const token = StrKey.encodeContract(Buffer.alloc(32, 2));
@@ -80,4 +80,13 @@ test('takes a post-quantum ML-DSA-44 key as mldsa44:<seed hex>', () => {
   const t = parseGradeArgs([account, '--rule', '3', '--payee', payee], { AGENT_SECRET: `mldsa44:${seed}` });
   assert.equal(t.agent?.rawPublicKey().length, 32); // the commitment the account stores, not the 1,312-byte key
   assert.throws(() => parseGradeArgs([account, '--rule', '3', '--payee', payee], { AGENT_SECRET: 'mldsa44:abcd' }), UsageError);
+});
+
+test('check takes one account, and optionally a payee and --fork', () => {
+  assert.deepEqual(parseCheckArgs([account]), { account, payee: undefined, fork: false });
+  assert.deepEqual(parseCheckArgs([account, '--payee', payee, '--fork']), { account, payee, fork: true });
+  assert.throws(() => parseCheckArgs([]), UsageError);
+  assert.throws(() => parseCheckArgs([payee]), UsageError);
+  assert.throws(() => parseCheckArgs([account, '--payee', 'nope']), UsageError);
+  assert.throws(() => parseCheckArgs([account, '--rule', '1']), UsageError);
 });

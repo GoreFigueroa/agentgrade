@@ -4,11 +4,11 @@ import { addAgentRule, addr, externalSigner, i128, SimulationError, struct, u32,
 import { DAY, keepAlive, server, submit, submitClassic } from './chain.ts';
 import { ensureDeployed, USDC, XLM_SAC } from './deploy.ts';
 import { grade, read, runway, simulatePayment, type Subject, x402 } from './grade.ts';
-import { agentSigner, type GradeTarget, parseGradeArgs, type RuleView, UsageError } from './target.ts';
+import { agentSigner, type GradeTarget, parseCheckArgs, parseGradeArgs, type RuleView, UsageError } from './target.ts';
 import type { Result } from './judge.ts';
 import { parseDemoArgs, Recorder } from './report.ts';
 import { gradeReadonly } from './readonly.ts';
-import { gradeFork } from './fork.ts';
+import { asUnnamedPayee, gradeFork } from './fork.ts';
 import { mlDsa44Key } from './pq.ts';
 import { randomBytes } from 'node:crypto';
 
@@ -17,8 +17,9 @@ const explorer = (kind: 'tx' | 'contract', id: string) => `https://stellar.exper
 const mark = { pass: '✔', fail: '✖', inconclusive: '?' };
 
 function print(title: string, results: Result[]) {
-  console.log(`\n${title}`);
-  for (const r of results) console.log(`  ${mark[r.status]} ${r.title.padEnd(40)} ${r.detail}`);
+  const lines = [`\n${title}`, ...results.map((r) => `  ${mark[r.status]} ${r.title.padEnd(40)} ${r.detail}`)];
+  for (const l of lines) console.log(l);
+  return lines;
 }
 
 async function fund(...keys: Keypair[]) {
@@ -261,7 +262,59 @@ async function keepAliveByAddress(args: string[]) {
   if (days !== null) console.log(`Payments stay rent-free for ${days} idle days. Run keep-alive again before then.`);
 }
 
+/**
+ * Grade every rule of one account without its keys, as the census does: each rule after the account's first (the
+ * owner's), paying 1 unit to an address no rule names unless --payee is given. Saves the output under .agentgrade/.
+ */
+async function checkAccount(args: string[]) {
+  const c = parseCheckArgs(args);
+  const payer = Keypair.random();
+  await fund(payer); // the simulations' source; it pays nothing, and stands in for an address no rule names
+  const source = payer.publicKey();
+  const payee = c.payee ?? source;
+  const count = Number(await read(source, c.account, 'get_context_rules_count', []).catch((e: Error) => {
+    throw /MissingValue|non-existent|HostError/.test(e.message) ? new UsageError(`account: ${c.account} is not a live OpenZeppelin smart account on testnet`) : e;
+  }));
+  const out = [`agentgrade check, ${new Date().toISOString()}, Stellar testnet, ${c.fork ? 'on a fork with throwaway keys' : "read without the agents' keys"}`,
+    `account ${c.account}: ${count} context rules; payee ${payee}${c.payee ? '' : ' (an address no rule names)'}`];
+  console.log(out.join('\n'));
+  const MAX_ID = 256; // shortcut: rule ids past 256 aren't read; raise it if an account reports fewer rules than its count
+  let first = true;
+  for (let id = 0, found = 0; found < count && id < MAX_ID; id++) {
+    const rule: RuleView | null = await read(source, c.account, 'get_context_rule', [u32(id)]).catch((e: Error) => {
+      if (e.message.includes('Error(Contract, #3000)')) return null; // a removed rule's id
+      throw e;
+    });
+    if (!rule) continue;
+    found++;
+    if (first) {
+      first = false;
+      const line = `\nRule ${id}: the account's first rule, usually the owner's; not graded (as in the census)`;
+      console.log(line);
+      out.push(line);
+      continue;
+    }
+    const scoped = rule.context_type[0] === 'CallContract';
+    const t: GradeTarget = { account: c.account, rule: id, payee, token: scoped ? undefined : XLM_SAC, amount: 1n, agent: undefined, readonly: true, fork: c.fork, minRunwayDays: 7 };
+    const title = `Rule ${id} (${scoped ? `token ${String(rule.context_type[1]).slice(0, 8)}…` : 'any contract, graded with XLM'}, ${(rule.policies ?? []).length} policies)`;
+    try {
+      const results = !c.fork ? await gradeReadonly(t, source) : c.payee ? await gradeFork(t, source) : asUnnamedPayee(await gradeFork(t, source));
+      out.push(...print(title, results));
+      if (results.some((r) => r.status === 'fail')) process.exitCode = 1;
+    } catch (e) {
+      const line = `\n${title}\n  ? not graded: ${(e instanceof Error ? e.message : String(e)).split('\n')[0]}`;
+      console.log(line);
+      out.push(line);
+    }
+  }
+  mkdirSync(new URL('../.agentgrade/', import.meta.url), { recursive: true });
+  const file = `.agentgrade/check-${c.account}-${new Date().toISOString().slice(0, 19).replaceAll(':', '')}.txt`;
+  writeFileSync(new URL(`../${file}`, import.meta.url), out.join('\n') + '\n');
+  console.log(`\nSaved: ${file}`);
+}
+
 const usage = `usage:
+  npm run check -- <account C...> [--payee <address>] [--fork]   (every rule, no keys; --fork runs all eight checks, needs Rust)
   npm run demo [-- --usdc] [--report <file.json>]
   npm run pq   (an Ed25519 agent and a post-quantum ML-DSA-44 agent, graded side by side)
   AGENT_SECRET=S...|mldsa44:<seed hex> npm run grade -- <account C...> --rule <id> --payee <address> [--token <C...>] [--amount <n>] [--min-runway <days>]
@@ -275,6 +328,7 @@ try {
   if (command === 'demo') await demo(args);
   else if (command === 'pq') await pqDemo();
   else if (command === 'grade') await gradeByAddress(args);
+  else if (command === 'check') await checkAccount(args);
   else if (command === 'keep-alive') await keepAliveByAddress(args);
   else throw new UsageError(`unknown command: ${command ?? '(none)'}`);
 } catch (e) {

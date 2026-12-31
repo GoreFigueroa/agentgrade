@@ -82,3 +82,18 @@ export function agentSigner(rule: RuleView, agent: SigningKey, token?: string) {
   if (!resolved) throw new UsageError(`this rule is ${String(kind)}, not scoped to one contract: name the token with --token`);
   return { verifier: mine[1] as string, token: resolved };
 }
+
+/** `<account> [--payee ADDR] [--fork]`: every rule of one account, without its keys. */
+export function parseCheckArgs(args: string[]) {
+  let parsed;
+  try {
+    parsed = parseArgs({ args, allowPositionals: true, strict: true, options: { payee: { type: 'string' }, fork: { type: 'boolean' } } });
+  } catch (e) {
+    throw new UsageError((e as Error).message);
+  }
+  const { values, positionals } = parsed;
+  const [account] = positionals;
+  if (positionals.length !== 1 || !StrKey.isValidContract(account!)) throw new UsageError('account: give the smart account\'s C… address');
+  if (values.payee !== undefined && !isAddress(values.payee)) throw new UsageError('payee: give an address the agent may pay (--payee G…)');
+  return { account: account!, payee: values.payee, fork: values.fork === true };
+}

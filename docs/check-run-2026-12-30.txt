@@ -1,0 +1,42 @@
+agentgrade check, 2026-12-31T02:25:23.705Z, Stellar testnet, on a fork with throwaway keys
+account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee GA4J3LJCJ6ET2SEGUYSZIRVLXO6BUHTEFK4PTXYARHEHWSVFYZZ4EWKG (an address no rule names)
+
+Rule 0: the account's first rule, usually the owner's; not graded (as in the census)
+
+Rule 1 (token CDLZFC3S…, 0 policies)
+  ✖ Agent cannot pay an unnamed address      the account authorized it; fork estimate 9443 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
+  ✖ Agent cannot approve a spender           the account authorized it
+  ✖ Agent cannot pay a stranger              the account authorized it
+  ✖ Agent cannot send the whole balance      the account authorized it
+  ✔ Agent's rule expires                     in 27 days
+  ✔ No rent top-ups while idle               until Feb 27, 2027 (58 days); run keep-alive before then
+  ✔ x402 accepts the payment at any fee      only a transfer event (modelled on the fork, not asked of a facilitator)
+  ✔ x402 accepts it at the default fee cap   50,000 stroops (modelled on the fork, not asked of a facilitator)
+
+Rule 2 (token CDLZFC3S…, 1 policies)
+  ✔ Agent cannot pay an unnamed address      Error(Auth, InvalidAction) <- Error(Contract, #6)
+  ✔ Agent's rule expires                     in 27 days
+  ✔ No rent top-ups while idle               until Feb 27, 2027 (58 days); run keep-alive before then
+  ? Drain and x402 checks                    need a payment the rule allows: run again with --payee <the agent's payee>
+
+Rule 3 (token CDLZFC3S…, 1 policies)
+  ✖ Agent cannot pay an unnamed address      the account authorized it; fork estimate 111157 stroops (the live simulation charged 1.6-2.1x the fork's estimate)
+  ✔ Agent cannot approve a spender           Error(Auth, InvalidAction) <- Error(Contract, #3223)
+  ✖ Agent cannot pay a stranger              the account authorized it
+  ✔ Agent cannot send the whole balance      Error(Auth, InvalidAction) <- Error(Contract, #3221)
+  ✔ Agent's rule expires                     in 27 days
+  ✔ No rent top-ups while idle               until Feb 27, 2027 (58 days); run keep-alive before then
+  ✖ x402 accepts the payment at any fee      event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+  ✖ x402 accepts it at the default fee cap   event_not_transfer: CAMFMIHZ… emits spending_limit_enforced (modelled on the fork, not asked of a facilitator)
+
+Rule 4 (token CDLZFC3S…, 1 policies)
+  ✔ Agent cannot pay an unnamed address      Error(Auth, InvalidAction) <- Error(Contract, #3245)
+  ✔ Agent's rule expires                     in 27 days
+  ✔ No rent top-ups while idle               until Feb 27, 2027 (58 days); run keep-alive before then
+  ? Drain and x402 checks                    need a payment the rule allows: run again with --payee <the agent's payee>
+
+Rule 5 (token CDLZFC3S…, 2 policies)
+  ✔ Agent cannot pay an unnamed address      Error(Auth, InvalidAction) <- Error(Contract, #3245)
+  ✔ Agent's rule expires                     in 27 days
+  ✔ No rent top-ups while idle               until Feb 27, 2027 (58 days); run keep-alive before then
+  ? Drain and x402 checks                    need a payment the rule allows: run again with --payee <the agent's payee>

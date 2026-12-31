@@ -71,3 +71,19 @@ export async function gradeFork(t: GradeTarget, source: string): Promise<Result[
   const f = await runFork(t.account, t.rule, facts.token, t.payee, t.amount);
   return judgeFork(f, facts.token, facts, t.minRunwayDays, new Date());
 }
+
+/**
+ * The same results when the payee is an address no rule names (`check` without --payee), the census's question: the
+ * payment going through is the failure. When the rule blocks it, the checks that need an allowed payment can't run.
+ */
+export function asUnnamedPayee(results: Result[]): Result[] {
+  const pay = results.find((r) => r.id === 'pays-payee')!;
+  const title = 'Agent cannot pay an unnamed address';
+  if (pay.status === 'pass') return [{ ...pay, id: 'blocks-unnamed', title, status: 'fail', detail: `the account authorized it; ${pay.detail}` }, ...results.filter((r) => r !== pay)];
+  const needsPayment = ['blocks-approve', 'blocks-stranger', 'caps-amount', 'x402-shape', 'x402-payable'];
+  return [
+    { ...pay, id: 'blocks-unnamed', title, status: pay.detail.includes('Error(Auth,') ? 'pass' : 'inconclusive' },
+    ...results.filter((r) => r !== pay && !needsPayment.includes(r.id)),
+    { id: 'needs-payee', title: 'Drain and x402 checks', status: 'inconclusive', detail: "need a payment the rule allows: run again with --payee <the agent's payee>" },
+  ];
+}

@@ -63,7 +63,7 @@ npm run verify
 
 **1. `npm ci`** (1.5 s). Ends with `added 49 packages`.
 
-**2. `npm run check -- C…`** (8 s). Reads every rule of the
+**2. `npm run check -- C…`** (about 10 s). Reads every rule of the
 account the demo created on Dec 27 from testnet's public RPC, without its keys, and saves the output under
 `.agentgrade/`. It exits 1 because some rules fail a check; that is the finding, not an error. Excerpt (the day counts
 drop by one each day):

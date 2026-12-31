@@ -6,3 +6,4 @@ assets/vo/*.wav
 .thumbnails/
 .waveform-cache/
 .*hf-transaction*/
+stills/unpayable.jpg

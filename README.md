@@ -1,7 +1,10 @@
 # agentgrade
 
-**AI agents are starting to hold keys to Stellar wallets and pay for things on their own. agentgrade checks what such a
-key can do: can it empty the wallet, and will its payments keep going through? It needs none of the wallet's keys.**
+**4 in 10 agent-wallet rules we tested on Stellar let one key pay a stranger. agentgrade checks yours in one command.
+No keys needed.**
+
+AI agents are starting to hold keys to Stellar wallets and pay for things on their own. agentgrade checks what such a
+key can do: can it empty the wallet, and will its payments keep going through? When a rule fails, it proposes the fix.
 
 - **What it found:** in a random sample of 1,062 agent rules on Stellar testnet (rules that let a key spend one token),
   453 (42.7%, 95% CI 39.7–45.7%) let one of the rule's keys pay an address the wallet never listed, and 123 (11.6%) let

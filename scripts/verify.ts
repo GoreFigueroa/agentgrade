@@ -20,9 +20,13 @@ const steps: Step[] = [
     count: (o) => `${[...o.matchAll(/test result: ok\. (\d+) passed/g)].reduce((t, m) => t + Number(m[1]), 0)} passed`,
     ...(hasCargo ? {} : { skip: 'Rust not installed (see How to run)' }) },
   { name: 'Keyless check of the demo account (testnet, read-only)', cmd: ['node', 'src/cli.ts', 'check', DEMO], ok: (c) => c === 0 || c === 1,
-    count: (o) => `${(o.match(/^Rule \d+ \(/gm) ?? []).length} rules graded; ${/Saved: (\S+)/.exec(o)?.[1] ?? 'not saved'}` },
+    count: (o) => `${(o.match(/^Rule \d+ \(/gm) ?? []).length} rules read (expiry, rent, policies); ${/Saved: (\S+)/.exec(o)?.[1] ?? 'not saved'}` },
   { name: 'All eight checks on a fork, no keys (--fork)', cmd: ['node', 'src/cli.ts', 'check', DEMO, '--fork'], ok: (c) => c === 0 || c === 1,
-    count: (o) => `${(o.match(/^Rule \d+ \(/gm) ?? []).length} rules graded; ${(o.match(/✖ Agent cannot pay an unnamed address/g) ?? []).length} pay an unnamed address`,
+    count: (o) => {
+      const rules = o.split(/^(?=Rule \d+ \()/m).slice(1);
+      const partial = rules.filter((r) => r.includes('need a payment the rule allows')).length;
+      return `${rules.length} rules: ${rules.length - partial} fully graded, ${partial} need --payee for drain and x402; ${(o.match(/✖ Agent cannot pay an unnamed address/g) ?? []).length} pay an unnamed address`;
+    },
     ...(hasCargo ? {} : { skip: 'Rust not installed: --fork builds its engine with cargo (see How to run)' }) },
 ];
 

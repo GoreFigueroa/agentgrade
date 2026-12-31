@@ -178,7 +178,7 @@ function judgeReadonly({ expiresInDays, runwayDays, minRunwayDays, today, polici
       id: "needs-key",
       title: "Drain and x402 checks",
       status: "inconclusive",
-      detail: "not run: they sign as the agent; grade with AGENT_SECRET to run all eight"
+      detail: "not run: they sign as the agent; --fork runs all eight with throwaway keys (testnet only)"
     }
   ];
 }

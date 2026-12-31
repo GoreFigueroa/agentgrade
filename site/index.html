@@ -315,7 +315,7 @@
             <label>Payee (optional)<input id="ck-payee" pattern="[GC][A-Z2-7]{55}" placeholder="G… or C…" spellcheck="false"></label>
             <button class="btn btn-light" type="submit" id="ck-go">Check</button>
           </form>
-          <p class="try">No account handy? <button type="button" id="ck-demo">Try this one</button>: the account in the README's <a href="https://github.com/GoreFigueroa/agentgrade/blob/main/docs/check-run-2026-12-30-readonly.txt">committed check run</a>, five rules on testnet.</p>
+          <p class="try">No account handy? <button type="button" id="ck-demo">Try this one</button>: the account in the README's <a href="https://github.com/GoreFigueroa/agentgrade/blob/main/docs/check-run-2026-12-31-readonly.txt">committed check run</a>, five rules on testnet.</p>
           <ul class="out" id="ck-out" aria-live="polite"><li><span class="msg">Results appear here. The page reads public RPC (testnet, then mainnet); it never asks for a key.</span></li></ul>
         </figure>
       </div>
@@ -677,7 +677,7 @@
           html.push(`<li class="rule">${esc('first' in g ? `Rule ${g.id}` : g.title)}</li>`);
           if ('first' in g) html.push(`<li><span class="msg">The account's first rule, usually the owner's; not graded (as in the census).</span></li>`);
           else if ('error' in g) html.push(`<li><span class="msg">? not graded: ${esc(g.error)}. The CLI prints the same line for this rule.</span></li>`);
-          else html.push(...g.results.map((v) => v.id === 'needs-key' ? row({ ...v, detail: `${v.detail}. Ungraded in the browser: ${r.network === 'testnet' ? `run npm run check -- ${account.slice(0, 8)}… --fork` : 'the CLI forks testnet only'}` }) : row(v)));
+          else html.push(...g.results.map(row));
           out.innerHTML = html.join('');
         }
       } catch (err) {

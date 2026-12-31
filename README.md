@@ -37,7 +37,7 @@ account the demo created on Dec 27 from testnet's public RPC, without its keys, 
 drop by one each day):
 
 ```text
-account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee CDPYTZCK… (an address no rule names)
+account CDOKHZS2USIWLARNPDXL4LBAQHED3H4Y4DDS7A4I7OKR7AV5IX3UUMDL: 6 context rules; payee <a random C… address, new each run> (an address no rule names)
 
 Rule 1 (token CDLZFC3S…, 0 policies)
   ✔ Agent's rule expires                     in 26 days
@@ -57,8 +57,8 @@ Rust the two Rust steps print SKIP. It ends with:
 TypeScript tests (offline)                              PASS    73 passed, 0 failed; exit 0
 Typecheck                                               PASS    exit 0
 Contract tests (cargo test)                             PASS    39 passed; exit 0
-Keyless check of the demo account (testnet, read-only)  PASS    5 rules graded; .agentgrade/check-CDOKHZS2…-2026-12-31T145129.txt; exit 1 (some of its rules fail checks, as the README shows)
-All eight checks on a fork, no keys (--fork)            PASS    5 rules graded; 2 pay an unnamed address; exit 1 (some of its rules fail checks, as the README shows)
+Keyless check of the demo account (testnet, read-only)  PASS    5 rules read (expiry, rent, policies); .agentgrade/check-CDOKHZS2…-2026-12-31T153531.txt; exit 1 (some of its rules fail checks, as the README shows)
+All eight checks on a fork, no keys (--fork)            PASS    5 rules: 2 fully graded, 3 need --payee for drain and x402; 2 pay an unnamed address; exit 1 (some of its rules fail checks, as the README shows)
 
 PASS: 5 passed, 0 skipped, 0 failed
 ```
@@ -71,7 +71,7 @@ ungraded, because they sign as the agent; `--fork` runs them with throwaway keys
 To see a real x402 payment as well, `npm run demo` (about 3 minutes) creates a throwaway account on testnet, grades five
 rules and pays once ([what it prints](#try-it)).
 
-![A terminal: npm run check --fork on a testnet smart account, with no keys. On a local fork with throwaway keys it grades 5 rules: the rule with no policy lets one key pay an unnamed address, approve a spender, pay a stranger and send the whole balance; the spending_limit rule lets it pay a stranger and x402 refuses its event; the payee-cap and recipient_guard rules refuse the unnamed address. Real output captured Dec 31, 2026 06:02 UTC (Dec 31, 00:02 CST), played 2x faster](docs/media/check-demo.gif)
+![A terminal: npm run check --fork on a testnet smart account, with no keys. On a local fork with throwaway keys it grades 5 rules: the rule with no policy lets one key pay an unnamed address, approve a spender, pay a stranger and send the whole balance; the spending_limit rule lets it pay a stranger and x402 refuses its event; the payee-cap and recipient_guard rules refuse the unnamed address. Real output captured Dec 31, 2026 06:02 UTC (Dec 31, 00:02 CST), played 2x faster, opening on its final frame](docs/media/check-demo.gif)
 
 Or open it in a GitHub Codespace (`.devcontainer/` installs Node 22 and the pinned Rust toolchain) and run `npm run verify`.
 
@@ -120,15 +120,15 @@ flowchart LR
 ```
 
 **`npm run check -- <account>`** reads every rule of an account after its first (usually the owner's), with no keys: when
-it expires, how long payments stay rent-free, and its policies, recognised by their code. A run on Dec 30, 2026, on the
-account the demo created on Dec 27 ([full output](docs/check-run-2026-12-30-readonly.txt)):
+it expires, how long payments stay rent-free, and its policies, recognised by their code. A run on Dec 31, 2026, 15:34
+UTC, on the account the demo created on Dec 27 ([full output](docs/check-run-2026-12-31-readonly.txt)):
 
 ```text
 Rule 1 (token CDLZFC3S…, 0 policies)
-  ✔ Agent's rule expires                     in 27 days
-  ✔ No rent top-ups while idle               until Feb 27, 2027 (58 days); run keep-alive before then
+  ✔ Agent's rule expires                     in 26 days
+  ✔ No rent top-ups while idle               until Feb 26, 2027 (57 days); run keep-alive before then
   ✖ Policies on the rule                     no policy: the agent's key can approve, pay anyone and empty the account
-  ? Drain and x402 checks                    not run: they sign as the agent; grade with AGENT_SECRET to run all eight
+  ? Drain and x402 checks                    not run: they sign as the agent; --fork runs all eight with throwaway keys (testnet only)
 Rule 3 (token CDLZFC3S…, 1 policy)
   ✖ Policies on the rule                     OpenZeppelin's spending_limit: x402 refuses its event, and its fee is over the ceiling; it lets the agent pay anyone
 ```
